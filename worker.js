@@ -48,6 +48,11 @@ const SHORT = {
   bfgb:  '?utm_source=google&utm_medium=gbp_post&utm_campaign=blackfriday#blackfriday',
   bfem:  '?utm_source=email&utm_medium=newsletter&utm_campaign=blackfriday#blackfriday',
   team:  '?notrack',
+  // Printed menus (QR codes, 9 Dec 2026). They go through our /go/ pages, which count the visit and
+  // then open the booking service. When our own booking opens, change only the /go/ page: the print stays valid.
+  // Another printed piece gets its own word: /table/roomcard -> utm_content=roomcard.
+  table:   '/go/table/?utm_source=qr&utm_medium=print&utm_campaign=gatsbys&utm_content=menu',
+  daypass: '/go/daypass/?utm_source=qr&utm_medium=print&utm_campaign=daypass&utm_content=menu',
 };
 
 function shortLink(url) {
@@ -56,14 +61,16 @@ function shortLink(url) {
   if (!code || !Object.prototype.hasOwnProperty.call(SHORT, code)) return null;
   let tag = parts.join('-'); try { tag = decodeURIComponent(tag); } catch (e) {}
   tag = tag.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '');   // /dm/wedding -> utm_content=wedding
-  let target = SHORT[code], hash = '';
+  let target = SHORT[code], hash = '', path = '/';
   const h = target.indexOf('#');
   if (h >= 0) { hash = target.slice(h); target = target.slice(0, h); }
+  const p = target.indexOf('?');   // a value may start with a page path: '/go/table/?utm_…'
+  if (p > 0) { path = target.slice(0, p); target = target.slice(p); }
   const q = new URLSearchParams(target.slice(1));
   if (tag && code !== 'team') q.set('utm_content', tag);
   url.searchParams.forEach((v, k) => q.set(k, v));
   const qs = q.toString().replace(/=(&|$)/g, '$1');
-  return new Response(null, { status: 302, headers: { location: HOME + '/' + (qs ? '?' + qs : '') + hash, 'cache-control': 'no-store' } });
+  return new Response(null, { status: 302, headers: { location: HOME + path + (qs ? '?' + qs : '') + hash, 'cache-control': 'no-store' } });
 }
 
 export default {
