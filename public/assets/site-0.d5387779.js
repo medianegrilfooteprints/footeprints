@@ -163,7 +163,7 @@
       return null;
     }
     function fixOut(x){ var a = x.checkin.value; if (a && (!x.checkout.value || x.checkout.value <= a)) x.checkout.value = add(a, 1); x.checkout.min = a ? add(a, 1) : add(today, 1); }
-    // the estimate: each night at its own season's price, + plan / child breakfast, then 10% + 15%, + US$1 per night, + transfer, + late check-out
+    // the estimate: each night at its own season's price, then 10% + 15%, + US$1 per night, + plan (final price, taxes included), + transfer, + late check-out
     function estimate(o){
       var nights = []; for (var d = o.a; d < o.b; d = add(d, 1)) nights.push(d);
       var n = nights.length, groups = [], room = 0;
@@ -175,17 +175,17 @@
       var aiC = o.ai ? n * (o.adults * 16500 + (String(o.child).split('+').filter(function(x){ return x === '4-12'; }).length * 10000)) : 0;
       var bf = 0;
       var disc = o.local ? Math.round(localBase * 0.10) : 0, net = room - disc;
-      var base = net + aiC + bf, gct = Math.round(base * 0.10), svc = Math.round(base * 0.15), acc = n * 100;
-      var tr = (o.tr || 0) * 100, late = (o.late || 0) * 100, total = base + gct + svc + acc + tr + late;
+      var base = net + bf, gct = Math.round(base * 0.10), svc = Math.round(base * 0.15), acc = n * 100;
+      var tr = (o.tr || 0) * 100, late = (o.late || 0) * 100, total = base + gct + svc + acc + aiC + tr + late;
       var L = [];
       groups.forEach(function(g){
         if (g.r < g.r0) L.push(['Room, promo price · ' + g.n + (g.n === 1 ? ' night' : ' nights') + ' × ' + usd(g.r) + ' (was ' + usd(g.r0) + ')', g.n * g.r, g.n * g.r0]);
         else L.push(['Room · ' + g.n + (g.n === 1 ? ' night' : ' nights') + ' × ' + usd(g.r), g.n * g.r]); });
       if (disc) L.push(['Local rate, 10% off the room' + (pn && !PROMO.withLocal && pn < n ? ' (nights without the promo)' : ''), -disc]);
-      if (aiC) L.push(['All-Inclusive Plan · ' + n + (n === 1 ? ' night' : ' nights') + ' × ' + usd(aiC / n), aiC]);
       if (bf) L.push(['Breakfast, child 4–12 · ' + n + ' × $20.00', bf]);
       L.push(['Government tax, 10%', gct]); L.push(['Service charge, 15%', svc]);
       L.push(['Jamaica hospitality tax · ' + n + ' × $1.00', acc]);
+      if (aiC) L.push(['All-Inclusive Plan · ' + n + (n === 1 ? ' night' : ' nights') + ' × ' + usd(aiC / n) + ' (taxes included)', aiC]);
       if (tr) L.push(['Airport transfer, ' + (tr === 25000 ? 'round trip' : 'one way') + ' (taxes included)', tr]);
       if (late) L.push(['Late check-out until ' + (o.late >= 100 ? '6 PM' : '3 PM') + ', if a room is free', late]);
       return {n: n, pn: pn, lines: L, total: total, room: net, disc: disc, base: base, acc: acc, stayOnly: base + gct + svc + acc};
