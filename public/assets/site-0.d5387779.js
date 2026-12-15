@@ -51,8 +51,8 @@
     if (h.indexOf('https://wa.me') === 0) fbt('track', 'Contact', {method: 'whatsapp', button: name, section: sec});
     else if (h.indexOf('tel:') === 0) fbt('track', 'Contact', {method: 'phone', button: name, section: sec});
     else if (h.indexOf('mailto:') === 0) fbt('track', 'Contact', {method: 'email', button: name, section: sec});
-    else if (h.indexOf('negrilfooteprints.com/search-results') > -1) fbt('track', 'InitiateCheckout', {content_category: 'room', button: name, section: sec});
-    else if (h.indexOf('tickettailor.com/events/negrilfooteprintshotel') > -1) fbt('track', 'InitiateCheckout', {content_category: 'daypass', button: name, section: sec});
+    else if (h.indexOf('direct-book.com/properties/footeprintshotelnegril') > -1) fbt('track', 'InitiateCheckout', {content_category: 'room', button: name, section: sec});
+    else if (h.indexOf('reserve.negrilfooteprints.com/daypass') > -1) fbt('track', 'InitiateCheckout', {content_category: 'daypass', button: name, section: sec});
     if (name.indexOf('soundscape-notify') === 0) fbt('trackCustom', 'SoundscapeNotify', {button: name});
   }, true);
   // cookie notice

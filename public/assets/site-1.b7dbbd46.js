@@ -1,6 +1,6 @@
 
 window.FP_FULL = [];   // fully booked nights
-window.FP_BOOK = "https://negrilfooteprints.com/search-results/";
+window.FP_BOOK = "https://direct-book.com/properties/footeprintshotelnegril";
 window.FP_kids = function(v){
   if (!v || v === 'none') return '';
   var k = String(v).split('+').map(function(x){ return x.replace('-', '–'); });
@@ -84,8 +84,8 @@ window.FP_kids = function(v){
       err.hidden = true;
       var ad = parseInt(f.adults.value, 10) || 2, ch = parseInt(f.children.value, 10) || 0;
       if (ch > 1) { ad += ch; ch = 0; }   // the engine lists the two-double rooms as 4 guests, no children
-      var u = window.FP_BOOK + '?mphb_check_in_date=' + f.checkin.value + '&mphb_check_out_date=' + f.checkout.value +
-              '&mphb_adults=' + ad + '&mphb_children=' + ch;
+      var u = window.FP_BOOK + '?locale=en&currency=USD&checkInDate=' + f.checkin.value + '&checkOutDate=' + f.checkout.value +
+              '&items[0][adults]=' + ad + '&items[0][children]=' + ch + '&items[0][infants]=0&utm_source=website&utm_medium=site&utm_campaign=dates';
       track('lite-dates-go', {nights: Math.round((new Date(f.checkout.value) - new Date(f.checkin.value)) / 864e5), children: f.children.value});
       if (typeof window.fbq === 'function') { try { window.fbq('track', 'InitiateCheckout', {content_category: 'room'}); } catch(x){} }
       window.open(u, '_blank', 'noopener');
