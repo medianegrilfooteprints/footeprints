@@ -10,7 +10,7 @@
 
 const ENGINE_DEFAULT = 'https://negrilfooteprints.com/search-results/';
 const MAIN = 'https://negrilfooteprints.com';
-const BOOK = 'https://book.negrilfooteprints.com';
+const BOOK = 'https://direct-book.com/properties/footeprintshotelnegril';   // was book.negrilfooteprints.com (never set up)
 // Old WordPress pages that Google still shows -> the matching new page (301 keeps their ranking)
 const OLD = {
   '/hotel/': '/', '/suites/': '/stay/', '/accommodations/': '/stay/', '/accommodation/': '/stay/', '/oceanview-suite/': '/stay/',
@@ -67,6 +67,9 @@ const SHORT = {
   bfgb:  '?utm_source=google&utm_medium=gbp_post&utm_campaign=blackfriday#blackfriday',
   bfem:  '?utm_source=email&utm_medium=newsletter&utm_campaign=blackfriday#blackfriday',
   team:  '?notrack',
+  // printed menus (QR) and table cards: the hotel's own booking since 15 Dec 2026 (before: Eat App and Ticket Tailor via /go/)
+  table:   'https://reserve.negrilfooteprints.com/table/?utm_source=qr&utm_medium=print&utm_campaign=gatsbys&utm_content=menu',
+  daypass: 'https://reserve.negrilfooteprints.com/daypass/?utm_source=qr&utm_medium=print&utm_campaign=daypass&utm_content=menu',
 };
 
 function shortLink(url, home) {
@@ -75,14 +78,16 @@ function shortLink(url, home) {
   if (!code || !Object.prototype.hasOwnProperty.call(SHORT, code)) return null;
   let tag = parts.join('-'); try { tag = decodeURIComponent(tag); } catch (e) {}
   tag = tag.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '');   // /dm/wedding -> utm_content=wedding
-  let target = SHORT[code], hash = '';
+  let target = SHORT[code], hash = '', base = home + '/';
   const h = target.indexOf('#');
   if (h >= 0) { hash = target.slice(h); target = target.slice(0, h); }
+  const at = target.indexOf('?');   // a value may start with a page or another address: '/go/x/?utm_…', 'https://…/?utm_…'
+  if (at > 0) { base = target.startsWith('http') ? target.slice(0, at) : home + target.slice(0, at); target = target.slice(at); }
   const q = new URLSearchParams(target.slice(1));
   if (tag && code !== 'team') q.set('utm_content', tag);
   url.searchParams.forEach((v, k) => q.set(k, v));
   const qs = q.toString().replace(/=(&|$)/g, '$1');
-  return new Response(null, { status: 302, headers: { location: home + '/' + (qs ? '?' + qs : '') + hash, 'cache-control': 'no-store' } });
+  return new Response(null, { status: 302, headers: { location: base + (qs ? '?' + qs : '') + hash, 'cache-control': 'no-store' } });
 }
 
 export default {
@@ -95,7 +100,7 @@ export default {
     const sl = shortLink(url, home); if (sl) return sl;
     // booking engine and payment pages -> the booking site, same path and query
     if (TO_BOOK.some(x => p === x || p.startsWith(x) || p + '/' === x)) {
-      return new Response(null, { status: request.method === 'GET' || request.method === 'HEAD' ? 302 : 307, headers: { location: BOOK + p + url.search, 'cache-control': 'no-store' } });
+      return new Response(null, { status: request.method === 'GET' || request.method === 'HEAD' ? 302 : 307, headers: { location: BOOK + '?locale=en&currency=USD&utm_source=website&utm_medium=old-link', 'cache-control': 'no-store' } });
     }
     // old pages -> new pages
     const old = OLD[p] || OLD[p + '/'] || (OLD_PREFIX.find(([a]) => p.startsWith(a)) || [])[1];
@@ -118,6 +123,7 @@ function reply(body, status = 200, maxAge = 300) {
 }
 
 async function availability(url, env, ctx) {
+  return reply({ ok: false, why: 'engine moved to SiteMinder' }, 503, 60);   // 15 Dec 2026
   const a = url.searchParams.get('in') || '', b = url.searchParams.get('out') || '';
   if (!DAY.test(a) || !DAY.test(b) || b <= a) return reply({ ok: false, error: 'dates' }, 400, 0);
   const nights = Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
