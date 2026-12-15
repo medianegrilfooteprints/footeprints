@@ -23,7 +23,7 @@ const OLD_PREFIX = [['/accommodation/', '/stay/#rooms'], ['/services/', '/stay/'
 // 307/308 keep the method and body, so a payment in progress at the switch still completes.
 const TO_BOOK = ['/search-results/', '/search-availability/', '/booking-confirmation/', '/booking-cancellation/', '/cart/', '/checkout/', '/my-account/',
                  '/fac-3ds-redirect/', '/fac-confirm-transaction/', '/wp-admin/', '/wp-login.php', '/wp-json/', '/wp-content/', '/wp-includes/'];
-const PAGES = ['/stay', '/day-pass', '/dining', '/spa', '/soundscape', '/celebrations', '/retreats', '/work-with-us', '/privacy-policy',
+const PAGES = ['/stay', '/all-inclusive', '/day-pass', '/dining', '/spa', '/soundscape', '/celebrations', '/retreats', '/work-with-us', '/privacy-policy',
                '/dining/breakfast', '/dining/lunch', '/dining/dinner', '/dining/drinks'];
 const CODES = {
   'hotel suite king': 'HSK', 'hotel suite double': 'HSD',
@@ -81,6 +81,7 @@ function shortLink(url, home) {
   let target = SHORT[code], hash = '', base = home + '/';
   const h = target.indexOf('#');
   if (h >= 0) { hash = target.slice(h); target = target.slice(0, h); }
+  if (tag === 'allinclusive') base = home + '/all-inclusive/';   // /ttdm/allinclusive, /dm/allinclusive ... open the plan's page
   const at = target.indexOf('?');   // a value may start with a page or another address: '/go/x/?utm_…', 'https://…/?utm_…'
   if (at > 0) { base = target.startsWith('http') ? target.slice(0, at) : home + target.slice(0, at); target = target.slice(at); }
   const q = new URLSearchParams(target.slice(1));
