@@ -47,6 +47,15 @@ TEXT = [
     ('a real meeting room', 'a professional event space'), ('A real meeting room', 'A professional event space'),
     ('What’s in the meeting room?', 'What’s in the event space?'), ('Our meeting room has Wi-Fi too', 'Our event space has Wi-Fi too'),
     ('value="Meeting room"><span>Meeting room</span>', 'value="Event space"><span>Event space</span>'),
+    # All-Inclusive Plan page (15 Dec 2026): in the page map, so #allinclusive on any page opens it
+    ('"privacy": "/privacy-policy/"}, "key"', '"privacy": "/privacy-policy/", "allinclusive": "/all-inclusive/"}, "key"'),
+    ('"/privacy-policy/": "privacy"}, "title"', '"/privacy-policy/": "privacy", "/all-inclusive/": "allinclusive"}, "title"'),
+    ('"privacy": "Privacy Policy | Negril FootePrints Hotel"}}', '"privacy": "Privacy Policy | Negril FootePrints Hotel", "allinclusive": "All-Inclusive Plan | Negril FootePrints Hotel"}}'),
+    ('<a href="/stay/#rooms" data-umami-event="bd-plan">All-Inclusive Plan</a>', '<a href="/all-inclusive/" data-umami-event="bd-plan">All-Inclusive Plan</a>'),
+    # privacy page: who handles bookings now
+    ('Some buttons take you to services that handle the booking for us: our online booking engine for rooms, Eat App for dinner at Gatsby’s and Ticket Tailor for the Day Pass. They collect your details under their own privacy policies. When you choose dates on this site, we look up the free rooms for those dates on our booking engine: only the dates are sent, never your details.',
+     'Rooms are booked on our online booking engine, SiteMinder, which collects your details under its own privacy policy. Tables at Gatsby’s and the Day Pass are booked on our own booking page, reserve.negrilfooteprints.com: we use your details only for your booking, its confirmation and reminder emails.'),
+    ('Formspark, Google, Microsoft (our email), Meta, Eat App, Ticket Tailor and our booking engine', 'Formspark, Google, Microsoft (our email), Meta, Cloudflare and SiteMinder'),
 ]
 PAY_OLD = 'the request form shows your total before you send it.'
 PAY_NEW = 'it’s all on your bill.'
