@@ -184,7 +184,7 @@
       if (disc) L.push(['Local rate, 10% off the room' + (pn && !PROMO.withLocal && pn < n ? ' (nights without the promo)' : ''), -disc]);
       if (bf) L.push(['Breakfast, child 4–12 · ' + n + ' × $20.00', bf]);
       L.push(['Government tax, 10%', gct]); L.push(['Service charge, 15%', svc]);
-      L.push(['Jamaica hospitality tax · ' + n + ' × $1.00', acc]);
+      L.push(['Jamaica accommodation tax · ' + n + ' × $1.00', acc]);
       if (aiC) L.push(['All-Inclusive Plan · ' + n + (n === 1 ? ' night' : ' nights') + ' × ' + usd(aiC / n) + ' (taxes included)', aiC]);
       if (tr) L.push(['Airport transfer, ' + (tr === 25000 ? 'round trip' : 'one way') + ' (taxes included)', tr]);
       if (late) L.push(['Late check-out until ' + (o.late >= 100 ? '6 PM' : '3 PM') + ', if a room is free', late]);
@@ -344,7 +344,7 @@
       window.fpPost(fs, data)
         .then(function(r){ btn.disabled = false; btn.textContent = 'Send my request'; if (!r.ok) throw new Error('HTTP ' + r.status); try { sent(); } catch(x){} })
         .catch(function(e){ btn.disabled = false; btn.textContent = 'Send my request'; window.fpFail('room', e);
-          err.innerHTML = 'Sorry, that didn’t go through' + window.fpCode(e) + '. <a href="' + mail + '">Send it from your email app instead</a>, or WhatsApp us on +1 855 822-3591.'; err.hidden = false; });
+          err.innerHTML = 'Sorry, that didn’t go through' + window.fpCode(e) + '. <a href="' + mail + '">Send it from your email app instead</a>, or WhatsApp us on +1 (855) 822-3591.'; err.hidden = false; });
     });
     window.FP_calc = calc; window.FP_estimate = estimate;  // for testing
   })();
