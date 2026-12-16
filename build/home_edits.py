@@ -113,11 +113,14 @@ CSS = '''<style id="home-edits-css">
 #contacts .ct-g .cc b{overflow-wrap:normal; word-break:normal}
 @media (min-width:720px){ #contacts .ct-row{grid-template-columns:repeat(3,1fr); gap:10px} }
 @media (max-width:380px){ #contacts .ct-g .cc b{overflow-wrap:anywhere} }
-/* round 2 (15 Dec 2026): the phone hero is lighter: a smaller logo, no tagline, no line about the hotel, no Day Pass strip */
+/* phone hero (16 Dec 2026, Karina): keep every line, just smaller and tighter; smaller logo */
 @media (max-width:719px){
   .hub-hero .top .logo{width:120px}
-  .hub-hero .inner{padding-top:calc(26px + 120px * 0.52 + 26px)}
-  .hub-hero .tag, .hub-hero .inner > h1 + p, .hub-hero .strip-sub{display:none}
+  .hub-hero .inner{padding-top:calc(22px + 120px * 0.52 + 22px); gap:10px; padding-bottom:26px}
+  .hub-hero .tag{font-size:10px; letter-spacing:.2em}
+  .hub-hero h1{font-size:clamp(28px,7.8vw,36px)}
+  .hub-hero .inner > h1 + p{font-size:14px; line-height:1.45}
+  .hub-hero .strip-sub{font-size:12.5px; line-height:1.5}
   .rooms-pill .l2 .l2-a, .rooms-pill .l2 .l2-a + i{display:none}
 }
 @media (min-width:720px){ .hub-hero .rooms-pill{max-width:470px} }
