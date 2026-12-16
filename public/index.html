@@ -841,35 +841,34 @@ html.sheet-open, html.sheet-open body{overflow:hidden}
    Elements marked .gh-s-launch / .gh-s-xmas show only in their state. */
 .gh-over .gh-bar, .gh-over #golden-hour, .gh-over .gh-ln{display:none !important}
 html:not(.gh-launch) .gh-s-launch, html:not(.gh-xmas) .gh-s-xmas{display:none !important}
-.gh-bar{display:block; background:var(--seafoam); color:var(--ocean-deep); text-align:center; padding:10px 16px; font-size:14px; line-height:1.35}
+.gh-bar{display:block; background:#f3d596; color:var(--ocean-deep); text-align:center; padding:10px 16px; font-size:14px; line-height:1.35}
 .gh-bar b{font-weight:600}
 .gh-bar .gh-r{display:inline-flex; align-items:center; gap:6px; font-weight:600; border-bottom:1.5px solid rgba(10,44,50,.4); white-space:nowrap; margin-left:4px}
 @media (max-width:599px){ .gh-bar .gh-r{display:flex; justify-content:center; width:max-content; margin:3px auto 0} }
-.gh-sec{background:var(--ocean); color:var(--on-dark); scroll-margin-top:0}
+.gh-sec{--gh-gold:#f3d596; background:radial-gradient(130% 70% at 50% 0%, #fcf0cf 0%, #f6dda6 48%, #efc983 100%); color:var(--ink); scroll-margin-top:0}
 .gh-wrap{max-width:var(--col); margin:0 auto; padding:18px 18px 34px; display:grid; gap:22px}
 .gh-main{display:grid; gap:14px; min-width:0}
 .gh-photo{position:relative; margin:0; border-radius:var(--r-photo); overflow:hidden; background:var(--ocean-deep)}
 .gh-photo img{display:block; width:100%; height:clamp(250px,70vw,400px); object-fit:cover; object-position:50% 58%}
 .gh-photo::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,44,50,0) 42%,rgba(10,44,50,.5) 72%,rgba(10,44,50,.94) 100%)}
 .gh-photo .gh-on{position:absolute; left:0; right:0; bottom:0; z-index:1; display:grid; gap:8px; padding:0 18px 18px}
-.gh-ey{display:flex; align-items:center; gap:10px; margin:0; font-size:11px; line-height:1.3; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--seafoam)}
-.gh-ey::before{content:""; flex:none; width:26px; height:1px; background:currentColor}
+.gh-photo .gh-ey{position:absolute; left:14px; top:14px; z-index:1; margin:0; padding:8px 13px 7px; border-radius:999px; background:rgba(10,44,50,.72); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#fff; font-size:11px; line-height:1.2; font-weight:600; letter-spacing:.18em; text-transform:uppercase}
 .gh-sec h2{font-size:clamp(34px,9.6vw,50px); line-height:1.04; font-weight:300; color:#fff; letter-spacing:-.015em; text-shadow:0 2px 18px rgba(10,44,50,.5)}
 .gh-sec h2 em{font-style:italic; font-weight:300; background:linear-gradient(var(--seafoam),var(--seafoam)) 0 96%/100% 1.5px no-repeat; padding-bottom:2px}
-.gh-date{display:grid; gap:2px; margin:2px 0 0; padding:12px 14px; border-radius:var(--r-card); border:1px solid rgba(125,211,188,.42); background:rgba(125,211,188,.09)}
-.gh-date b{font-weight:600; font-size:17px; line-height:1.3; color:#fff}
-.gh-date span{font-size:14px; line-height:1.35; color:var(--on-dark-soft)}
-.gh-lede{margin:0; font-size:16px; line-height:1.55; color:var(--on-dark-soft); text-wrap:pretty}
+.gh-date{display:grid; gap:2px; margin:2px 0 0; padding:12px 14px; border-radius:var(--r-card); border:1px solid rgba(10,44,50,.22); background:rgba(255,255,255,.5)}
+.gh-date b{font-weight:600; font-size:17px; line-height:1.3; color:var(--ocean-deep)}
+.gh-date span{font-size:14px; line-height:1.35; color:var(--ink-soft)}
+.gh-lede{margin:0; font-size:16px; line-height:1.55; color:var(--ink); text-wrap:pretty}
 .gh-pts{list-style:none; margin:2px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:10px}
-.gh-pts li{display:grid; gap:9px; align-content:start; padding:13px 12px 14px; border-radius:var(--r-card); background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.1); font-size:14.5px; line-height:1.3; font-weight:500; color:#fff}
+.gh-pts li{display:grid; gap:9px; align-content:start; padding:13px 12px 14px; border-radius:var(--r-card); background:rgba(255,255,255,.5); border:1px solid rgba(10,44,50,.1); font-size:14.5px; line-height:1.3; font-weight:500; color:var(--ocean-deep)}
 .gh-xmas .gh-pts li:last-child{grid-column:1/-1}
-.gh-pts svg{width:38px; height:38px; padding:8px; border-radius:50%; border:1px solid rgba(125,211,188,.55); color:var(--seafoam)}
-.gh-all{margin:2px 0 0; font-size:15.5px; line-height:1.5; color:var(--on-dark-soft)}
-.gh-all b{font-weight:600; color:#fff}
-.gh-addr{display:flex; align-items:flex-start; gap:8px; margin:0; font-size:14.5px; line-height:1.45; color:var(--on-dark-soft)}
-.gh-addr svg{flex:none; width:18px; height:18px; margin-top:1px; color:var(--seafoam)}
+.gh-pts svg{width:38px; height:38px; padding:8px; border-radius:50%; border:1px solid rgba(10,44,50,.3); color:var(--ocean)}
+.gh-all{margin:2px 0 0; font-size:15.5px; line-height:1.5; color:var(--ink)}
+.gh-all b{font-weight:600; color:var(--ocean-deep)}
+.gh-addr{display:flex; align-items:flex-start; gap:8px; margin:0; font-size:14.5px; line-height:1.45; color:var(--ink)}
+.gh-addr svg{flex:none; width:18px; height:18px; margin-top:1px; color:var(--ocean)}
 .gh-side{display:grid; gap:12px; align-content:start; min-width:0}
-.gh-card{position:relative; border-radius:var(--r-photo); padding:22px 18px 20px; background:#14353f url("img/gh-waves.webp") 50% 0/cover no-repeat; border:1px solid rgba(255,255,255,.12); display:grid; gap:14px}
+.gh-card{position:relative; border-radius:var(--r-photo); padding:22px 18px 20px; background:#14353f url("img/gh-waves.webp") 50% 0/cover no-repeat; color:var(--on-dark); box-shadow:0 14px 34px rgba(88,58,8,.22); display:grid; gap:14px; scroll-margin-top:14px}
 .gh-card h3{font-size:27px; line-height:1.12; font-weight:300; color:#fff}
 .gh-card h3 em{font-style:italic}
 .gh-card > p{margin:-6px 0 0; font-size:14.5px; line-height:1.5; color:var(--on-dark-soft)}
@@ -893,23 +892,34 @@ html:not(.gh-launch) .gh-s-launch, html:not(.gh-xmas) .gh-s-xmas{display:none !i
 .gh-done h4{font:300 30px/1.1 var(--display); color:#fff; margin:0}
 .gh-done p{margin:0; font-size:16px; line-height:1.5; color:var(--on-dark-soft)}
 .gh-done .gh-tick{width:44px; height:44px; padding:10px; border-radius:50%; background:var(--seafoam); color:var(--seafoam-ink)}
-.gh-dinner{gap:8px; color:#fff; border:1px solid rgba(255,255,255,.5); background:transparent; min-height:50px; font-size:15.5px}
-.gh-dinner:hover{background:rgba(255,255,255,.07)}
-.gh-dn{margin:-4px 0 0; font-size:13px; line-height:1.4; color:rgba(255,255,255,.66); text-align:center}
+.gh-dinner{gap:8px; color:var(--ocean-deep); border:1px solid rgba(10,44,50,.45); background:rgba(255,255,255,.3); min-height:50px; font-size:15.5px}
+.gh-dinner:hover{background:rgba(255,255,255,.55)}
+.gh-dn{margin:-4px 0 0; font-size:13px; line-height:1.4; color:var(--ink-soft); text-align:center}
+.gh-sec .gh-open{width:100%; justify-content:center; gap:8px; border:0; cursor:pointer; font:inherit; font-weight:600; font-size:17px; min-height:56px; background:var(--ocean-deep); color:#fff}
+.gh-sec .gh-open:hover{background:var(--ocean)}
+.gh-more{display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:44px; padding:8px; border:0; background:none; cursor:pointer; font:inherit; font-size:15px; font-weight:600; color:var(--ocean-deep); text-decoration:underline; text-decoration-color:rgba(10,44,50,.4); text-underline-offset:4px}
+.gh-more svg{transition:transform .2s ease}
+.gh-more-on .gh-more svg{transform:rotate(180deg)}
+.gh-more .gh-less, .gh-more-on .gh-more .gh-full{display:none}
+.gh-more-on .gh-more .gh-less{display:inline}
 @media (max-width:359px){ .gh-form .gh-row{grid-template-columns:1fr} .gh-pts{gap:8px} }
-@media (max-width:899px){   /* phone and tablet: the form comes right after the short story, the details follow it */
-  .gh-wrap{gap:14px}
+@media (max-width:899px){   /* phone and tablet: a short block. "Count me in" opens the form, "How the evening goes" opens the story */
+  .gh-wrap{gap:12px; padding-bottom:22px}
   .gh-main, .gh-side{display:contents}
-  .gh-photo{order:1} .gh-date{order:2} .gh-lede{order:3} .gh-card{order:4; margin-block:6px 8px} .gh-pts{order:5} .gh-all{order:6} .gh-addr{order:7} .gh-dinner{order:8; margin-top:8px} .gh-dn{order:9}
+  .gh-photo{order:1} .gh-date{order:2} .gh-open{order:3} .gh-card{order:3; margin-block:2px 4px} .gh-all{order:4} .gh-addr{order:5} .gh-more{order:6} .gh-lede{order:7} .gh-pts{order:8} .gh-dinner{order:9; margin-top:4px} .gh-dn{order:10}
+  .gh-photo img{height:clamp(200px,56vw,340px)}
+  .gh-js:not(.gh-form-on) .gh-card, .gh-js.gh-form-on .gh-open{display:none}
+  .gh-js:not(.gh-more-on) .gh-lede, .gh-js:not(.gh-more-on) .gh-pts, .gh-js:not(.gh-more-on) .gh-dinner, .gh-js:not(.gh-more-on) .gh-dn{display:none}
 }
 @media (min-width:600px){
   .gh-wrap{padding:26px 28px 44px}
   .gh-photo .gh-on{padding:0 26px 24px}
   .gh-date{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px}
-  .gh-date span::before{content:"·"; margin-right:12px; color:rgba(255,255,255,.5)}
+  .gh-date span::before{content:"·"; margin-right:12px; color:rgba(10,44,50,.45)}
   .gh-card{padding:26px 26px 24px}
 }
 @media (min-width:900px){
+  .gh-open, .gh-more{display:none}
   .gh-wrap{max-width:1040px; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:34px; align-items:start; padding:34px 28px 56px}
   .gh-photo img{height:420px}
   .gh-side{position:sticky; top:18px}
@@ -2053,8 +2063,8 @@ html:not(.bf-over) #blackfriday + #good, .bf-over #blackfriday:target + #good{ma
 <div class="gh-main">
   <div class="gh-photo">
     <img src="img/golden-hour.webp" alt="The infinity pool at sunset, leading under the Skywalk to striped umbrellas, the beach and a calm sea" width="1600" height="1066" decoding="async">
+    <p class="gh-ey">New on Seven Mile Beach</p>
     <div class="gh-on">
-      <p class="gh-ey">New on Seven Mile Beach</p>
       <h2 id="gh-h">Golden Hour <em>at the Skywalk</em></h2>
     </div>
   </div>
@@ -2072,7 +2082,8 @@ html:not(.bf-over) #blackfriday + #good, .bf-over #blackfriday:target + #good{ma
   <p class="gh-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Norman Manley Boulevard, Seven Mile Beach, Negril</span></p>
 </div>
 <div class="gh-side">
-  <div class="gh-card">
+  <button type="button" class="btn gh-open" id="gh-open" aria-controls="gh-card" data-umami-event="goldenhour-open">Count me in <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="gh-card" id="gh-card">
     <h3>Let us know <em>you’re coming</em></h3>
     <p>Free entry. Walk-ins are welcome too, this just helps us know how many to expect.</p>
     <form class="gh-form" id="gh-form" data-fs="8YTYXDg93" data-mail="reservations@negrilfooteprints.com" novalidate>
@@ -2092,10 +2103,15 @@ html:not(.bf-over) #blackfriday + #good, .bf-over #blackfriday:target + #good{ma
   </div>
   <a class="btn gh-dinner" href="https://eatapp.co/reserve/gatsby-s-restaurant-at-negril-footeprints-hotel-fa5d27" target="_blank" rel="noopener" data-umami-event="goldenhour-dinner">Stay for dinner at Gatsby’s <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <p class="gh-dn">Gatsby’s Restaurant · 6 – 10 PM daily · last seating 9 PM</p>
+  <button type="button" class="gh-more" id="gh-more" aria-expanded="false" data-umami-event="goldenhour-more"><span class="gh-full">How the evening goes</span><span class="gh-less">Show less</span> <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 </div>
 <script>(function(){   // Golden Hour: the "let us know you're coming" form
 var f=document.getElementById('gh-form');if(!f)return;
+var sec=document.getElementById('golden-hour'),card=document.getElementById('gh-card'),ob=document.getElementById('gh-open'),mb=document.getElementById('gh-more');
+sec.classList.add('gh-js');   // phone and tablet: the form and the story open on a tap (CSS, under 900 px)
+ob.addEventListener('click',function(){sec.classList.add('gh-form-on');try{card.scrollIntoView({block:'start',behavior:'smooth'});f.name.focus({preventScroll:true});}catch(x){}});
+mb.addEventListener('click',function(){var on=sec.classList.toggle('gh-more-on');mb.setAttribute('aria-expanded',on?'true':'false');});
 var err=document.getElementById('gh-err'),done=document.getElementById('gh-done'),btn=document.getElementById('gh-send');
 var DAYS={'2026-12-18':['Friday, December 18','Dec 18'],'2026-12-24':['Thursday, December 24','Dec 24'],'2026-12-25':['Friday, December 25','Dec 25'],'2026-12-26':['Saturday, December 26','Dec 26']};
 var today=new Date(Date.now()-5*3600e3).toISOString().slice(0,10);   // Jamaica date: evenings that have passed leave the list
