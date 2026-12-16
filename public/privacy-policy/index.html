@@ -63,6 +63,7 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
 .view.has-bar{padding-bottom:0}
 .view.has-bar footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 /* first-screen action */
+#doors{scroll-margin-top:84px}
 .hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px}
 .hero-cta .btn{width:auto; min-height:46px; padding:0 22px; flex:0 0 auto}
 .hero-cta .hc-2{display:inline-flex; align-items:center; min-height:46px; padding:0 20px; border-radius:var(--r-btn,12px); border:1px solid rgba(255,255,255,.6); color:#fff; font-weight:600; font-size:15px; background:rgba(10,44,50,.25); cursor:pointer; font-family:inherit; text-decoration:none}
@@ -90,11 +91,75 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
   #rooms .rcard .rc-facts{gap:6px}
 }
 @media (min-width:900px) and (max-width:1179px){ #rooms .rcard, #rooms .rcard:nth-child(even){height:548px} }
+</style><style id="fix_events_work_privacy-css">
+/* audit report D (16 Dec 2026) */
+/* block titles are h2 now; the small rubric above them is plain text */
+.ch-head h2{margin:0; font-family:var(--display); font-weight:400; font-size:30px; line-height:1.1}
+.band:not(.dark) .ch-head h2{color:#fff}
+@media (min-width:760px){ .ch-head h2{font-size:36px} }
+/* the line under a main button */
+.fxd-note{margin:10px 0 0; font-size:13.5px; line-height:1.5; text-align:center; color:var(--on-dark-soft)}
+.band:not(.dark) .fxd-note{color:var(--ink-soft)}
+.fxd-fine{margin-top:10px}
+/* phones in full international format, also on a phone screen */
+.dp .c-more .cm-p{display:inline}
+@media (max-width:599px){
+  .dp .c-more .cm-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .dp .c-more .cm-row a:nth-child(3){grid-column:1 / -1}
+}
+/* Celebrations: wedding packages one under another on a phone, each opens on a tap */
+.fxd-pk{display:none}
+@media (max-width:899px){
+  #ev-wed .pkgs{grid-auto-flow:row; grid-auto-columns:auto; overflow:visible; scroll-snap-type:none; padding-bottom:0}
+  .fxd-js #ev-wed .pkg-hint{display:block}
+  #ev-wed .pkg-hint{display:none}
+  .fxd-js #ev-wed .fxd-pk{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:44px; padding:0 14px; border:1px solid rgba(12,74,63,.3); border-radius:var(--r-btn,12px); background:#fff; color:var(--ink); font:inherit; font-weight:600; font-size:14.5px; cursor:pointer}
+  .fxd-pk i{flex:none; width:9px; height:9px; margin-top:-4px; border:solid var(--seafoam-ink); border-width:0 1.8px 1.8px 0; transform:rotate(45deg); transition:transform .2s ease}
+  .pkg.is-open .fxd-pk i{margin-top:4px; transform:rotate(-135deg)}
+  .fxd-js #ev-wed .pkg:not(.is-open) .offer{display:none}
+  #ev-wed .pkg-p{margin-bottom:0}
+}
+#ev-wed .pkgs + .fine{margin-top:12px}
+#ev-contacts .dp-ask{margin-top:14px; background:var(--sand)}
+/* Retreats */
+@media (min-width:720px){ #view-retreats > .sec-hero img{object-position:50% 100%} }
+#rt-groups .dp-ask{margin-top:14px}
+#rt-groups .dp-ask .ask-t{display:grid; gap:6px}
+#rt-groups .dp-ask .ask-t span{font-size:15px; line-height:1.55}
+#rt-groups .dp-ask .btn{white-space:nowrap}
+@media (min-width:900px){
+  #rt-reviews .rev-row > *{flex-basis:calc((100% - 10px) / 2)}
+  #rt-reviews .swipe-hint, #rt-reviews .gal-head .count{visibility:hidden}
+}
+/* Work with us */
+#wk-creators .wk-cta .btn{flex:1 1 auto}
+#wk-careers .wk-note + .wk-note{margin-top:8px}
+#wk-contacts .cgrid.dpc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#wk-contacts .cgrid.dpc .cc{grid-column:1 / -1; order:0}
+#wk-contacts .cgrid.dpc .cc b{overflow-wrap:normal; word-break:normal; white-space:nowrap}
+#wk-contacts .cgrid.dpc a[href^="mailto:media"]{order:1}
+#wk-contacts .cgrid.dpc .fxd-ta{order:2}
+#wk-contacts .cgrid.dpc button.cc{order:3}
+#wk-contacts .cgrid.dpc a[href^="tel"]{order:4; grid-column:auto}
+#wk-contacts .cgrid.dpc a[href^="https://wa.me"]{order:5; grid-column:auto}
+@media (max-width:399px){ #wk-contacts .cgrid.dpc .cc b{font-size:14.5px} }
+@media (min-width:720px){
+  #wk-contacts .cgrid.dpc{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #wk-contacts .cgrid.dpc .cc{grid-column:1 / -1}
+  /* the floating bar stays compact on a laptop */
+  #ev-bar button, #rt-bar button{flex:0 0 280px}
+}
+@media (min-width:900px){
+  #wk-contacts .cgrid.dpc .cc{grid-column:span 3}
+}
+@media (min-width:720px){
+  #wk-contacts .cgrid.dpc button.cc, #wk-contacts .cgrid.dpc a[href^="tel"], #wk-contacts .cgrid.dpc a[href^="https://wa.me"]{grid-column:span 2}
+}
 </style></head>
 <body>
 <section class="view dp" id="view-privacy" data-title="Privacy policy" data-shown><div class="topbar tb2"><div class="wrap"><button class="mb" type="button" aria-haspopup="dialog" aria-controls="fp-menu" data-umami-event="menu-open"><i class="ham" aria-hidden="true"><b></b><b></b><b></b></i><span class="mb-l">Menu</span></button><a class="brand" href="/" data-umami-event="topbar-logo"><img class="brand-h" src="/img/logo-horiz-ocean.png" alt="Negril FootePrints Hotel" width="152" height="34"></a><a class="bk" href="/stay/#rooms" data-umami-event="topbar-book"><span>Book</span><span class="bk-x">&nbsp;a room</span></a></div></div><header class="sec-hero"><picture><source media="(min-width:720px)" srcset="/img/place-wide.webp"><img src="/img/beach.webp" alt="Loungers by the pool at FootePrints" decoding="async"></picture><div class="cap"><div class="wrap"><span class="eyebrow">Privacy</span><h1>Your information, <span class="h1b">handled with care.</span></h1></div></div></header><nav class="navstrip" aria-label="Sections"><div class="scroller"><a class="nav-i nav-home" href="/" data-umami-event="nav-home">Home</a><a class="nav-i" href="/stay/" data-umami-event="nav-stay">Stay</a><a class="nav-i" href="/day-pass/" data-umami-event="nav-daypass">Day Pass</a><a class="nav-i" href="/dining/" data-umami-event="nav-dining">Dining</a><a class="nav-i" href="/spa/" data-umami-event="nav-spa">Spa</a><a class="nav-i" href="/soundscape/" data-umami-event="nav-soundscape">Soundscape</a><a class="nav-i" href="/celebrations/" data-umami-event="nav-events">Celebrations</a><a class="nav-i" href="/retreats/" data-umami-event="nav-retreats">Retreats</a><a class="nav-i" href="/work-with-us/" data-umami-event="nav-work">Work with us</a></div></nav><div class="wrap sec-body dp-top legal">
 <p class="lede">This page explains what information Negril FootePrints Hotel collects through this website, why we collect it, and the choices you have. We’ve kept it short and in plain words.</p>
-<p class="upd">Last updated: 21 November 2026</p>
+<p class="upd">Last updated: 16 December 2026</p>
 
 <h2>Who we are</h2>
 <p>Negril FootePrints Hotel is owned and operated by Foote Prints on the Sands Hotel Limited, a company registered in Jamaica (Company No. 25605), Norman Manley Boulevard, Seven Mile Beach, Negril, Jamaica. For any question about your information, write to <a href="mailto:reservations@negrilfooteprints.com">reservations@negrilfooteprints.com</a>.</p>
@@ -102,26 +167,30 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
 <h2>What we collect, and why</h2>
 <h3>Requests you send us</h3>
 <p>When you use a form on this site (a room request, a spa booking, a group dinner, a wedding, celebration or retreat enquiry, a partner proposal, a job application or the Soundscape early list), we receive what you type: usually your name, email, phone or WhatsApp number, dates and the details of your request. We use it only to reply to you and to arrange what you asked for.</p>
-<p>Forms are sent through Formspark, a form service, and kept in the hotel’s email and Google account, which only our team can open. If a form can’t send, your own email app opens with your message instead.</p>
+<p>Forms are sent through Formspark, a form service, and kept in the hotel’s email and Google account, which only our team can open. If a form can’t send, your own email app opens with your message instead.</p><!--fxd:pp-tally-->
+<p>Creator and model applications are sent through Tally, a form service: your name and contact details, your social media handles, and the links, photos and screenshots you add. Our media team reads them.</p><!--/fxd:pp-tally-->
 <h3>Bookings on other services</h3>
-<p>Rooms are booked on our online booking engine, SiteMinder, which collects your details under its own privacy policy. Tables at Gatsby’s and the Day Pass are booked on our own booking page, reserve.negrilfooteprints.com: we use your details only for your booking, its confirmation and reminder emails.</p>
+<p>Rooms are booked on our online booking engine, SiteMinder, which collects your details under its own privacy policy. Tables at Gatsby’s and the Day Pass are booked on our own booking page, reserve.negrilfooteprints.com: we use your details only for your booking, its confirmation and reminder emails.</p><!--fxd:pp-cards-->
+<p>The forms on this website never ask for your card details. Rooms are paid for on the booking engine, and the Day Pass is paid for at the hotel.</p><!--/fxd:pp-cards-->
 <h3>Doctor Bird</h3>
 <p>Doctor Bird, our question helper, works in your browser and we don’t keep your conversations.</p>
 <h3>Messages</h3>
 <p>If you message us on WhatsApp, call or email us, we use your details to answer you.</p>
-<h2>Analytics and cookies</h2>
+<!--fxd:pp-google--><h3>Maps and fonts</h3>
+<p>Our contact sections show a Google map, and the fonts of this site are loaded from Google Fonts. When they load, Google receives your IP address.</p>
+<!--/fxd:pp-google--><h2>Analytics and cookies</h2>
 <p>We use <b>Umami</b> to count visits and clicks. It doesn’t use cookies and doesn’t collect personal information.</p>
-<p>We use the <b>Meta Pixel</b> (Facebook and Instagram) to see how our ads perform and to show you relevant FootePrints ads. It uses cookies. You can turn it off at any time: tap “Opt out” in the cookie notice, or <button type="button" class="link-btn" data-optout>opt out of ad cookies here</button>.<span data-optout-done hidden> Done: ad cookies are off in this browser.</span> Your browser remembers your choice.</p>
+<p>We use the <b>Meta Pixel</b> (Facebook and Instagram) to see how our ads perform and to show you relevant FootePrints ads. It uses cookies. You can turn it off at any time: tap “Opt out” in the cookie notice. Your browser remembers your choice. To see the notice again, use the button below.</p>
 <p><button type="button" class="ck-reset" data-ck-reset>Change my cookie choice</button></p>
 
 <h2>Who we share it with</h2>
-<p>We never sell your information. We share it only with the services that help us run this website and your booking, such as Formspark, Google, Microsoft (our email), Meta, Cloudflare and SiteMinder, and when the law requires it. Some of these services store information outside Jamaica.</p>
+<p>We never sell your information. We share it only with the services that help us run this website and your booking, such as Formspark, Tally, Google, Microsoft (our email), Meta, Cloudflare and SiteMinder, and when the law requires it. Some of these services store information outside Jamaica.</p>
 
 <h2>How long we keep it</h2>
 <p>We keep your information for as long as we need it to handle your request and keep normal business records, and then delete it.</p>
 
 <h2>Your choices and rights</h2>
-<p>Under Jamaica’s Data Protection Act, 2020, you can ask us what information we hold about you, ask us to correct or delete it, and withdraw your consent to marketing at any time. Write to <a href="mailto:reservations@negrilfooteprints.com">reservations@negrilfooteprints.com</a> and we’ll reply. If you’re not happy with our answer, you can contact the Office of the Information Commissioner in Jamaica.</p>
+<p>Under Jamaica’s Data Protection Act, 2020, you can ask us what information we hold about you, ask us to correct or delete it, and withdraw your consent to marketing at any time. Write to <a href="mailto:reservations@negrilfooteprints.com">reservations@negrilfooteprints.com</a> and we’ll reply. If you’re not happy with our answer, you can contact the <a href="https://oic.gov.jm" target="_blank" rel="noopener">Office of the Information Commissioner</a> in Jamaica.</p>
 
 <h2>Children</h2>
 <p>Our forms are meant for adults. Please only share a child’s details when they’re needed for a booking, such as their age for a room or the All-Inclusive Plan.</p>
