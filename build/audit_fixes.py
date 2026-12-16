@@ -26,6 +26,7 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
 .view.has-bar{padding-bottom:0}
 .view.has-bar footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 /* first-screen action */
+#doors{scroll-margin-top:84px}
 .hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px}
 .hero-cta .btn{width:auto; min-height:46px; padding:0 22px; flex:0 0 auto}
 .hero-cta .hc-2{display:inline-flex; align-items:center; min-height:46px; padding:0 20px; border-radius:var(--r-btn,12px); border:1px solid rgba(255,255,255,.6); color:#fff; font-weight:600; font-size:15px; background:rgba(10,44,50,.25); cursor:pointer; font-family:inherit; text-decoration:none}
@@ -77,9 +78,14 @@ def hero_cta(html, inner, name):
 
 
 def topbar(html, first, rest, attrs):
+    # header button = the action of this page
     return re.sub(r'<a class="bk"[^>]*>.*?</a>',
                   f'<a class="bk" {attrs}><span>{first}</span><span class="bk-x">&nbsp;{rest}</span></a>',
                   html, count=1, flags=re.S)
+
+
+def doors_id(html):
+    return re.sub(r'<div class="doors( two)?">', lambda m: '<div id="doors" class="doors' + (m.group(1) or '') + '">', html, count=1)
 
 
 DP = 'https://reserve.negrilfooteprints.com/daypass/?utm_source=website&utm_medium=site&utm_campaign=daypass'
@@ -124,9 +130,12 @@ def page(rel, html):
 
     if rel == 'spa':
         html = html.replace('Book a treatment', 'Request a treatment')
+        html = topbar(html, 'Request', 'a treatment', 'href="#" role="button" data-spa-book onclick="event.preventDefault()" data-umami-event="topbar-spa"')
         html = hero_cta(html, '<button class="btn btn-main" type="button" data-spa-book data-umami-event="spa-hero-book">Request a treatment</button>', rel)
 
     if rel == 'celebrations':
+        html = doors_id(html)
+        html = topbar(html, 'Plan', 'your event', 'href="#doors" data-umami-event="topbar-events"')
         html = hero_cta(html, '<button class="btn btn-main" type="button" data-cel-open="Wedding" data-umami-event="events-hero-wed">Plan your wedding</button>'
                               '<button class="hc-2" type="button" data-cel-open="Birthday" data-umami-event="events-hero-party">Plan a celebration</button>', rel)
         # capacity is not confirmed by the hotel: no number until it is
@@ -140,10 +149,14 @@ def page(rel, html):
         html = sub1(html, 'to a reception for <strong>about 150 guests</strong>.', 'to <strong>a larger reception</strong>: tell us your number and we’ll tell you what works.', 'cap faq')
 
     if rel == 'retreats':
+        html = doors_id(html)
+        html = topbar(html, 'Plan', 'a retreat', 'href="#doors" data-umami-event="topbar-retreats"')
         html = hero_cta(html, '<button class="btn btn-main" type="button" data-corp-open data-umami-event="retreats-hero-corp">Plan a corporate retreat</button>'
                               '<button class="hc-2" type="button" data-host-open data-umami-event="retreats-hero-host">Host a retreat</button>', rel)
 
     if rel == 'work-with-us':
+        html = doors_id(html)
+        html = topbar(html, 'Apply', 'or get in touch', 'href="#doors" data-umami-event="topbar-work"')
         html = hero_cta(html, '<a class="btn btn-main" href="https://tally.so/r/kdpAAd" target="_blank" rel="noopener" data-umami-event="work-hero-apply">Apply as a creator or model</a>'
                               '<a class="hc-2" href="mailto:media@negrilfooteprints.com?subject=Partnership%20%2F%20press%20enquiry" data-umami-event="work-hero-media">Email our media team</a>', rel)
     return html
