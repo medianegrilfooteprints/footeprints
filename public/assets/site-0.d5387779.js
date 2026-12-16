@@ -534,11 +534,11 @@
     try { order = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch(x){ order = []; }
     if (!Array.isArray(order)) order = [];
     order = order.filter(function(o){ return o && o.name && o.q > 0; }).map(function(o){ if (!o.k) o.k = (o.m === 'Drinks' ? 'drink' : 'food'); return o; });
-    (function(){ var m = meal(); if (m !== 'Drinks') order = order.filter(function(o){ return o.k === 'drink' || o.m === m; }); })();
+    (function(){ var m = meal(); if (m !== 'Drinks') order = order.filter(function(o){ return o.k === 'drink' || o.m === 'Kids' || o.m === m; }); })();
     var dlg = document.getElementById('ord-sheet'); if (!dlg) return;
     var swap = document.getElementById('ord-swap'), pending = null;
     var html = document.documentElement;
-    function meal(){ var f = order.filter(function(o){ return o.k === 'food'; })[0]; return f ? f.m : (order.length ? 'Drinks' : ''); }
+    function meal(){ var fs = order.filter(function(o){ return o.k === 'food'; }), f = fs.filter(function(o){ return o.m !== 'Kids'; })[0] || fs[0]; return f ? f.m : (order.length ? 'Drinks' : ''); }   // kids dishes join any meal, like drinks (15 Dec 2026)
     function save(){ try { localStorage.setItem(KEY, JSON.stringify(order)); } catch(x){} }
     function cents(p){ return Math.round(parseFloat(p) * 100) || 0; }
     function usd(c){ return '$' + (c / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
@@ -599,10 +599,10 @@
     function add(el){
       var it = {name: el.getAttribute('data-add'), p: el.getAttribute('data-p'), m: el.getAttribute('data-m'), k: el.getAttribute('data-k') || 'food'};
       var m = meal();
-      if (it.k === 'food' && m && m !== 'Drinks' && m !== it.m) {   // another meal: ask before replacing
+      if (it.k === 'food' && it.m !== 'Kids' && m && m !== 'Drinks' && m !== 'Kids' && m !== it.m) {   // another meal: ask before replacing
         pending = it;
         document.getElementById('swap-t').innerHTML = 'Your order is for <b>' + esc(m.toLowerCase()) + '</b>. One order holds one meal, so your server sees exactly what to bring. '
-          + 'Start a new <b>' + esc(it.m.toLowerCase()) + '</b> order? Your ' + esc(m.toLowerCase()) + ' dishes will be removed; drinks stay.';
+          + 'Start a new <b>' + esc(it.m.toLowerCase()) + '</b> order? Your ' + esc(m.toLowerCase()) + ' dishes will be removed; ' + (order.some(function(o){ return o.m === 'Kids'; }) ? 'drinks and kids dishes stay.' : 'drinks stay.');
         document.getElementById('swap-yes').textContent = 'Start a ' + it.m.toLowerCase() + ' order';
         document.getElementById('swap-no').textContent = 'Keep my ' + m.toLowerCase() + ' order';
         showDlg(swap); return;
@@ -611,7 +611,7 @@
     }
     function less(name, m){ var o = find(name, m); if (!o) return; o.q -= 1; if (o.q <= 0) order.splice(order.indexOf(o), 1); save(); render(); }
     document.getElementById('swap-yes').addEventListener('click', function(){
-      order = order.filter(function(o){ return o.k === 'drink'; }); var it = pending; pending = null; hideDlg(swap); if (it) doAdd(it); track('order-new-meal', {meal: it && it.m}); });
+      order = order.filter(function(o){ return o.k === 'drink' || o.m === 'Kids'; }); var it = pending; pending = null; hideDlg(swap); if (it) doAdd(it); track('order-new-meal', {meal: it && it.m}); });
     document.getElementById('swap-no').addEventListener('click', function(){ pending = null; hideDlg(swap); });
     swap.addEventListener('click', function(e){ if (e.target === swap || (e.target.closest && e.target.closest('[data-close]'))) { pending = null; hideDlg(swap); } });
     swap.addEventListener('close', function(){ if (!document.querySelector('dialog[open]')) html.classList.remove('sheet-open'); });
@@ -659,7 +659,7 @@
     var html = document.documentElement, log = document.getElementById('bird-log'), form = document.getElementById('bird-ask'), q = document.getElementById('bird-q');
     var fab = document.getElementById('bird-fab'), started = false, lastTopic = '';
     var TOP = {}; D.topics.forEach(function(t){ TOP[t.k] = t; });
-    var VIEW = {stay: 'stay', daypass: 'daypass', dining: 'dining', 'menu-breakfast': 'dining', 'menu-lunch': 'dining', 'menu-dinner': 'dining', 'menu-drinks': 'dining',
+    var VIEW = {stay: 'stay', daypass: 'daypass', dining: 'dining', 'menu-breakfast': 'dining', 'menu-lunch': 'dining', 'menu-dinner': 'dining', 'menu-drinks': 'dining', 'menu-kids': 'dining',
                 spa: 'spa', events: 'events', retreats: 'retreats', soundscape: 'soundscape', work: 'work', allinclusive: 'stay', transfer: 'here'};
     var WA = 'https://wa.me/18558223591', MAIL = 'frontdesk@negrilfooteprints.com';
     var BIRD = fab.querySelector('svg').outerHTML;
