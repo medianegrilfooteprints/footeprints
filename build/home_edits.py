@@ -76,9 +76,10 @@ def images():
 # ---------------------------------------------------------------- home page blocks
 CSS = '''<style id="home-edits-css">
 /* home edits, 15 Dec 2026: Stay and Dining are ordinary tiles, wide and low, side by side on a laptop */
-.tiles .tile.hm-half{grid-column:1 / -1; aspect-ratio:21/9}
+.tiles .tile.hm-half{grid-column:1 / -1; aspect-ratio:4/3}
+.tiles .tile.hm-half .t{font-size:30px}
+.tiles .tile.hm-half .m{font-size:13.5px}
 @media (min-width:720px){ .tiles .tile.hm-half{grid-column:span 2; aspect-ratio:3/2} .tiles .tile.hm-half .txt{padding:22px 24px 20px; gap:5px} .tiles .tile.hm-half .t{font-size:36px} .tiles .tile.hm-half .m{font-size:14.5px} }
-.tiles .tile.hm-half .t{font-size:26px}
 .tile.hm-half[href="/stay/"] img{object-position:50% 45%}
 .tile.hm-half[href="/dining/"] img{object-position:50% 55%}
 /* What's on: every card says why and has one button */
