@@ -1025,3 +1025,54 @@
     setTimeout(upd, 60);
   });
 })();
+/* local-code sheet (round 2, 15 Dec 2026) */
+(function(){
+  var dlg = null, html = document.documentElement;
+  function track(n){ if (window.umami && typeof window.umami.track === 'function') { try { window.umami.track(n); } catch(x){} } }
+  function build(){
+    dlg = document.createElement('dialog'); dlg.className = 'sheet spa-sheet'; dlg.id = 'local-sheet'; dlg.setAttribute('aria-labelledby', 'local-h');
+    dlg.innerHTML = "<form class=\"sheet-in\" id=\"local-form\" data-key=\"local\" data-fs=\"QnrpYdX5T\" data-mail=\"reservations@negrilfooteprints.com\" novalidate><div class=\"sheet-top\"><h2 id=\"local-h\">Your local code</h2><button type=\"button\" class=\"x\" data-close aria-label=\"Close\">×</button></div><p class=\"sheet-note\"><b>10% off the room for Jamaican residents.</b> Leave your email and our reservations team will send you your local code to use when you book online.</p><label>Your name<input type=\"text\" name=\"name\" autocomplete=\"name\" required></label><label>Email<input type=\"email\" name=\"email\" autocomplete=\"email\" required></label><label class=\"ck local-ck\"><input type=\"checkbox\" name=\"local\" required><span><b>I live in Jamaica</b>Please bring a valid Jamaican ID or proof of residency to check-in. Without it, the standard rate applies.</span></label><input type=\"checkbox\" name=\"botcheck\" class=\"hp\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\"><p class=\"form-err\" hidden></p><button type=\"submit\" class=\"btn btn-main\" data-umami-event=\"local-code-send\">Send me the local code</button><p class=\"fine\">The local rate isn’t available from 24 December to 2 January or on Jamaican public holidays. Your details go only to the FootePrints team.</p></form><div class=\"sheet-in sheet-done\" hidden><div class=\"sheet-top\"><h2>Thank you.</h2><button type=\"button\" class=\"x\" data-close aria-label=\"Close\">×</button></div><p>Our reservations team will email you your local code.</p><button type=\"button\" class=\"btn btn-line\" data-close>Close</button></div>";
+    document.body.appendChild(dlg);
+    var f = dlg.querySelector('form'), done = dlg.querySelector('.sheet-done'), err = f.querySelector('.form-err');
+    dlg.addEventListener('close', function(){ html.classList.remove('sheet-open'); });
+    dlg.addEventListener('click', function(e){ if (e.target === dlg || (e.target.closest && e.target.closest('[data-close]'))) close(); });
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (f.botcheck.checked) return;
+      var name = f.name.value.trim(), email = f.email.value.trim(), miss = [];
+      if (!name) miss.push('your name');
+      if (!/^\S+@\S+\.\S+$/.test(email)) miss.push('your email');
+      if (miss.length) { err.textContent = 'Please add ' + miss.join(' and ') + '.'; err.hidden = false; return; }
+      if (!f.local.checked) { err.textContent = 'Please tick “I live in Jamaica”: the local code is for Jamaican residents.'; err.hidden = false; return; }
+      err.hidden = true;
+      var subj = 'Local rate code: ' + name;
+      var data = {'Request': 'Local rate code for booking online (10% off the room)', 'Lives in Jamaica': 'Yes', 'Name': name, 'email': email,
+                  '_email': {subject: subj, from: 'FootePrints website'}};
+      var text = 'Request: ' + data['Request'] + '\nLives in Jamaica: Yes\nName: ' + name + '\nemail: ' + email;
+      var mail = 'mailto:' + f.getAttribute('data-mail') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text);
+      var sent = function(){ f.hidden = true; done.hidden = false; dlg.scrollTop = 0; track('local-code-done');
+        if (typeof window.fbq === 'function') { try { window.fbq('track', 'Lead', {content_category: 'local rate code'}); } catch(x){} } };
+      var fs = (f.getAttribute('data-fs') || '').trim();
+      if (!fs || !window.fpPost) { window.location.href = mail; sent(); return; }
+      var btn = f.querySelector('button[type="submit"]'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…';
+      window.fpPost(fs, data)
+        .then(function(r){ btn.disabled = false; btn.textContent = label; if (!r.ok) throw new Error('HTTP ' + r.status); try { sent(); } catch(x){} })
+        .catch(function(e){ btn.disabled = false; btn.textContent = label; if (window.fpFail) window.fpFail('local', e);
+          err.innerHTML = 'Sorry, that didn’t go through' + (window.fpCode ? window.fpCode(e) : '') + '. <a href="' + mail + '">Send it from your email app instead</a>.'; err.hidden = false; });
+    });
+  }
+  function open(){
+    if (!dlg) build();
+    var f = dlg.querySelector('form'); f.hidden = false; dlg.querySelector('.sheet-done').hidden = true; f.querySelector('.form-err').hidden = true;
+    html.classList.add('sheet-open'); dlg.scrollTop = 0;
+    if (dlg.showModal) { try { dlg.showModal(); } catch(x){ dlg.setAttribute('open', ''); } } else dlg.setAttribute('open', '');
+    track('local-code-open');
+  }
+  function close(){ html.classList.remove('sheet-open'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  function fromHash(){ if (location.hash !== '#local-code') return;
+    history.replaceState(null, '', location.pathname + location.search); setTimeout(open, 30); }
+  document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('[data-local-open]'); if (!t) return; e.preventDefault(); open(); }, true);
+  window.addEventListener('hashchange', fromHash);
+  if (document.readyState === 'complete') fromHash(); else window.addEventListener('load', fromHash);
+})();
+/* end local-code sheet */
