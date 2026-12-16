@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Day Pass on Seven Mile Beach | Negril FootePrints Hotel</title>
-<meta name="description" content="Spend the day at FootePrints, 9 AM to 5 PM: the beach, the infinity pool, loungers, towels and a welcome drink. US$30 for adults, US$20 for ages 4 to 12.">
+<meta name="description" content="Spend the day at Negril FootePrints Hotel on Seven Mile Beach, 9 AM – 5 PM: beach, infinity pool, loungers, towels and a welcome drink. US$30 adults, US$20 ages 4–12.">
 <meta property="og:title" content="Day Pass on Seven Mile Beach">
-<meta property="og:description" content="Spend the day at FootePrints, 9 AM to 5 PM: the beach, the infinity pool, loungers, towels and a welcome drink. US$30 for adults, US$20 for ages 4 to 12.">
+<meta property="og:description" content="Spend the day at Negril FootePrints Hotel on Seven Mile Beach, 9 AM – 5 PM: beach, infinity pool, loungers, towels and a welcome drink. US$30 adults, US$20 ages 4–12.">
 <meta property="og:image" content="https://negrilfooteprints.com/img/daypass-hero.webp">
 <meta property="og:url" content="https://negrilfooteprints.com/day-pass/">
 <link rel="canonical" href="https://negrilfooteprints.com/day-pass/"><meta property="og:type" content="website">
@@ -55,6 +55,7 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
 .view.has-bar{padding-bottom:0}
 .view.has-bar footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 /* first-screen action */
+#doors{scroll-margin-top:84px}
 .hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px}
 .hero-cta .btn{width:auto; min-height:46px; padding:0 22px; flex:0 0 auto}
 .hero-cta .hc-2{display:inline-flex; align-items:center; min-height:46px; padding:0 20px; border-radius:var(--r-btn,12px); border:1px solid rgba(255,255,255,.6); color:#fff; font-weight:600; font-size:15px; background:rgba(10,44,50,.25); cursor:pointer; font-family:inherit; text-decoration:none}
@@ -82,20 +83,86 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
   #rooms .rcard .rc-facts{gap:6px}
 }
 @media (min-width:900px) and (max-width:1179px){ #rooms .rcard, #rooms .rcard:nth-child(even){height:548px} }
+</style><style id="fix_daypass_spa_etc-css">
+/* --- shared by the five pages (report C) --- */
+.hero-note{margin:8px 0 0; font-size:13.5px; font-weight:500; color:rgba(255,255,255,.92); text-shadow:0 1px 8px rgba(6,38,44,.5)}
+.c-more .cm-p{display:inline}
+@media (max-width:719px){ .c-more .cm-row{grid-template-columns:1fr} .c-more .cm-row a{font-size:14.5px; padding:11px 8px} }
+@media (max-width:719px){ .cgrid.dpc{grid-template-columns:1fr 1fr} .cgrid.dpc .cc.wide{grid-column:1 / -1} .cgrid.dpc a[href^="tel"] b, .cgrid.dpc a[href^="https://wa.me"] b{white-space:nowrap; font-size:clamp(13px,3.9vw,16px)} }
+@media (min-width:900px){
+  #dp-reviews .gal-head, #spa-reviews .gal-head{display:none}
+  #dp-reviews .rev-row, #spa-reviews .rev-row{align-items:start}
+}
+@media (min-width:720px){ #view-spa .bar button.a1, #view-soundscape .bar button.a1{flex:0 0 320px} }
+/* Day Pass */
+#dp-good .gtk.four{grid-template-columns:1fr}
+@media (min-width:720px){ #dp-good .gtk.four{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1180px){ #dp-good .gtk.four{grid-template-columns:repeat(4,1fr)} #dp-good .gk dd{font-size:14px} #dp-good .gk dt{font-size:13.5px} }
+.more-img a[href="/dining/"] img[src$="gatsbys.webp"]{object-position:50% 70%}
+/* Spa */
+.spa-facts .sf-x{display:block; font-size:12px; line-height:1.35; margin-top:2px}
+#spa-menu .menu-group h3{font-family:var(--display); font-weight:400; font-size:24px; line-height:1.2; margin:0; padding-bottom:8px; color:#fff; border-bottom:1px solid rgba(255,255,255,.35)}
+#spa-menu .treat .desc{color:var(--on-dark-soft); font-size:14px; line-height:1.5; max-width:62ch}
+#spa-menu .tr-req{display:inline; margin-left:6px; padding:0; background:none; border:0; border-bottom:1.5px solid rgba(125,211,188,.55); font:600 13.5px/1.3 var(--body); color:var(--seafoam); cursor:pointer; white-space:nowrap}
+#spa-menu .tr-req:hover{border-bottom-color:var(--seafoam)}
+#spa-good .gk dd{max-width:62%}
+/* All-Inclusive Plan and Airport transfer */
+.fc-top{display:grid; gap:16px}
+.fc-prices .price b{font-size:clamp(21px,6.2vw,30px)!important; white-space:nowrap}
+.fc-prices .price span{line-height:1.35}
+@media (max-width:719px){ .fc-prices .price{padding:14px 10px} .fc-prices .price span{font-size:12px} }
+.fc-prices .note b{font-weight:600; color:var(--ink)}
+.fc-btns{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.fc-btns .btn{width:auto; flex:0 0 auto; padding:0 24px; text-decoration:none}
+@media (max-width:719px){ .fc-btns .btn{flex:1 1 100%} }
+.band.dark .fc-btns .btn-line{background:transparent; color:#fff; border-color:rgba(255,255,255,.55)}
+.fc-note{margin:0; font-size:13.5px; line-height:1.5; color:var(--ink-soft)}
+.fc-note a, .fc-mail a, .fc-p a{color:var(--seafoam-ink); text-decoration:underline; text-underline-offset:2px; font-weight:600}
+.band.dark .fc-p a{color:var(--seafoam)}
+.fc-p{margin:0; font-size:16px; line-height:1.6; max-width:70ch}
+.band.dark .fc-p{color:var(--on-dark)}
+.fc-mail{margin:6px 0 0; font-size:15.5px; line-height:1.6}
+.ai-cards{display:grid; gap:12px}
+@media (min-width:720px){ .ai-cards{grid-template-columns:1fr 1fr} }
+.ai-card{background:var(--shell); color:var(--ink); border-radius:var(--r-card); padding:22px 22px 22px; display:grid; gap:16px; align-content:start}
+.ai-card h3{font-family:var(--display); font-weight:400; font-size:23px; line-height:1.2; margin:0; color:var(--ink)}
+.ai-card ul{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+.ai-card li{display:grid; grid-template-columns:42px 1fr; gap:14px; align-items:center; font-size:15.5px; line-height:1.5}
+.ai-card li b{font-weight:600}
+.ai-card .ic{display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:var(--ocean); color:var(--seafoam)}
+.ai-card.no{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); color:var(--on-dark)}
+.ai-card.no h3{color:#fff}
+.ai-card.no p{margin:0; font-size:15px; line-height:1.5; color:var(--on-dark-soft)}
+.ai-card.no ul{gap:9px}
+.ai-card.no li{grid-template-columns:22px 1fr; gap:10px}
+.ai-card.no .ic{width:22px; height:22px; background:none; color:var(--seafoam)}
+.ai-card.no .ic svg{width:18px; height:18px}
+.fc-points{list-style:none; margin:0; padding:0; display:grid}
+.fc-points li{padding:13px 0; border-bottom:1px solid var(--line); font-size:15.5px; line-height:1.6; max-width:78ch}
+.fc-points li:last-child{border-bottom:0}
+.fc-points li b{font-weight:600}
+.fc-ways{display:grid; gap:10px}
+@media (min-width:900px){ .fc-ways{grid-template-columns:repeat(3,1fr)} .fc-ways.two{grid-template-columns:1fr 1.25fr; align-items:start} }
+.fc-ways .gk p{margin:0; font-size:15px; line-height:1.55; color:var(--on-dark)}
+#view-transfer .fc-ways .gk .steps a{color:var(--seafoam); text-decoration:underline; text-underline-offset:2px; font-weight:600; overflow-wrap:anywhere}
+.fc-ways .gk p a{color:var(--seafoam); text-decoration:underline; text-underline-offset:2px; font-weight:600; overflow-wrap:anywhere}
+.fc-ways .gk .steps li{font-size:15px; padding:11px 0}
+#view-allinclusive .band, #view-transfer .band{margin-top:0}
+#view-allinclusive .fc-top, #view-transfer .fc-top{padding-bottom:34px}
 </style></head>
 <body>
 <section class="view has-bar dp" id="view-daypass" data-title="Day Pass" data-shown>
 <div class="topbar tb2"><div class="wrap"><button class="mb" type="button" aria-haspopup="dialog" aria-controls="fp-menu" data-umami-event="menu-open"><i class="ham" aria-hidden="true"><b></b><b></b><b></b></i><span class="mb-l">Menu</span></button><a class="brand" href="/" data-umami-event="topbar-logo"><img class="brand-h" src="/img/logo-horiz-ocean.png" alt="Negril FootePrints Hotel" width="152" height="34"></a><a class="bk" href="https://reserve.negrilfooteprints.com/daypass/?utm_source=website&utm_medium=site&utm_campaign=daypass" target="_blank" rel="noopener" data-umami-event="topbar-daypass"><span>Reserve</span><span class="bk-x">&nbsp;your day</span></a></div></div>
-<header class="sec-hero"><img src="/img/beach.webp" alt="Loungers and striped umbrellas by the pool in the garden" decoding="async"><div class="cap"><div class="wrap"><span class="eyebrow">Day Pass · daily 9 AM – 5 PM</span><h1>A whole day on <span class="nw">Seven Mile Beach.</span> <span class="h1b">No room key needed.</span></h1><div class="hero-cta"><a class="btn btn-main" href="https://reserve.negrilfooteprints.com/daypass/?utm_source=website&utm_medium=site&utm_campaign=daypass" target="_blank" rel="noopener" data-umami-event="daypass-hero">Reserve your day</a></div><!--/hero-cta--></div></div></header><nav class="navstrip has-op" aria-label="Sections"><div class="scroller"><a class="nav-i nav-home" href="/" data-umami-event="nav-home">Home</a><a class="nav-i" href="/stay/" data-umami-event="nav-stay">Stay</a><a class="nav-i" href="/day-pass/" data-umami-event="nav-daypass">Day Pass</a><a class="nav-i" href="/dining/" data-umami-event="nav-dining">Dining</a><a class="nav-i" href="/spa/" data-umami-event="nav-spa">Spa</a><a class="nav-i" href="/soundscape/" data-umami-event="nav-soundscape">Soundscape</a><a class="nav-i" href="/celebrations/" data-umami-event="nav-events">Celebrations</a><a class="nav-i" href="/retreats/" data-umami-event="nav-retreats">Retreats</a><a class="nav-i" href="/work-with-us/" data-umami-event="nav-work">Work with us</a></div><div class="onpage" role="navigation" aria-label="On this page"><div class="op-in"><a href="#dp-reviews" data-jump="dp-reviews" data-ev="onpage-daypass-reviews">Reviews</a><a href="#dp-gallery" data-jump="dp-gallery" data-ev="onpage-daypass-gallery">Gallery</a><a href="#dp-faq" data-jump="dp-faq" data-ev="onpage-daypass-faq">FAQ</a><a href="#dp-contacts" data-jump="dp-contacts" data-ev="onpage-daypass-contacts">Contacts</a></div></div></nav>
+<header class="sec-hero"><img src="/img/beach.webp" alt="Loungers and striped umbrellas by the pool in the garden" decoding="async"><div class="cap"><div class="wrap"><span class="eyebrow">Day Pass · daily 9 AM – 5 PM</span><h1>A whole day on <span class="nw">Seven Mile Beach.</span> <span class="h1b">No room key needed.</span></h1><div class="hero-cta"><a class="btn btn-main" href="https://reserve.negrilfooteprints.com/daypass/?utm_source=website&utm_medium=site&utm_campaign=daypass" target="_blank" rel="noopener" data-umami-event="daypass-hero">Reserve your day</a></div><!--/hero-cta--><p class="hero-note">$30 per adult · no payment online, you pay at the hotel</p></div></div></header><nav class="navstrip has-op" aria-label="Sections"><div class="scroller"><a class="nav-i nav-home" href="/" data-umami-event="nav-home">Home</a><a class="nav-i" href="/stay/" data-umami-event="nav-stay">Stay</a><a class="nav-i" href="/day-pass/" data-umami-event="nav-daypass">Day Pass</a><a class="nav-i" href="/dining/" data-umami-event="nav-dining">Dining</a><a class="nav-i" href="/spa/" data-umami-event="nav-spa">Spa</a><a class="nav-i" href="/soundscape/" data-umami-event="nav-soundscape">Soundscape</a><a class="nav-i" href="/celebrations/" data-umami-event="nav-events">Celebrations</a><a class="nav-i" href="/retreats/" data-umami-event="nav-retreats">Retreats</a><a class="nav-i" href="/work-with-us/" data-umami-event="nav-work">Work with us</a></div><div class="onpage" role="navigation" aria-label="On this page"><div class="op-in"><a href="#dp-reviews" data-jump="dp-reviews" data-ev="onpage-daypass-reviews">Reviews</a><a href="#dp-gallery" data-jump="dp-gallery" data-ev="onpage-daypass-gallery">Gallery</a><a href="#dp-faq" data-jump="dp-faq" data-ev="onpage-daypass-faq">FAQ</a><a href="#dp-contacts" data-jump="dp-contacts" data-ev="onpage-daypass-contacts">Contacts</a></div></div></nav>
 <div class="wrap sec-body dp-top">
-  <p class="lede">Your lounger is set, the towels are out, and the infinity pool is a few steps from the sand. Order lunch to your chair from Blushy's Bar &amp; Grill and stay until five.</p>
+  <p class="lede">Your lounger is set, the towels are out, and the infinity pool is a few steps from the sand. Order lunch from Blushy’s Bar &amp; Grill and stay until five.</p>
 
   <div class="prices three">
-    <div class="price"><b>$30</b><span>per adult</span></div>
+    <div class="price"><b>$30</b><span>per adult, 13 and over</span></div>
     <div class="price"><b>$20</b><span>per child, 4–12</span></div>
     <div class="price"><b>Free</b><span>ages 0–3</span></div>
-    <div class="limited"><span class="dot" aria-hidden="true"></span>Limited spaces each day. Reserve ahead to secure yours.</div>
-    <div class="note">Paid at the hotel by card on the day. The property is cashless.</div>
+    <div class="limited"><span class="dot" aria-hidden="true"></span>20 guests a day, up to 10 per booking. Reserve ahead.</div>
+    <div class="note">Paying in Jamaican dollars? The hotel rate is J$160 = US$1.</div>
   </div>
 
   <div class="cta">
@@ -105,12 +172,12 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
 </div>
 
 <section class="band dark" id="dp-inc" aria-labelledby="dpi-h"><div class="wrap block dp-w">
-  <h2 class="label" id="dpi-h">What's included</h2>
-  <ul class="inc"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6 4z"/><path d="M6.6 9h10.8"/><path d="M14 4l2.2-2.5"/></svg><span>A welcome drink when you arrive</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7.5h14M5 16.5h14"/></svg><span>Towels for the day</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a2 2 0 0 1 4 0M14 13V5.5a2 2 0 0 1 4 0M8 9h6"/><path d="M2 16c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg><span>The infinity pool</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 18 0H3z"/><path d="M12 11v10M12 21H8.5"/></svg><span>Loungers and umbrellas</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.2"/><path d="M12 1.6v1.2M5 7.5h1.3M17.7 7.5H19M7 2.8l.9.9M17 2.8l-.9.9"/><path d="M2 16c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg><span>Your spot on Seven Mile Beach</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg><span>A lifeguard on the beach</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V8a4 4 0 0 1 8 0"/><path d="M10.5 11h7a3.5 3.5 0 0 0-7 0z"/><path d="M12 14.5v1.3M14 14.5v1.3M16 14.5v1.3M13 18v1.3M15 18v1.3"/></svg><span>An outdoor beach shower</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M14.5 12h.01"/><path d="M3 21h18"/></svg><span>Restrooms by the beach, with space to change</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8z"/><path d="M12 17v4"/></svg><span>Power outlets to charge your phone</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c4 3 16 3 20 0-4-3-16-3-20 0z"/><path d="M5 6l14 14"/><path d="M3 4l3.2.8-.8 2.4zM21 22l-3.2-.8.8-2.4z"/></svg><span>Complimentary kayaks</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18"/><path d="M7.5 3v12.5M16.5 3v12.5"/><path d="M5.5 15.5h13v2.5h-13z"/></svg><span>The FootePrints swing</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.6"/></svg><span>Board games</span></li></ul>
+  <h2 class="label" id="dpi-h">What’s included</h2>
+  <ul class="inc"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6 4z"/><path d="M6.6 9h10.8"/><path d="M14 4l2.2-2.5"/></svg><span>A welcome drink when you arrive</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7.5h14M5 16.5h14"/></svg><span>Towels for the day</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a2 2 0 0 1 4 0M14 13V5.5a2 2 0 0 1 4 0M8 9h6"/><path d="M2 16c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg><span>The infinity pool</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 18 0H3z"/><path d="M12 11v10M12 21H8.5"/></svg><span>Loungers and umbrellas</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.2"/><path d="M12 1.6v1.2M5 7.5h1.3M17.7 7.5H19M7 2.8l.9.9M17 2.8l-.9.9"/><path d="M2 16c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg><span>Your spot on Seven Mile Beach</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg><span>A lifeguard on the beach</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V8a4 4 0 0 1 8 0"/><path d="M10.5 11h7a3.5 3.5 0 0 0-7 0z"/><path d="M12 14.5v1.3M14 14.5v1.3M16 14.5v1.3M13 18v1.3M15 18v1.3"/></svg><span>An outdoor beach shower</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M14.5 12h.01"/><path d="M3 21h18"/></svg><span>Restrooms by the beach</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8z"/><path d="M12 17v4"/></svg><span>Power outlets to charge your phone</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c4 3 16 3 20 0-4-3-16-3-20 0z"/><path d="M5 6l14 14"/><path d="M3 4l3.2.8-.8 2.4zM21 22l-3.2-.8.8-2.4z"/></svg><span>Complimentary kayaks</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18"/><path d="M7.5 3v12.5M16.5 3v12.5"/><path d="M5.5 15.5h13v2.5h-13z"/></svg><span>The FootePrints swing</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.6"/></svg><span>Board games</span></li></ul>
   <div class="not-inc">
     <span class="ni-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v6.5a2 2 0 0 0 2 2V21M11 3v6.5a2 2 0 0 1-2 2M9 3v5.5"/><path d="M17 21V3c-2.2 1-3.3 3.6-3.3 7.5H17"/></svg></span>
     <div><b>Food and drinks are not included</b>
-    <p>Order lunch and drinks from Blushy's Bar &amp; Grill at an extra cost, and they're brought to your lounger.</p>
+    <p>Order lunch and drinks from Blushy’s Bar &amp; Grill at an extra cost, and they’re brought to your lounger.</p>
     <a class="act" href="/dining/lunch/" data-umami-event="daypass-to-lunch">See the lunch menu <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
 </div></section>
@@ -126,7 +193,7 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
   </ol>
   <div class="after">
     <span class="when">After five</span>
-    <p>The Day Pass ends at 5 PM, but nobody will rush you off the beach. Stay for the sunset, order a drink or a snack from Blushy’s (open until 6), and stay on for dinner at Gatsby’s from 6 PM.</p>
+    <p>The Day Pass ends at 5 PM, but nobody will rush you off the beach. Stay for the sunset, order a drink or a snack from Blushy’s Bar &amp; Grill (open until 6 PM), and stay on for dinner at Gatsby’s Restaurant from 6 PM. Happy hour at Blushy’s Bar &amp; Grill is 4 – 6 PM daily.</p>
   </div>
 </div></section>
 
@@ -142,21 +209,21 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
 
 <section class="band dark" id="dp-good" aria-labelledby="dpk-h"><div class="wrap block dp-w">
   <h2 class="label" id="dpk-h">Good to know</h2>
-  <div class="gtk">
+  <div class="gtk four">
     <div class="gk">
       <h3>Your day</h3>
       <dl>
         <div><dt>Hours</dt><dd>9 AM – 5 PM daily</dd></div>
-        <div><dt>Spaces</dt><dd>Limited, reserve ahead</dd></div>
-        <div><dt>Price</dt><dd>Same for the whole day</dd></div>
+        <div><dt>Spaces</dt><dd>20 guests a day</dd></div>
+        <div><dt>One booking</dt><dd>Up to 10 guests</dd></div>
       </dl>
-      <p class="gk-note">Arrive late or leave early, the price stays the same.</p>
+      <p class="gk-note">One price, whether you come for an hour or the whole day.</p>
     </div>
     <div class="gk">
       <h3>Paying</h3>
       <dl>
         <div><dt>When</dt><dd>At the hotel, on the day</dd></div>
-        <div><dt>How</dt><dd>By card, we're cashless</dd></div>
+        <div><dt>How</dt><dd>By card, we’re cashless</dd></div>
         <div><dt>Exchange rate</dt><dd>J$160 = US$1</dd></div>
       </dl>
       <p class="gk-note">All prices in US dollars (USD)</p>
@@ -165,33 +232,33 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
       <h3>Before you come</h3>
       <dl>
         <div><dt>Food &amp; drinks</dt><dd>Not included</dd></div>
-        <div><dt>Parking</dt><dd>On site</dd></div>
+        <div><dt>Parking</dt><dd>Free, on site</dd></div>
       </dl>
-      <p class="gk-sub">Closed to day visitors</p>
+      <p class="gk-sub">No Day Pass on these days</p>
       <p class="gk-note">24 December – 1 January, on Jamaican public holidays and on private event days.</p>
-    </div>
+    </div><div class="gk gk-kids"><h3>With children</h3><dl><div><dt>Ages 0–3</dt><dd>Free</dd></div><div><dt>Ages 4–12</dt><dd>$20</dd></div><div><dt>Pool</dt><dd>Up to 4.5 ft deep</dd></div><div><dt>High chairs</dt><dd>Yes</dd></div></dl><p class="gk-note">A lifeguard is on duty and children swim with an adult. Baby food and toddler snacks are welcome.</p></div><!--/gk-kids-->
   </div>
 </div></section>
 
 <section class="band" id="dp-faq" aria-labelledby="dpf-h"><div class="wrap block dp-w">
   <h2 class="label" id="dpf-h">Day Pass questions</h2>
-  <div class="faq"><details class="qa" data-umami-event="dp-faq-0"><summary><span>Can I book a Day Pass for today?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p><strong>Yes.</strong> Same-day bookings are welcome: reserve online, then come straight over.</p></div></details><details class="qa" data-umami-event="dp-faq-1"><summary><span>Can I come without booking?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>You can try, but <strong>we can’t promise you a spot</strong>. Day Pass spaces are <strong>limited each day</strong>, and the beach closes to day visitors from 24 December to 1 January, on Jamaican public holidays and on private event days.</p><p>To be sure of your day, <strong>reserve online before you come</strong>.</p></div></details><details class="qa" data-umami-event="dp-faq-2"><summary><span>What happens if it rains?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>The Day Pass goes ahead <strong>rain or shine</strong>, and we don’t refund it for the weather once you’ve arrived.</p><p>Please <strong>check the forecast before you come</strong>. If it doesn’t look good, you can <strong>move your Day Pass to another date</strong> before your visit.</p></div></details><details class="qa" data-umami-event="dp-faq-3"><summary><span>Is it cheaper if I arrive late or leave early?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>No. <strong>The price is the same for the day</strong>, whether you arrive at 9 AM or 1 PM, and whether you leave at noon or at 5.</p></div></details><details class="qa" data-umami-event="dp-faq-4"><summary><span>Can I book for a big group?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>Yes, online like any other booking. You can add <strong>up to 10 people in one booking</strong>; for a bigger group, simply make a second booking for the same date.</p><p>Spaces are limited each day, so <strong>book early</strong> for a group.</p></div></details><details class="qa" data-umami-event="dp-faq-5"><summary><span>If we eat at the restaurant, can we stay on the beach?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>A meal at Blushy’s or Gatsby’s <strong>doesn’t include the beach or the pool</strong>.</p><p>To spend the day on the loungers, <strong>book a Day Pass</strong>, then order food and drinks to your chair.</p></div></details><details class="qa" data-umami-event="dp-faq-6"><summary><span>Can we bring our own food and drinks?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>Food and drinks are served by <strong>Blushy’s Bar &amp; Grill</strong>, so please don’t bring your own.</p><p><strong>Baby food and snacks for little ones are of course fine.</strong></p></div></details><details class="qa" data-umami-event="dp-faq-7"><summary><span>Do children need a ticket?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>Yes, please add everyone to your booking: <strong>$20 for ages 4–12</strong>, and a <strong>free ticket for ages 0–3</strong>, so we know how many of you are coming.</p></div></details></div>
+  <div class="faq"><details class="qa" data-umami-event="dp-faq-0"><summary><span>Can I book a Day Pass for today?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p><strong>Yes.</strong> Same-day bookings are welcome: reserve online, then come straight over.</p></div></details><details class="qa" data-umami-event="dp-faq-1"><summary><span>Can I come without booking?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>You can try, but <strong>we can’t promise you a spot</strong>. We welcome <strong>20 Day Pass guests a day</strong>, and there is no Day Pass from 24 December to 1 January, on Jamaican public holidays and on private event days.</p><p>To be sure of your day, <strong>reserve online before you come</strong>.</p></div></details><details class="qa" data-umami-event="dp-faq-2"><summary><span>What happens if it rains?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>The Day Pass goes ahead <strong>rain or shine</strong>, and we don’t refund it for the weather once you’ve arrived.</p><p>Please <strong>check the forecast before you come</strong>. If it doesn’t look good, you can <strong>move your Day Pass to another date</strong> before your visit.</p></div></details><details class="qa" data-umami-event="dp-faq-3"><summary><span>Is it cheaper if I arrive late or leave early?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>No. <strong>The price is the same for the day</strong>, whether you arrive at 9 AM or 1 PM, and whether you leave at noon or at 5.</p></div></details><details class="qa" data-umami-event="dp-faq-4"><summary><span>Can I book for a big group?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>Yes, online like any other booking. You can add <strong>up to 10 people in one booking</strong>; for a bigger group, simply make a second booking for the same date.</p><p>Spaces are limited each day, so <strong>book early</strong> for a group.</p></div></details><details class="qa" data-umami-event="dp-faq-5"><summary><span>If we eat at the restaurant, can we stay on the beach?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>A meal at Blushy’s Bar &amp; Grill or Gatsby’s Restaurant <strong>doesn’t include the beach or the pool</strong>.</p><p>To spend the day on the loungers, <strong>book a Day Pass</strong>, then order food and drinks to your chair.</p></div></details><details class="qa" data-umami-event="dp-faq-6"><summary><span>Can we bring our own food and drinks?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>Food and drinks are served by <strong>Blushy’s Bar &amp; Grill</strong>, so please don’t bring your own.</p><p><strong>Baby food and snacks for little ones are of course fine.</strong></p></div></details><details class="qa" data-umami-event="dp-faq-7"><summary><span>Do children need a ticket?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>Yes, please add everyone to your booking: <strong>$20 for ages 4–12</strong>, and a <strong>free ticket for ages 0–3</strong>, so we know how many of you are coming. Guests 13 and over book as adults.</p></div></details></div>
 </div></section>
 
 <section class="band dark" id="dp-more" aria-labelledby="dpm-h"><div class="wrap block dp-w">
   <h2 class="label" id="dpm-h">Make more of it</h2>
-  <div class="more-img"><a href="/stay/" data-umami-event="daypass-to-stay"><img src="/img/suite.webp" alt="" loading="lazy" decoding="async"><span class="mi-t"><span class="t">Staying the night? <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m">Rooms from <span class="rate">$259</span> per night for two, continental breakfast included</span></span></a><a href="/dining/" data-umami-event="daypass-to-dining"><img src="/img/g08.webp" alt="" loading="lazy" decoding="async"><span class="mi-t"><span class="t">Dinner at Gatsby’s <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m">Gatsby's Restaurant, 6 – 10 PM, last seating 9 PM</span></span></a><a href="/spa/" data-umami-event="daypass-to-spa"><img src="/img/spa.webp" alt="" loading="lazy" decoding="async"><span class="mi-t"><span class="t">Audrey's Spa <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m">Massages and treatments, from $45</span></span></a></div>
+  <div class="more-img"><a href="/stay/" data-umami-event="daypass-to-stay"><img src="/img/suite.webp" alt="" loading="lazy" decoding="async"><span class="mi-t"><span class="t">Staying the night? <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m">Rooms from <span class="rate">$259</span> per night for two, continental breakfast included</span></span></a><a href="/dining/" data-umami-event="daypass-to-dining"><img src="/img/gatsbys.webp" alt="" loading="lazy" decoding="async"><span class="mi-t"><span class="t">Dinner at Gatsby’s <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m">Gatsby’s Restaurant, 6 – 10 PM, last seating 9 PM</span></span></a><a href="/spa/" data-umami-event="daypass-to-spa"><img src="/img/spa.webp" alt="" loading="lazy" decoding="async"><span class="mi-t"><span class="t">Audrey’s Spa <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m">Treatments from $45, massages from $90</span></span></a></div>
 </div></section>
 
 <section class="band" id="dp-contacts" aria-labelledby="dpc-h"><div class="wrap block dp-w">
   <h2 class="label" id="dpc-h">Contacts</h2>
   <div class="cgrid dpc">
-    <a class="cc" href="https://wa.me/18558223591?text=Hello%20FootePrints%21%20I%20have%20a%20question%20about%20the%20Day%20Pass." target="_blank" rel="noopener" data-umami-event="daypass-whatsapp"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp</span><b>+1 855 822-3591</b></a>
-    <a class="cc" href="tel:+17187850558" data-umami-event="daypass-phone"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 13.5V17a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call</span><b>+1 718 785-0558</b></a>
+    <a class="cc" href="https://wa.me/18558223591?text=Hello%20FootePrints%21%20I%20have%20a%20question%20about%20the%20Day%20Pass." target="_blank" rel="noopener" data-umami-event="daypass-whatsapp"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>WhatsApp</span><b>+1 (855) 822-3591</b></a>
+    <a class="cc" href="tel:+17187850558" data-umami-event="daypass-phone"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 13.5V17a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call</span><b>+1 (718) 785-0558</b></a>
     <a class="cc wide" href="mailto:frontdesk@negrilfooteprints.com" data-umami-event="daypass-email"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>Day Pass questions</span><b>frontdesk@negrilfooteprints.com</b></a>
     <a class="cc wide addr" href="https://maps.google.com/?cid=14330021778143336711" target="_blank" rel="noopener" data-umami-event="daypass-address"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>Address</span><b>Norman Manley Blvd, Seven Mile Beach, Negril</b></a>
   </div>
-  <div class="c-more"><span class="cm-l">Local calls in Jamaica · <b>phone calls only</b>, no WhatsApp</span><div class="cm-row"><a href="tel:+18766010028" data-umami-event="daypass-phone-jm"><span class="cm-p">+1 </span>876 601-0028</a><a href="tel:+18769406707" data-umami-event="daypass-phone-2"><span class="cm-p">+1 </span>876 940-6707</a><a href="tel:+18769406487" data-umami-event="daypass-phone-3"><span class="cm-p">+1 </span>876 940-6487</a></div></div><div class="c-map"><iframe title="Map: FootePrints on Seven Mile Beach, Negril" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=18.30826,-78.33790&amp;t=k&amp;z=17&amp;hl=en&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe><a class="c-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=18.30826%2C-78.33790" target="_blank" rel="noopener" data-umami-event="map-open">Open in Google Maps</a></div>
+  <div class="c-more"><span class="cm-l">Local calls in Jamaica · <b>phone calls only</b>, no WhatsApp</span><div class="cm-row"><a href="tel:+18766010028" data-umami-event="daypass-phone-jm"><span class="cm-p">+1 </span>(876) 601-0028</a><a href="tel:+18769406707" data-umami-event="daypass-phone-2"><span class="cm-p">+1 </span>(876) 940-6707</a><a href="tel:+18769406487" data-umami-event="daypass-phone-3"><span class="cm-p">+1 </span>(876) 940-6487</a></div></div><div class="c-map"><iframe title="Map: FootePrints on Seven Mile Beach, Negril" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=18.30826,-78.33790&amp;t=k&amp;z=17&amp;hl=en&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe><a class="c-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=18.30826%2C-78.33790" target="_blank" rel="noopener" data-umami-event="map-open">Open in Google Maps</a></div>
 </div></section>
 <footer><div class="wrap foot"><div class="pills"><a class="pill" href="https://www.instagram.com/negrilfooteprintshotel/" target="_blank" rel="noopener" data-umami-event="ig-hotel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Hotel</span></a><a class="pill" href="https://www.instagram.com/footeprints_dining/" target="_blank" rel="noopener" data-umami-event="ig-dining"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Dining</span></a><a class="pill" href="https://www.tiktok.com/@negrilfooteprintshotel" target="_blank" rel="noopener" data-umami-event="tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.3 1.8 3.8 4.1 4.1v3.2c-1.5 0-2.9-.4-4.1-1.2v6.4a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.3a2.4 2.4 0 1 0 1.5 2.2V3h3.2z"/></svg><span>TikTok</span></a><a class="pill" href="https://www.facebook.com/footeprintsnegril" target="_blank" rel="noopener" data-umami-event="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.3H7.9v3.1h2.6V21h3.1z"/></svg><span>Facebook</span></a></div><p>Family-owned on Seven Mile Beach since 1985<br>Owned and operated by <span style="white-space:nowrap">Foote Prints on the Sands Hotel Limited</span><br>Norman Manley Boulevard, Negril, Jamaica<br>AAA Three Diamond · All prices in US dollars (USD)</p><img src="/img/logo-white.png" alt="Negril FootePrints Hotel" width="140"><div class="credit"><span>© 2026 Negril FootePrints Hotel. All rights reserved. <a href="/privacy-policy/" style="white-space:nowrap">Privacy policy</a></span><span>Website design &amp; development by <a href="https://www.instagram.com/kari_gall_ja/" target="_blank" rel="noopener" data-umami-event="credit-karina">Karina Galliamova</a></span></div></div></footer>
 <div class="bar"><a class="a1" href="https://reserve.negrilfooteprints.com/daypass/?utm_source=website&utm_medium=site&utm_campaign=daypass" target="_blank" rel="noopener" data-umami-event="daypass-reserve-bar">Reserve your day</a></div>
@@ -274,5 +341,18 @@ body:has(.view.has-bar) .cookie{bottom:calc(80px + env(safe-area-inset-bottom,0p
   });
 })();
 </script>
-</body>
+<script id="fix_daypass_spa_etc-js">
+(function(){
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var a = t.closest('a[data-spa-book]'); if (a) e.preventDefault();
+    var b = t.closest('[data-spa-pick]'); if (!b) return;
+    var f = document.getElementById('spa-form'); if (!f || !f.t1) return;
+    var n = b.getAttribute('data-spa-pick') + ' · ', o = f.t1.options;
+    for (var i = 0; i < o.length; i++) {
+      if (o[i].value.indexOf(n) === 0) { f.t1.selectedIndex = i; f.t1.dispatchEvent(new Event('change', {bubbles:true})); break; }
+    }
+  });
+})();
+</script></body>
 </html>
