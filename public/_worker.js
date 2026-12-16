@@ -23,7 +23,7 @@ const OLD_PREFIX = [['/accommodation/', '/stay/#rooms'], ['/services/', '/stay/'
 // 307/308 keep the method and body, so a payment in progress at the switch still completes.
 const TO_BOOK = ['/search-results/', '/search-availability/', '/booking-confirmation/', '/booking-cancellation/', '/cart/', '/checkout/', '/my-account/',
                  '/fac-3ds-redirect/', '/fac-confirm-transaction/', '/wp-admin/', '/wp-login.php', '/wp-json/', '/wp-content/', '/wp-includes/'];
-const PAGES = ['/stay', '/all-inclusive', '/day-pass', '/dining', '/spa', '/soundscape', '/celebrations', '/retreats', '/work-with-us', '/privacy-policy',
+const PAGES = ['/stay', '/all-inclusive', '/airport-transfer', '/day-pass', '/dining', '/spa', '/soundscape', '/celebrations', '/retreats', '/work-with-us', '/privacy-policy',
                '/dining/breakfast', '/dining/lunch', '/dining/dinner', '/dining/drinks'];
 const CODES = {
   'hotel suite king': 'HSK', 'hotel suite double': 'HSD',
