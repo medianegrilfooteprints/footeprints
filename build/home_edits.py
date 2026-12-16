@@ -82,6 +82,9 @@ CSS = '''<style id="home-edits-css">
 @media (min-width:720px){ .tiles .tile.hm-half{grid-column:span 2; aspect-ratio:3/2} .tiles .tile.hm-half .txt{padding:22px 24px 20px; gap:5px} .tiles .tile.hm-half .t{font-size:36px} .tiles .tile.hm-half .m{font-size:14.5px} }
 .tile.hm-half[href="/stay/"] img{object-position:50% 45%}
 .tile.hm-half[href="/dining/"] img{object-position:50% 55%}
+/* hero: drone video (15 Dec 2026). The photo stays until the video really plays; phones get a light vertical cut */
+.hub-hero > video.bg-v{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease}
+.hub-hero.has-v > video.bg-v{opacity:1}
 /* What's on: every card says why and has one button */
 .on-row.on-sell .on-card{grid-template-rows:auto 1fr auto}
 .on-sell .on-txt{align-content:start}
@@ -209,6 +212,21 @@ def home():
         t = t.replace('</head>', CSS + '</head>', 1); note('  home: styles added')
     # 1. Stay and Dining as compact cards
     t = region(t, ['<div class="hm-pair">', '<nav class="tiles" aria-label="Options">'], '<a class="tile" href="/day-pass/"', PAIR, 'home: Stay and Dining cards')
+    # 0. hero: drone video on laptops, photo stays on phones
+    VID = ('<video class="bg-v" muted loop playsinline preload="none" aria-hidden="true" data-wide="/img/hero-drone.mp4" data-phone="/img/hero-drone-phone.mp4"></video>'
+           '<script>(function(){var v=document.querySelector(".hub-hero > video.bg-v");if(!v)return;'
+           'if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;'
+           'var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;'
+           'v.src=matchMedia("(min-width:720px)").matches?v.dataset.wide:v.dataset.phone;'
+           'v.addEventListener("playing",function(){v.parentNode.classList.add("has-v");},{once:true});'
+           'var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>')
+    t = re.sub(r'\n  <video class="bg-v".*?</script>', '', t, count=1, flags=re.S)
+    if 'class="bg-v"' not in t:
+        i = t.find('<img class="bg" src="/img/daypass-hero.webp"')
+        j = t.find('>', i) + 1 if i >= 0 else -1
+        if j > 0:
+            t = t[:j] + '\n  ' + VID + t[j:]; note('  home: drone video added to hero (laptops)')
+        else: note('  !! home: hero image not found for video')
     # 2. team reels out
     t2 = re.sub(r'\n  <div class="team">.*?</div></div>(?=\n</div></section>)', '', t, count=1, flags=re.S)
     if t2 == t: t2 = re.sub(r'<div class="team">.*?</div></div>(?=\n</div></section>)', '', t, count=1, flags=re.S)
