@@ -42,25 +42,11 @@ html.at-foot .bird-fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))!impor
 </style>
 <style>.foot .credit a.pp{color:inherit;white-space:nowrap}</style>
 <style id="home-edits-css">
-/* home edits, 15 Dec 2026: Stay and Dining as two compact cards */
-.hm-pair{display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:10px}
-.hm-card{display:grid; grid-template-columns:40% 1fr; min-height:136px; background:var(--sand); border-radius:var(--r-card); overflow:hidden; color:var(--ink); text-decoration:none; transition:background .2s ease}
-.hm-card:hover{background:#e6e0d4}
-.hm-img{position:relative; overflow:hidden; min-height:100%}
-.hm-img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s ease}
-.hm-card:hover .hm-img img{transform:scale(1.035)}
-.hm-x{display:flex; flex-direction:column; justify-content:center; gap:5px; padding:14px 16px; min-width:0}
-.hm-t{font-family:var(--display); font-weight:400; font-size:22px; line-height:1.15}
-.hm-m{font-size:13px; line-height:1.45; color:var(--ink-soft)}
-.hm-go{display:inline-flex; align-items:center; gap:6px; margin-top:6px; font-size:14px; font-weight:600; color:var(--seafoam-ink)}
-@media (min-width:720px){
-  .hm-pair{grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px}
-  .hm-card{grid-template-columns:44% 1fr; min-height:200px}
-  .hm-x{padding:20px 24px; gap:7px}
-  .hm-t{font-size:28px}
-  .hm-m{font-size:14px}
-}
-@media (prefers-reduced-motion:reduce){ .hm-img img{transition:none} .hm-card:hover .hm-img img{transform:none} }
+/* home edits, 15 Dec 2026: Stay and Dining are ordinary tiles, wide and low, side by side on a laptop */
+.tiles .tile.hm-half{grid-column:1 / -1; aspect-ratio:21/9}
+@media (min-width:720px){ .tiles .tile.hm-half{grid-column:span 2; aspect-ratio:21/9} .tiles .tile.hm-half .t{font-size:26px} }
+.tile.hm-half[href="/stay/"] img{object-position:50% 45%}
+.tile.hm-half[href="/dining/"] img{object-position:50% 55%}
 /* What's on: every card says why and has one button */
 .on-row.on-sell .on-card{grid-template-rows:auto 1fr auto}
 .on-sell .on-txt{align-content:start}
@@ -111,11 +97,9 @@ html.at-foot .bird-fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))!impor
 <div class="wrap">
   <section class="menu" aria-labelledby="m-h">
     <h2 class="label" id="m-h">What brings you here?</h2>
-    <div class="hm-pair">
-      <a class="hm-card" href="/stay/" data-umami-event="tile-stay"><span class="hm-img"><img src="/img/home-stay.webp" alt="An Oceanfront room with the Caribbean Sea through the balcony doors" decoding="async"></span><span class="hm-x"><span class="hm-t">Stay with us</span><span class="hm-m">Rooms from <span class="rate">$259</span> per night for two · Continental breakfast included</span><span class="hm-go">See rooms and book <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-      <a class="hm-card" href="/dining/" data-umami-event="tile-dining"><span class="hm-img"><img src="/img/home-dining.webp" alt="Tables set for lunch in Gatsby’s Restaurant" decoding="async"></span><span class="hm-x"><span class="hm-t">Dining</span><span class="hm-m">Breakfast and lunch at Blushy’s on the sand, dinner at Gatsby’s · Open to everyone</span><span class="hm-go">Menus and tables <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
-    </div>
     <nav class="tiles" aria-label="Options">
+      <a class="tile hm-half" href="/stay/" data-umami-event="tile-stay"><img src="/img/home-stay.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Stay with us</span><span class="m">Rooms from <span class="rate">$259</span> per night for two · Continental breakfast included</span></span></a>
+      <a class="tile hm-half" href="/dining/" data-umami-event="tile-dining"><img src="/img/home-dining.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Dining</span><span class="m">Blushy’s on the sand · dinner at Gatsby’s · Open to everyone</span></span></a>
       <a class="tile" href="/day-pass/" data-umami-event="tile-daypass"><img src="/img/tile-daypass.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Spend the day</span><span class="m">Day Pass · beach, infinity pool, loungers · 9 AM – 5 PM</span></span></a>
       <a class="tile" href="/spa/" data-umami-event="tile-spa"><img src="/img/spa.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Audrey's Spa</span><span class="m">Massages, facials, body treatments, from $45</span></span></a>
       <a class="tile" href="/celebrations/" data-umami-event="tile-events"><img src="/img/wedding.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Weddings &amp; celebrations</span><span class="m">Weddings, birthdays, private dinners</span></span></a>
