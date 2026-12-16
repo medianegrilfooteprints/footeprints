@@ -49,6 +49,9 @@ html.at-foot .bird-fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))!impor
 @media (min-width:720px){ .tiles .tile.hm-half{grid-column:span 2; aspect-ratio:3/2} .tiles .tile.hm-half .txt{padding:22px 24px 20px; gap:5px} .tiles .tile.hm-half .t{font-size:36px} .tiles .tile.hm-half .m{font-size:14.5px} }
 .tile.hm-half[href="/stay/"] img{object-position:50% 45%}
 .tile.hm-half[href="/dining/"] img{object-position:50% 55%}
+/* hero: drone video (15 Dec 2026). The photo stays until the video really plays; phones get a light vertical cut */
+.hub-hero > video.bg-v{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .8s ease}
+.hub-hero.has-v > video.bg-v{opacity:1}
 /* What's on: every card says why and has one button */
 .on-row.on-sell .on-card{grid-template-rows:auto 1fr auto}
 .on-sell .on-txt{align-content:start}
@@ -82,6 +85,7 @@ html.at-foot .bird-fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))!impor
 <main class="view" id="view-home" data-title="Negril FootePrints Hotel" data-shown>
 <div class="topbar tb2 sbar" aria-hidden="true"><div class="wrap"><button class="mb" type="button" tabindex="-1" aria-haspopup="dialog" aria-controls="fp-menu" data-umami-event="menu-open"><i class="ham" aria-hidden="true"><b></b><b></b><b></b></i><span class="mb-l">Menu</span></button><a class="brand" href="/" tabindex="-1" data-umami-event="topbar-logo"><img class="brand-h" src="/img/logo-horiz-ocean.png" alt="Negril FootePrints Hotel" width="152" height="34"></a><a class="bk" href="/stay/#rooms" tabindex="-1" data-umami-event="bar-book"><span>Book</span><span class="bk-x">&nbsp;a room</span></a></div></div><header class="hub-hero">
   <img class="bg" src="/img/daypass-hero.webp" alt="The pool, striped umbrellas and Seven Mile Beach from the terrace at FootePrints" fetchpriority="high">
+  <video class="bg-v" muted loop playsinline preload="none" aria-hidden="true" data-wide="/img/hero-drone.mp4" data-phone="/img/hero-drone-phone.mp4"></video><script>(function(){var v=document.querySelector(".hub-hero > video.bg-v");if(!v)return;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;v.src=matchMedia("(min-width:720px)").matches?v.dataset.wide:v.dataset.phone;v.addEventListener("playing",function(){v.parentNode.classList.add("has-v");},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script>
   <div class="hdr"><button class="mb" type="button" aria-haspopup="dialog" aria-controls="fp-menu" data-umami-event="menu-open"><i class="ham" aria-hidden="true"><b></b><b></b><b></b></i><span class="mb-l">Menu</span></button><a class="bk" href="/stay/#rooms" data-umami-event="hero-book"><span>Book</span><span class="bk-x">&nbsp;a room</span></a></div><div class="top"><img class="logo" src="/img/logo-white.png" alt="Negril FootePrints Hotel — Hotel, Spa, Restaurant" width="190"></div>
   <div class="inner">
     <span class="tag">The Soul of Seven Mile Beach</span>
