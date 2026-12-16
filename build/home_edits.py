@@ -1,7 +1,7 @@
 """Home page edits (15 December 2026, Karina's notes before launch). The built site in public/ is the source: this script edits it in place.
 Safe to run twice: every block is found by a marker and rewritten whole, so a second run changes nothing (and an edited text here
-replaces the old one on the next run). Run after make_allinclusive.py, then launch_links.py:
-  python3 build/home_edits.py && python3 build/launch_links.py
+replaces the old one on the next run). Run after make_allinclusive.py and make_kids.py, then launch_links.py:
+  python3 build/make_kids.py && python3 build/home_edits.py && python3 build/launch_links.py
 
 What it does
  1. Home: "Stay with us" and "Dining" become two compact cards side by side (new photos), the four tiles stay below.
@@ -12,6 +12,7 @@ What it does
  6. Doctor Bird greets with the questions of the page it is on (pages map in the bird data, greet() in site-0).
  7. Home: "More on Instagram" after the gallery removed.
  8. Home contacts: phones, then emails (celebration request form instead of the events address), then the address.
+ 9. Kids menu (15 Dec 2026, page made by make_kids.py): Home FAQ and Doctor Bird mention it; Golden Hour says free entry.
 Facts: 00 Опорные файлы/01 Паспорт отеля.md; Golden Hour from the GM's email of 14 Dec 2026.
 """
 import json, pathlib, re, sys
@@ -166,8 +167,9 @@ FAQ = '<div class="faq">' + ''.join([
        act('/all-inclusive/', 'The All-Inclusive Plan', 'faq-link-0-0')),
     qa(1, 'How do room prices work, and can children stay?',
        '<p>Our rates are <strong>per room for two adults</strong>, with continental breakfast included, plus taxes and fees. Each room on our Stay page shows its price per night.</p>'
-       '<p><strong>Children 0–12 stay at no extra charge.</strong> Most rooms take <strong>2 adults and 1 child</strong>. Rooms with <strong>two double beds</strong> (Hotel Suite Double, Ocean View Double and Pool Walk-out Double) take <strong>2 adults and 2 children</strong>. A third adult (13 and over) is <strong>$25 per night</strong>, taxes included. We have cribs, but no extra beds.</p>',
-       act('/stay/#rooms', 'See the rooms', 'faq-link-1-0')),
+       '<p><strong>Children 0–12 stay at no extra charge.</strong> Most rooms take <strong>2 adults and 1 child</strong>. Rooms with <strong>two double beds</strong> (Hotel Suite Double, Ocean View Double and Pool Walk-out Double) take <strong>2 adults and 2 children</strong>. A third adult (13 and over) is <strong>$25 per night</strong>, taxes included. We have cribs, but no extra beds.</p>'
+       '<p>Little ones 12 and under have their own <strong>Little Explorers kids menu</strong>.</p>',
+       act('/stay/#rooms', 'See the rooms', 'faq-link-1-0') + act('/dining/kids/', 'Kids menu', 'faq-link-1-1')),
     qa(8, 'Is breakfast included?',
        '<p><strong>Yes.</strong> A <strong>continental breakfast</strong> is included with every room, every morning from <strong>7:30 to 11 AM</strong> at Blushy’s Bar &amp; Grill: Jamaican Blue Mountain coffee, cold brew and teas, seasonal fresh fruit, cereals and granola, yogurt, and breakfast pastries with jams and butter.</p>'
        '<p>Hot dishes are <strong>à la carte</strong> from the breakfast menu. Children 12 and under have breakfast at no charge.</p>',
@@ -394,7 +396,7 @@ def transfer_page():
 # ---------------------------------------------------------------- Doctor Bird: per-page questions and fresher answers
 GH = ('<strong>Golden Hour at the Skywalk</strong> starts on <strong>Friday 18 December at 5 PM</strong>, then on 24, 25, 26 and 31 December and 1 and 2 January. '
       'A signature drum at 5 PM, a complimentary mini rum punch and Jamaican bites, live steel band music, cocktails and our signature song at sunset, then dinner at Gatsby’s. '
-      'Open to everyone, not only hotel guests.')
+      'Free entry, open to everyone, not only hotel guests.')
 TRANSFER_H = ('<p><strong>Yes.</strong> A private car from <strong>Sangster International Airport (MBJ)</strong> in Montego Bay, about 1 hour 30 minutes away: '
               '<strong>$125 one way</strong> or <strong>$250 round trip</strong> for 1–4 people, taxes included, and <strong>$25</strong> for each extra person.</p>'
               '<p>Add it when you book your room online, or email <strong>reservations@negrilfooteprints.com</strong> with your flight details. For more than 4 people, please email us.</p>')
@@ -418,6 +420,11 @@ PAGES = {
 }
 for k in ('menu-breakfast', 'menu-lunch', 'menu-dinner', 'menu-drinks'):
     PAGES[k] = PAGES['dining']
+PAGES['menu-kids'] = {'t': 'dining', 'n': 'the kids menu', 'hi': 'Ask me anything about <strong>dining with little ones</strong>: the kids menu, high chairs, booking a table and more.',
+                      'first': ['Do you have a children’s menu?', 'Do I need a reservation for dinner?', 'Do I need to stay at the hotel to eat here?', 'What if I have a food allergy?', 'How does “My order” work?', 'Are tax and service included in the prices?']}
+KIDS_H = ('<p><strong>Yes.</strong> Children are very welcome: little ones 12 and under have their own <strong>Little Explorers kids menu</strong>, '
+          'with chicken tenders, a mini cheeseburger, mac &amp; cheese and sweet treats. <strong>High chairs</strong> are available too.</p>')
+KIDS_LINE = '<p>Little ones 12 and under have their own <strong>Little Explorers kids menu</strong>.</p>'
 HOME_START = ['Is FootePrints all-inclusive?', 'How do room prices work, and can children stay?', 'Is breakfast included?',
               'Can I visit for the day or just for a meal?', 'Do I need a reservation for dinner?', 'Can you arrange an airport transfer?', 'What’s on at the hotel?']
 
@@ -439,8 +446,10 @@ def bird():
     it['l'] = [['Airport transfer', '#transfer'], ['Email reservations', 'mailto:reservations@negrilfooteprints.com?subject=Airport%20transfer']]
     # what's on: Golden Hour first
     it = Q['What’s on at the hotel?']
-    if 'Golden Hour' not in it['a']:
-        it['a'] = GH + '\n\n' + it['a']
+    parts = it['a'].split('\n\n')
+    if parts[0].startswith('<strong>Golden Hour'): parts[0] = GH   # an edited GH here replaces the old one
+    else: parts.insert(0, GH)
+    it['a'] = '\n\n'.join(parts)
     it['k'] = 'whats on events golden hour skywalk steel band rum punch sunset bonfire happy hour tonight evening'
     it['l'] = [['Book a table at Gatsby’s', 'https://reserve.negrilfooteprints.com/table/?utm_source=website&utm_medium=site&utm_campaign=gatsbys'], ['Soundscape', '#soundscape'], ['Drinks menu', '#menu-drinks']]
     # contacts: celebration requests go through the form
@@ -458,6 +467,19 @@ def bird():
     it = Q['Is there a local rate for Jamaican residents?']
     it['h'] = LOCAL_H; it['a'] = strip(LOCAL_H)
     it['l'] = [['Send me the local code', '#local-code'], ['WhatsApp reservations', 'https://wa.me/18558223591']]
+    # kids menu (15 Dec 2026, make_kids.py): the children's menu is here, and the answers about children and menus say so
+    it = Q['Do you have a children’s menu?']
+    it['h'] = KIDS_H; it['a'] = strip(KIDS_H)
+    it['k'] = 'children childrens child kids kid menu little explorers family families toddler toddlers high chair chairs'
+    it['l'] = [['Kids menu', '#menu-kids']]
+    it = Q['How do room prices work, and can children stay?']
+    if 'Little Explorers' not in it['h']:
+        it['h'] += KIDS_LINE; it['a'] = strip(it['h'])
+    if not any(l[1] == '#menu-kids' for l in it['l']): it['l'].append(['Kids menu', '#menu-kids'])
+    it = Q['Do I need to stay at the hotel to eat here?']
+    if not any(l[1] == '#menu-kids' for l in it['l']): it['l'].append(['Kids menu', '#menu-kids'])
+    it = Q['How does “My order” work?']
+    it['a'] = it['a'].replace('and drinks can go with any of them.', 'and drinks and kids dishes can go with any of them.')
     # home chips and per-page greetings
     idx = {it['q']: n for n, it in enumerate(D['items'])}
     D['start'] = [idx[q] for q in HOME_START if q in idx]
