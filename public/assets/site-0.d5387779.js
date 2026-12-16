@@ -660,7 +660,7 @@
     var fab = document.getElementById('bird-fab'), started = false, lastTopic = '';
     var TOP = {}; D.topics.forEach(function(t){ TOP[t.k] = t; });
     var VIEW = {stay: 'stay', daypass: 'daypass', dining: 'dining', 'menu-breakfast': 'dining', 'menu-lunch': 'dining', 'menu-dinner': 'dining', 'menu-drinks': 'dining',
-                spa: 'spa', events: 'events', retreats: 'retreats', soundscape: 'soundscape', work: 'work'};
+                spa: 'spa', events: 'events', retreats: 'retreats', soundscape: 'soundscape', work: 'work', allinclusive: 'stay', transfer: 'here'};
     var WA = 'https://wa.me/18558223591', MAIL = 'frontdesk@negrilfooteprints.com';
     var BIRD = fab.querySelector('svg').outerHTML;
     var STOP = ('a an the i we you u do does did is are am was can could my our your to for of in on at and or it its what whats how there have has with me be will would '
@@ -734,12 +734,15 @@
       lastTopic = it.t; track('bird-answer', {q: it.q.slice(0, 80)});
     }
     function greet(){
-      if (document.getElementById('view-soundscape')) {
-        var ssi = []; D.items.forEach(function(it, i){ if (it.t === 'soundscape') ssi.push(i); });
-        var bid = document.querySelector('.bird-id span'); if (bid) bid.textContent = 'Ask me anything about Soundscape';
-        bird('<p>Hi, I’m <strong>Doctor Bird</strong>. Ask me anything about <strong>Soundscape</strong>: the dates, tickets, the early list and the two ways to come.</p>'
-          + '<p>Type your question below, or tap one of these:</p>'
-          + chips(ssi.slice(0, 7).map(function(i){ return {i: i, n: D.items[i].q}; }).concat([{all: 1, n: 'Questions about the hotel'}])), true);
+      var P = (D.pages || {})[fpKey()];   // 15 Dec 2026: every page greets with its own questions (bird data: pages)
+      if (P && TOP[P.t]) {
+        var ids = [];
+        (P.first || []).forEach(function(q){ D.items.forEach(function(it, i){ if (it.q === q && ids.indexOf(i) < 0) ids.push(i); }); });
+        D.items.forEach(function(it, i){ if (it.t === P.t && ids.indexOf(i) < 0) ids.push(i); });
+        var bid = document.querySelector('.bird-id span'); if (bid) bid.textContent = 'Ask me anything about ' + P.n;
+        bird('<p>Hi, I’m <strong>Doctor Bird</strong>. ' + P.hi + '</p><p>Type your question below, or tap one of these:</p>'
+          + chips(ids.slice(0, P.max || 6).map(function(i){ return {i: i, n: D.items[i].q}; }).concat([{all: 1, n: 'Questions about the hotel'}])), true);
+        lastTopic = P.t;
         return;
       }
       bird('<p>Hi, I’m <strong>Doctor Bird</strong>, named after Jamaica’s national bird. Ask me anything about FootePrints: rooms, the Day Pass, dinner, the spa, weddings, retreats, working with us.</p>'
