@@ -89,6 +89,7 @@ CSS = '''<style id="home-edits-css">
 .on-row.on-sell .on-card{grid-template-rows:auto 1fr auto}
 .on-sell .on-txt{align-content:start}
 .on-sell .on-x{display:block; margin-top:6px; font-size:12.5px; font-weight:600; color:var(--seafoam-ink)}
+.on-sell .on-x .ox-a{display:block} .on-sell .on-x .ox-a + i{display:none}
 .on-sell .on-btn{margin:2px 16px 16px; min-height:44px; height:auto; padding:11px 14px; font-size:15px; justify-content:center; text-align:center; text-decoration:none}
 @media (max-width:719px){
   /* phones: one card per row, photo on the left, so the benefit line is read in full */
@@ -112,6 +113,20 @@ CSS = '''<style id="home-edits-css">
 #contacts .ct-g .cc b{overflow-wrap:normal; word-break:normal}
 @media (min-width:720px){ #contacts .ct-row{grid-template-columns:repeat(3,1fr); gap:10px} }
 @media (max-width:380px){ #contacts .ct-g .cc b{overflow-wrap:anywhere} }
+/* round 2 (15 Dec 2026): the phone hero is lighter: a smaller logo, no tagline, no line about the hotel, no Day Pass strip */
+@media (max-width:719px){
+  .hub-hero .top .logo{width:120px}
+  .hub-hero .inner{padding-top:calc(26px + 120px * 0.52 + 26px)}
+  .hub-hero .tag, .hub-hero .inner > h1 + p, .hub-hero .strip-sub{display:none}
+  .rooms-pill .l2 .l2-a, .rooms-pill .l2 .l2-a + i{display:none}
+}
+@media (min-width:720px){ .hub-hero .rooms-pill{max-width:470px} }
+/* Good to know: longer answers sit under their label */
+.gk dl div.gk-long{display:grid; gap:3px}
+.gk dl div.gk-long dd{text-align:left; font-weight:500; font-size:14.5px; line-height:1.45}
+.gk dl div.gk-long dd span{white-space:nowrap}
+/* reviews: three cards side by side on a laptop, so no "Swipe for more" there */
+@media (min-width:720px){ #reviews .swipe-hint{visibility:hidden} }
 </style>
 '''
 
@@ -121,7 +136,7 @@ PAIR = '''<nav class="tiles" aria-label="Options">
       '''
 
 WHATSON = f'''<div class="swipe on-row on-sell">
-    <div class="on-card"><img src="/img/on-goldenhour.webp" alt="Sofas and drinks on the Skywalk at sunset over Seven Mile Beach" loading="lazy" decoding="async"><span class="on-txt"><span class="when">From Friday 18 Dec · 5 PM</span><span class="what">Golden Hour at the Skywalk</span><span class="who">Live steel band, a complimentary mini rum punch and Jamaican bites, cocktails and our signature song at sunset. Open to everyone.</span><span class="on-x">18, 24, 25, 26 &amp; 31 Dec · 1 &amp; 2 Jan</span></span><a class="btn btn-main on-btn" href="{TABLE}&amp;utm_content=goldenhour" target="_blank" rel="noopener" data-umami-event="whatson-goldenhour">Reserve dinner after</a></div>
+    <div class="on-card"><img src="/img/on-goldenhour.webp" alt="Sofas and drinks on the Skywalk at sunset over Seven Mile Beach" loading="lazy" decoding="async"><span class="on-txt"><span class="when">From Friday 18 Dec · 5 PM</span><span class="what">Golden Hour at the Skywalk</span><span class="who">Live steel band, a complimentary mini rum punch and Jamaican bites, cocktails and our signature song at sunset. Open to everyone.</span><span class="on-x"><span class="ox-a">Free entry</span><i aria-hidden="true"> · </i><span>18, 24, 25, 26 &amp; 31 Dec · 1 &amp; 2 Jan</span></span></span><a class="btn btn-main on-btn" href="{TABLE}&amp;utm_content=goldenhour" target="_blank" rel="noopener" data-umami-event="whatson-goldenhour">Reserve dinner after</a></div>
     <div class="on-card"><img src="/img/dish.webp" alt="A table set for dinner at Gatsby’s" loading="lazy" decoding="async"><span class="on-txt"><span class="when">Every evening · 6 – 10 PM</span><span class="what">Dinner at Gatsby’s</span><span class="who">Jamaican and Caribbean flavours with international dishes, indoors and air-conditioned.</span><span class="on-x">Last seating at 9 PM</span></span><a class="btn btn-main on-btn" href="{TABLE}&amp;utm_content=whatson" target="_blank" rel="noopener" data-umami-event="whatson-dinner">Book a table</a></div>
     <div class="on-card"><img src="/img/on-daypass.webp" alt="Loungers and striped umbrellas by the pool, seen through palm leaves" loading="lazy" decoding="async"><span class="on-txt"><span class="when">Every day · 9 AM – 5 PM</span><span class="what">Day Pass on Seven Mile Beach</span><span class="who">The beach, the infinity pool, loungers, towels and a welcome drink, $30 per adult. Stay on for the sunset.</span><span class="on-x">Closed 24 Dec – 1 Jan</span></span><a class="btn btn-main on-btn" href="{DAYPASS}&amp;utm_content=whatson" target="_blank" rel="noopener" data-umami-event="whatson-daypass">Reserve a Day Pass</a></div>
     <div class="on-card"><img src="/img/on-soundscape.webp" alt="A drink in hand at sunset on Seven Mile Beach" loading="lazy" decoding="async"><span class="on-txt"><span class="when">28 – 31 May 2027</span><span class="what">Soundscape</span><span class="who">Four days of music, wellness and food by the sea. Tickets aren’t on sale yet.</span><span class="on-x">Hear first when they open</span></span><a class="btn btn-main on-btn" href="/soundscape/#ss-join" data-umami-event="whatson-soundscape">Join the early list</a></div>
@@ -134,6 +149,12 @@ def qa(n, q, body, links=''):
 def act(href, text, ev, ext=False):
     x = ' target="_blank" rel="noopener"' if ext else ''
     return f'<a class="act" href="{href}"{x} data-umami-event="{ev}">{text} {ARROW}</a>'
+
+# Local rate (round 2): the tick box only exists in the room request form, so online bookers get a local code by email
+LOCAL_H = ('<p><strong>Yes: 10% off the room</strong> for Jamaican residents. Leave your email and we’ll send you your <strong>local code</strong> to use when you book online. '
+           'If you request a room by email instead, tick <strong>I live in Jamaica</strong> in the request.</p>'
+           '<p>Please have a <strong>valid Jamaican ID or proof of residency</strong> ready: our reservations team may ask for it before payment, and the front desk checks it again at check-in. Without it, the standard rate applies.</p>'
+           '<p>The local rate isn’t available from 24 December to 2 January or on Jamaican public holidays.</p>')
 
 FAQ = '<div class="faq">' + ''.join([
     qa(0, 'Is FootePrints all-inclusive?',
@@ -151,16 +172,14 @@ FAQ = '<div class="faq">' + ''.join([
     qa(2, 'What should I know before I arrive?',
        '<p>Check-in is <strong>from 3 PM</strong> and check-out is <strong>by 12 PM</strong>. Please bring a <strong>photo ID</strong>: a passport, ID card or driver’s licence.</p>'
        '<p>Late check-out is <strong>$60 until 3 PM</strong> or <strong>$120 until 6 PM</strong>, taxes included, when the hotel isn’t fully booked and your room isn’t needed for arriving guests. Ask for it before you arrive or at the front desk. It extends your room, not the All-Inclusive Plan, so lunch on your departure day is charged separately.</p>'
-       '<p>We’re a <strong>cashless property</strong>: cards, Apple Pay and Google Pay. Hotel guests have a <strong>$200 card pre-authorisation</strong> at check-in, released within 24 hours of check-out.</p>'),
+       '<p>We’re a <strong>cashless property</strong>: cards, Apple Pay and Google Pay. Paying in Jamaican dollars by card works at <strong>J$160 = US$1</strong>. Hotel guests have a <strong>$200 card pre-authorisation</strong> at check-in, released within 24 hours of check-out.</p>'),
     qa(9, 'Can you pick us up from the airport?',
        '<p><strong>Yes.</strong> A <strong>private car from Montego Bay airport (MBJ)</strong>, about 1 hour 30 minutes away: <strong>$125 one way</strong> or <strong>$250 round trip</strong> for 1–4 people, taxes included.</p>'
        '<p>Add it when you book your room online, or email us your flight details.</p>',
        act('/airport-transfer/', 'Airport transfer', 'faq-link-9-0')),
-    qa(3, 'Is there a local rate for Jamaican residents?',
-       '<p><strong>Yes: 10% off the room rate</strong> for Jamaican residents. Tick <strong>I live in Jamaica</strong> in your room request and the price updates straight away.</p>'
-       '<p>Please have a <strong>valid Jamaican ID or proof of residency</strong> ready: our reservations team may ask for it before payment, and the front desk checks it again at check-in. Without it, the standard rate applies.</p>'
-       '<p>The local rate isn’t available from 24 December to 2 January or on Jamaican public holidays.</p>',
-       act('/stay/#rooms', 'Request a room', 'faq-link-3-0')),
+    qa(3, 'Is there a local rate for Jamaican residents?', LOCAL_H,
+       f'<a class="act" href="#local-code" data-local-open data-umami-event="faq-link-3-0">Send me the local code {ARROW}</a>'
+       + act('/stay/#rooms', 'See the rooms', 'faq-link-3-1')),
     qa(4, 'Can I visit for the day or just for a meal?',
        '<p>Yes, you don’t need to stay with us. Walk in for lunch at Blushy’s or dinner at Gatsby’s (<strong>we recommend booking dinner</strong>).</p>'
        '<p>Or spend the day with a Day Pass: <strong>$30 per adult</strong>, <strong>$20 for ages 4–12</strong>, <strong>free for ages 0–3</strong>. The pass includes the beach, the infinity pool, loungers, umbrellas, towels and a welcome drink.</p>'
@@ -245,6 +264,48 @@ def home():
     if t2 != t: note('  home: More on Instagram removed'); t = t2
     # 8. Contacts
     t = region(t, ['<div class="ct">', '<div class="cgrid full">'], '<div class="c-map">', CONTACTS, 'home: contacts')
+    # round 2. hero pill: taxes next to the price; phones drop "Per room for two adults" (the line above already says "for two")
+    t = region(t, ['<span class="l2">'], '<span class="l3 few"', PILL_L2, 'home: hero pill second line')
+    # round 2. Good to know: what is in every room, stairs, the pool
+    #    (the added rows are taken out first and put back, so an edited text here replaces the old one)
+    g = re.sub(r'\n        <div class="gk-long">.*?</div>(?=\n)', '', t)
+    g = g.replace('<div><dt>Parking</dt><dd>On site</dd></div>\n      </dl>', GTK_STAY, 1)
+    g = g.replace('<div><dt>Audrey\'s Spa</dt><dd>9 AM – 5 PM daily</dd></div>\n      </dl>', GTK_DAY, 1)
+    if GTK_STAY not in g or GTK_DAY not in g: note('  !! home: Good to know rows not placed')
+    elif g != t: note('  home: Good to know, every room, getting around, the pool'); t = g
+    t = swap(t, '<span>Lifeguard on the beach</span>', '<span>Lifeguard on duty</span>', 'home: Good to know, lifeguard tag')
+    if t != s: p.write_text(t, encoding='utf-8')
+
+PILL_L2 = ('<span class="l2"><span class="l2-a">Per room for two adults</span><i aria-hidden="true"> · </i>'
+           '<span>Continental breakfast included · plus taxes</span></span>')
+GTK_STAY = ('<div><dt>Parking</dt><dd>On site</dd></div>\n'
+            '        <div class="gk-long"><dt>In every room</dt><dd>Wi-Fi, air conditioning, smart TV, safe and minibar</dd></div>\n'
+            '        <div class="gk-long"><dt>Getting around</dt><dd>Two-storey buildings, no lifts. Pool Walk-out rooms are on the ground floor with no stairs.</dd></div>\n'
+            '      </dl>')
+GTK_DAY = ('<div><dt>Audrey\'s Spa</dt><dd>9 AM – 5 PM daily</dd></div>\n'
+           '        <div class="gk-long"><dt>Infinity pool</dt><dd><span>9 AM – 5 PM</span> · <span>up to 4.5 ft deep</span> · <span>children supervised</span></dd></div>\n'
+           '      </dl>')
+
+# ---------------------------------------------------------------- Stay page: the local rate in two ways
+STAY_NOTE_OLD = ('<span>10% off the room with our local rate. Tick “I live in Jamaica” when you request your room, and bring a Jamaican ID or proof of residence to check-in. '
+                 'Not valid 24 December – 2 January or on public holidays.</span>')
+STAY_NOTE = ('<span>10% off the room with our local rate. Booking online? <a href="#local-code" data-local-open data-umami-event="st-local-code">Get your local code by email</a>. '
+             'Requesting a room? Tick “I live in Jamaica” in the request. Bring a Jamaican ID or proof of residence to check-in. '
+             'Not valid 24 December – 2 January or on public holidays.</span>')
+
+def stay():
+    p = PUB / 'stay' / 'index.html'; s = t = p.read_text(encoding='utf-8')
+    t = swap(t, STAY_NOTE_OLD, STAY_NOTE, 'stay: local rate note')
+    if 'id="st-local-css"' not in t:
+        t = t.replace('</head>', '<style id="st-local-css">#rooms .local-note a{color:inherit; font-weight:600; text-decoration:underline; text-decoration-color:var(--seafoam); text-underline-offset:3px}</style>\n</head>', 1)
+        note('  stay: local note link style')
+    i = t.find('<summary><span>Is there a local rate for Jamaican residents?</span>')
+    if i < 0: note('  !! stay: local rate question not found')
+    else:
+        a = t.index('<div class="ans">', i) + len('<div class="ans">'); b = t.index('</div></details>', a)
+        new = LOCAL_H + ('<div class="qa-links"><a class="act" href="#local-code" data-local-open data-umami-event="st-faq-local-code">Send me the local code '
+                         + ARROW + '</a></div>')
+        if t[a:b] != new: t = t[:a] + new + t[b:]; note('  stay: local rate answer')
     if t != s: p.write_text(t, encoding='utf-8')
 
 # ---------------------------------------------------------------- page map (every page) and the new transfer page
@@ -390,10 +451,10 @@ def bird():
     for k in ('a', 'h'):
         it[k] = it[k].replace('Each room above shows its price per night.', 'Each room on our Stay page shows its price per night.')
     # local rate: the dates it doesn't apply
+    # round 2: online booking needs a local code by email; the tick box is only in the room request
     it = Q['Is there a local rate for Jamaican residents?']
-    if 'public holidays' not in it['h']:
-        it['h'] += '<p>The local rate isn’t available from 24 December to 2 January or on Jamaican public holidays.</p>'
-        it['a'] += ' The local rate isn’t available from 24 December to 2 January or on Jamaican public holidays. '
+    it['h'] = LOCAL_H; it['a'] = strip(LOCAL_H)
+    it['l'] = [['Send me the local code', '#local-code'], ['WhatsApp reservations', 'https://wa.me/18558223591']]
     # home chips and per-page greetings
     idx = {it['q']: n for n, it in enumerate(D['items'])}
     D['start'] = [idx[q] for q in HOME_START if q in idx]
@@ -430,10 +491,82 @@ def site_js():
     old = "spa: 'spa', events: 'events', retreats: 'retreats', soundscape: 'soundscape', work: 'work'};"
     new = "spa: 'spa', events: 'events', retreats: 'retreats', soundscape: 'soundscape', work: 'work', allinclusive: 'stay', transfer: 'here'};"
     if new not in t: t = t.replace(old, new)
-    if t != s: p.write_text(t, encoding='utf-8'); note('  site-0.js: Doctor Bird greets per page')
+    # round 2: the local code sheet (any page): a link with data-local-open or the hash #local-code opens it
+    if LOCAL_JS_START in t:
+        a = t.index(LOCAL_JS_START); b = t.index(LOCAL_JS_END, a) + len(LOCAL_JS_END)
+        t = t[:a] + LOCAL_JS + t[b:]
+    else:
+        t = t.rstrip('\n') + '\n' + LOCAL_JS + '\n'
+    if t != s: p.write_text(t, encoding='utf-8'); note('  site-0.js: Doctor Bird greets per page; local code sheet')
+
+LOCAL_JS_START = '/* local-code sheet (round 2, 15 Dec 2026) */'
+LOCAL_JS_END = '/* end local-code sheet */'
+LOCAL_SHEET = ('<form class="sheet-in" id="local-form" data-key="local" data-fs="QnrpYdX5T" data-mail="reservations@negrilfooteprints.com" novalidate>'
+               '<div class="sheet-top"><h2 id="local-h">Your local code</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>'
+               '<p class="sheet-note"><b>10% off the room for Jamaican residents.</b> Leave your email and our reservations team will send you your local code to use when you book online.</p>'
+               '<label>Your name<input type="text" name="name" autocomplete="name" required></label>'
+               '<label>Email<input type="email" name="email" autocomplete="email" required></label>'
+               '<label class="ck local-ck"><input type="checkbox" name="local" required><span><b>I live in Jamaica</b>Please bring a valid Jamaican ID or proof of residency to check-in. Without it, the standard rate applies.</span></label>'
+               '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+               '<p class="form-err" hidden></p>'
+               '<button type="submit" class="btn btn-main" data-umami-event="local-code-send">Send me the local code</button>'
+               '<p class="fine">The local rate isn’t available from 24 December to 2 January or on Jamaican public holidays. Your details go only to the FootePrints team.</p></form>'
+               '<div class="sheet-in sheet-done" hidden><div class="sheet-top"><h2>Thank you.</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>'
+               '<p>Our reservations team will email you your local code.</p><button type="button" class="btn btn-line" data-close>Close</button></div>')
+LOCAL_JS = LOCAL_JS_START + '''
+(function(){
+  var dlg = null, html = document.documentElement;
+  function track(n){ if (window.umami && typeof window.umami.track === 'function') { try { window.umami.track(n); } catch(x){} } }
+  function build(){
+    dlg = document.createElement('dialog'); dlg.className = 'sheet spa-sheet'; dlg.id = 'local-sheet'; dlg.setAttribute('aria-labelledby', 'local-h');
+    dlg.innerHTML = ''' + json.dumps(LOCAL_SHEET, ensure_ascii=False) + ''';
+    document.body.appendChild(dlg);
+    var f = dlg.querySelector('form'), done = dlg.querySelector('.sheet-done'), err = f.querySelector('.form-err');
+    dlg.addEventListener('close', function(){ html.classList.remove('sheet-open'); });
+    dlg.addEventListener('click', function(e){ if (e.target === dlg || (e.target.closest && e.target.closest('[data-close]'))) close(); });
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (f.botcheck.checked) return;
+      var name = f.name.value.trim(), email = f.email.value.trim(), miss = [];
+      if (!name) miss.push('your name');
+      if (!/^\\S+@\\S+\\.\\S+$/.test(email)) miss.push('your email');
+      if (miss.length) { err.textContent = 'Please add ' + miss.join(' and ') + '.'; err.hidden = false; return; }
+      if (!f.local.checked) { err.textContent = 'Please tick “I live in Jamaica”: the local code is for Jamaican residents.'; err.hidden = false; return; }
+      err.hidden = true;
+      var subj = 'Local rate code: ' + name;
+      var data = {'Request': 'Local rate code for booking online (10% off the room)', 'Lives in Jamaica': 'Yes', 'Name': name, 'email': email,
+                  '_email': {subject: subj, from: 'FootePrints website'}};
+      var text = 'Request: ' + data['Request'] + '\\nLives in Jamaica: Yes\\nName: ' + name + '\\nemail: ' + email;
+      var mail = 'mailto:' + f.getAttribute('data-mail') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text);
+      var sent = function(){ f.hidden = true; done.hidden = false; dlg.scrollTop = 0; track('local-code-done');
+        if (typeof window.fbq === 'function') { try { window.fbq('track', 'Lead', {content_category: 'local rate code'}); } catch(x){} } };
+      var fs = (f.getAttribute('data-fs') || '').trim();
+      if (!fs || !window.fpPost) { window.location.href = mail; sent(); return; }
+      var btn = f.querySelector('button[type="submit"]'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…';
+      window.fpPost(fs, data)
+        .then(function(r){ btn.disabled = false; btn.textContent = label; if (!r.ok) throw new Error('HTTP ' + r.status); try { sent(); } catch(x){} })
+        .catch(function(e){ btn.disabled = false; btn.textContent = label; if (window.fpFail) window.fpFail('local', e);
+          err.innerHTML = 'Sorry, that didn’t go through' + (window.fpCode ? window.fpCode(e) : '') + '. <a href="' + mail + '">Send it from your email app instead</a>.'; err.hidden = false; });
+    });
+  }
+  function open(){
+    if (!dlg) build();
+    var f = dlg.querySelector('form'); f.hidden = false; dlg.querySelector('.sheet-done').hidden = true; f.querySelector('.form-err').hidden = true;
+    html.classList.add('sheet-open'); dlg.scrollTop = 0;
+    if (dlg.showModal) { try { dlg.showModal(); } catch(x){ dlg.setAttribute('open', ''); } } else dlg.setAttribute('open', '');
+    track('local-code-open');
+  }
+  function close(){ html.classList.remove('sheet-open'); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  function fromHash(){ if (location.hash !== '#local-code') return;
+    history.replaceState(null, '', location.pathname + location.search); setTimeout(open, 30); }
+  document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('[data-local-open]'); if (!t) return; e.preventDefault(); open(); }, true);
+  window.addEventListener('hashchange', fromHash);
+  if (document.readyState === 'complete') fromHash(); else window.addEventListener('load', fromHash);
+})();
+''' + LOCAL_JS_END
 
 def main():
-    images(); home(); page_map(); transfer_page(); bird(); site_js()
+    images(); home(); stay(); page_map(); transfer_page(); bird(); site_js()
     print('home_edits:', 'nothing to change' if not log else 'changes'); [print(x) for x in log]
 
 if __name__ == '__main__':
