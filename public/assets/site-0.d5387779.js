@@ -781,11 +781,11 @@
       if (top && top.sc >= 3) {
         bird('<p>I’m not completely sure I understood. Did you mean one of these?</p>' + chips(R.list.slice(0, 4).map(function(x){ return {i: x.i, n: D.items[x.i].q}; }))
           + '<p class="bm-k">Or ask our team</p>' + team(text));
-        track('bird-unsure', {q: text.slice(0, 60)}); return;
+        track('bird-unsure'); return;
       }
       bird('<p>I don’t know that one yet, sorry. Our team will: send them your question and they’ll get back to you.</p>' + team(text)
         + '<p class="bm-k">Or browse what I do know</p>' + chips([{all: 1, n: 'See all topics'}]));
-      var t = text.slice(0, 60); if (!/@|\d{5}/.test(t)) track('bird-nomatch', {q: t});
+      track('bird-nomatch');
     }
     function ask(text){ text = String(text || '').trim(); if (!text) return; me(text); reply(text); }
     form.addEventListener('submit', function(e){ e.preventDefault(); var v = q.value; q.value = ''; ask(v); });
@@ -813,7 +813,7 @@
       var ev = e.target.closest && e.target.closest('[data-bird-ev]'); if (ev) track(ev.getAttribute('data-bird-ev'));
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (a) { var h = a.getAttribute('href'); track('bird-go', {to: h.slice(1)}); close(); if (h === location.hash) { e.preventDefault(); window.scrollTo(0, 0); } }
-      else if (e.target.closest && e.target.closest('a.bm-a')) track('bird-go', {to: (e.target.closest('a').getAttribute('href') || '').slice(0, 60)});
+      else if (e.target.closest && e.target.closest('a.bm-a')) track('bird-go', {to: (e.target.closest('a').getAttribute('href') || '').split('?')[0].slice(0, 60)});
     });
     function fabState(){ var k = fpKey(); fab.classList.toggle('mini', !!k && k !== 'home'); }
     window.addEventListener('hashchange', fabState); fabState();
