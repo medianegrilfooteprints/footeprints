@@ -6,6 +6,17 @@
   A3  the five room cards as an equal grid, "Compare rooms" as the sixth cell (everything in the cards is kept)
   C5  "With every room", as a dark panel under the light grid
 
+Polish pass (17 Dec 2026): the rest of the page in the same visual language, backgrounds alternate, repeats merged.
+  Order: first screen (Sand waves) -> rooms (Shell) -> Why book with us + the local rate (Sand) -> All-Inclusive Plan
+  (Ocean waves) -> What guests say (Sand waves) -> Good to know (Ocean) -> Getting here (Shell) -> Room questions (Sand)
+  -> Make more of it (Ocean) -> Contacts (Shell).
+  - the local-rate card moves from the rooms into "Why book with us" (the price, then how to book);
+  - Room questions move below Good to know and Getting here (proof -> practical details -> questions);
+  - Good to know: the cards "Breakfast & meals" and "Getting here" repeat the All-Inclusive Plan block, "With every
+    room" and the Getting here section; they are kept in <template id="ds-merged"> (not shown, not read) so that the
+    earlier scripts still find their texts; "Add it when you book online or in your room request" joins Getting here;
+  - the small print under the rooms no longer repeats the price note above the cards and the taxes of Good to know.
+
 Only public/stay/index.html is changed. Runs after audit_fixes.py, fix_home_stay.py and fix_sitewide.py and survives
 their re-runs: the hero keeps <header class="sec-hero"> ... <div class="hero-cta">, the blocks of fix_home_stay.py keep
 their markers, and the CSS sits at the top of <body>, after every <style> those scripts put in <head>.
@@ -142,12 +153,123 @@ CSS = '''<style id="design_stay-css">
   #view-stay #rooms .every{margin-top:40px; padding:30px 36px; border-radius:24px; grid-template-columns:auto minmax(0,1fr); gap:16px 44px; align-items:center}
   #view-stay #rooms .every .checks{grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 32px}
 }
-/* the local rate and the tax line, on the light page */
-#view-stay #rooms .local-note.fx-local{margin:22px 0 0; padding:20px 22px; display:grid; gap:8px; border:0; border-radius:20px; background:#EFEBE3; font-size:14px; line-height:1.5; color:#4A5F63}
-#view-stay #rooms .local-note.fx-local h3{color:#16343A}
-#view-stay #rooms .local-note.fx-local b{color:#16343A}
-#view-stay #rooms .local-note.fx-local a{color:#16343A}
+/* the small print under the rooms */
 #view-stay #rooms > .wrap > .fine{margin-top:18px; color:#4A5F63}
+
+/* ================= polish pass (17 Dec 2026): the rest of the page ================= */
+#view-stay .band{margin-top:0}
+#view-stay .band > .wrap.dp-w, #view-stay .st-why.fx-why > .wrap{max-width:1200px}
+#view-stay .band:not(#rooms) > .wrap.block{padding-block:48px 52px; gap:14px}
+#view-stay .band .label, #view-stay .st-why .bd-in .bd-h{font:600 12px/1.4 var(--body); letter-spacing:.24em; text-transform:uppercase; color:#0C4A3F}
+#view-stay .band .label::after, #view-stay .st-why .bd-in .bd-h::after{opacity:.3}
+#view-stay .ds-st{margin:2px 0 12px; font-family:var(--display); font-weight:400; font-size:clamp(30px,7.4vw,42px); line-height:1.1; letter-spacing:-.012em; color:#16343A; text-wrap:balance}
+#view-stay .ds-st em{font-style:italic; font-weight:300; text-decoration:underline; text-decoration-color:#7DD3BC; text-decoration-thickness:2px; text-underline-offset:.18em}
+#view-stay #rooms > .wrap > .fine a{color:#16343A; font-weight:600; text-decoration:underline; text-decoration-color:#7DD3BC; text-underline-offset:3px}
+@media (min-width:600px){ #view-stay .band:not(#rooms) > .wrap.block{padding-block:64px 68px} }
+@media (min-width:900px){ #view-stay .band:not(#rooms) > .wrap.block{padding-block:84px 88px} }
+
+/* ---- Why book with us + the local rate, on Sand */
+#view-stay .st-why.fx-why{background:#EFEBE3}
+#view-stay .st-why.fx-why .dp-top{padding-block:48px 52px; gap:16px; grid-template-columns:minmax(0,1fr)}
+#view-stay .st-why .bd.bd-in{margin:0; padding:0; background:none; border-radius:0; gap:14px}
+#view-stay .st-why .bd-in .bd-l{gap:12px}
+#view-stay .st-why .bd-in .bd-l li{background:#FDFCFA; border-radius:20px; padding:20px 18px}
+#view-stay .st-why .local-note.fx-local{margin:0; padding:20px 22px; display:grid; gap:10px; border:0; border-radius:20px; background:#FDFCFA; font-size:14.5px; line-height:1.5; color:#4A5F63}
+#view-stay .st-why .local-note.fx-local h3{margin:0; font-family:var(--display); font-weight:400; font-size:22px; line-height:1.2; color:#16343A}
+#view-stay .st-why .local-note.fx-local ol{margin:0; padding:0; list-style:none; display:grid; gap:8px; counter-reset:fxl}
+#view-stay .st-why .local-note.fx-local li{counter-increment:fxl; display:flex; gap:10px; align-items:baseline; padding-block:3px}
+#view-stay .st-why .local-note.fx-local li::before{content:counter(fxl); flex:none; width:22px; height:22px; border-radius:50%; background:#7DD3BC; color:#0A2C32; font-size:12.5px; font-weight:600; display:grid; place-items:center; align-self:start}
+#view-stay .st-why .local-note.fx-local p{margin:0; font-size:13.5px}
+#view-stay .st-why .local-note.fx-local b{color:#16343A}
+#view-stay .st-why .local-note.fx-local a{color:#16343A; font-weight:600; text-decoration:underline; text-decoration-color:#7DD3BC; text-underline-offset:3px}
+@media (min-width:600px){ #view-stay .st-why.fx-why .dp-top{padding-block:64px 68px} }
+@media (min-width:900px){
+  #view-stay .st-why.fx-why .dp-top{padding-block:84px 88px; gap:22px}
+  #view-stay .st-why .bd-in .bd-l{gap:18px}
+  #view-stay .st-why .bd-in .bd-l li{padding:24px 22px}
+  #view-stay .st-why .local-note.fx-local{padding:24px 28px}
+  #view-stay .st-why .local-note.fx-local ol{grid-template-columns:1fr 1fr; gap:6px 28px}
+}
+
+/* ---- All-Inclusive Plan, on Ocean waves */
+#view-stay #st-included{background:#0A2C32 url(/img/d-stay-waves-ocean.webp) center/cover no-repeat; color:#fff}
+#view-stay #st-included .label{color:#7DD3BC}
+#view-stay #st-included .label::after{opacity:.4}
+#view-stay #st-included .plan-intro{display:grid; gap:16px; align-content:start}
+#view-stay #st-included .plan-intro h3{margin:2px 0 4px; font-family:var(--display); font-weight:400; font-size:clamp(30px,7.4vw,42px); line-height:1.1; letter-spacing:-.012em; color:#fff}
+#view-stay #st-included .plan-intro p{margin:0; font-size:16.5px; line-height:1.6; color:rgba(255,255,255,.88)}
+#view-stay #st-included .plan-intro .plan-not{font-size:15px; color:#fff}
+#view-stay #st-included .plan-intro .link-btn{justify-self:start; min-height:44px; color:#fff; text-decoration-color:#7DD3BC}
+#view-stay #st-included .plan-intro .link-btn:focus-visible{outline:2px solid #fff; outline-offset:3px}
+#view-stay #st-included .card-d{background:#FDFCFA; border:0; border-radius:20px; padding:22px 22px; color:#16343A}
+#view-stay #st-included .card-d .list li{color:#16343A; border-color:#E7E2D9}
+#view-stay #st-included .card-d .list li span:first-child{color:#4A5F63}
+#view-stay #st-included .card-d .muted-p{color:#4A5F63; opacity:1}
+@media (min-width:900px){ #view-stay #st-included .card-d{padding:28px 30px; border-radius:24px} #view-stay #st-included .plan-grid{column-gap:56px; align-items:start} }
+
+/* ---- What guests say, on Sand waves */
+#view-stay #st-reviews{background:#EFEBE3 url(/img/d-stay-waves-sand.webp) center/cover no-repeat; color:#16343A}
+#view-stay #st-reviews .ratings{background:none; border:0; border-radius:0; overflow:visible; gap:10px; grid-template-columns:1fr 1fr; color:#16343A}
+#view-stay #st-reviews .rt{background:#FDFCFA; border:0; border-radius:16px; padding:16px 16px 14px; text-align:left; gap:4px}
+#view-stay #st-reviews .rt b{font-size:30px; color:#0C4A3F}
+#view-stay #st-reviews .rt span{font-size:13px; color:#4A5F63}
+#view-stay #st-reviews .rt-src{color:#4A5F63}
+#view-stay #st-reviews .rt-src a{color:#16343A; font-weight:600; text-decoration:underline; text-decoration-color:#7DD3BC; text-underline-offset:3px}
+#view-stay #st-reviews .swipe-hint, #view-stay #st-reviews .gal-head .count{color:#4A5F63!important}
+#view-stay #st-reviews .fx-arr{width:44px; height:44px; border-color:rgba(22,52,58,.32); color:#16343A; background:rgba(253,252,250,.6)}
+#view-stay #st-reviews .fx-arr:hover{background:#FDFCFA}
+#view-stay #st-reviews .fx-arr:disabled{background:transparent}
+#view-stay #st-reviews .rev-row > .review{background:#FDFCFA; border-radius:20px}
+#view-stay #st-reviews .review .src{color:#0C4A3F}
+@media (min-width:600px){ #view-stay #st-reviews .ratings{grid-template-columns:repeat(4,1fr); gap:14px} #view-stay #st-reviews .rt{padding:20px 22px 18px; border-radius:20px} #view-stay #st-reviews .rt b{font-size:36px} #view-stay #st-reviews .rt span{font-size:14px} }
+@media (min-width:900px){ #view-stay #st-reviews .rev-row > .review{padding:28px 30px; border-radius:24px} #view-stay #st-reviews .rev-row{gap:18px} #view-stay #st-reviews .rev-row > *{flex-basis:calc((100% - 18px) / 2)} }
+
+/* ---- Good to know, on Ocean: five cards */
+#view-stay #st-good .label, #view-stay #st-more .label{color:#7DD3BC}
+#view-stay #st-good .label::after, #view-stay #st-more .label::after{opacity:.4}
+#view-stay #st-good .ds-st, #view-stay #st-more .ds-st{color:#fff}
+#view-stay #st-good .gk{border-radius:20px}
+@media (min-width:900px){
+  #view-stay #st-good .gk-row{gap:18px}
+  #view-stay #st-good .gk-row > .gk{padding:24px 24px 22px}
+  #view-stay #st-good .gk-row > .gk:nth-child(n+4){grid-column:span 6; padding:24px 24px 22px}
+  #view-stay #st-good .gk-row > .gk:nth-child(n+4) dl div{flex-direction:row; align-items:baseline; gap:12px}
+  #view-stay #st-good .gk-row > .gk:nth-child(n+4) dd{text-align:right}
+}
+
+/* ---- Getting here, on Shell */
+#view-stay #st-getting-s .route, #view-stay #st-getting-s .more > *{border-radius:16px}
+#view-stay #st-getting-s .more a:focus-visible{outline:2px solid #0C4A3F; outline-offset:3px}
+@media (min-width:900px){
+  #view-stay #st-getting-s .routes{gap:18px}
+  #view-stay #st-getting-s .route{padding:22px 22px}
+  #view-stay #st-getting-s .route b{font-size:34px}
+  #view-stay #st-getting-s .route span{font-size:14px}
+  #view-stay #st-getting-s .more{gap:18px}
+  #view-stay #st-getting-s .more > *{padding:22px}
+  #view-stay #st-getting-s .more .t{font-size:22px}
+  #view-stay #st-getting-s .more .m{font-size:14.5px; line-height:1.5}
+}
+
+/* ---- Room questions, on Sand */
+#view-stay #st-faq{background:#EFEBE3}
+#view-stay #st-faq .faq{max-width:none}
+#view-stay #st-faq .qa{background:#FDFCFA; border-radius:16px}
+#view-stay #st-faq .qa summary{min-height:56px}
+#view-stay #st-faq .qa summary:focus-visible{outline:2px solid #0C4A3F; outline-offset:2px; border-radius:16px}
+@media (min-width:900px){ #view-stay #st-faq .qa summary{padding:18px 22px} #view-stay #st-faq .qa .ans{padding:0 22px 22px} }
+
+/* ---- Make more of it, on Ocean */
+#view-stay #st-more .more-img a{border-radius:20px}
+#view-stay #st-more .more-img a:focus-visible{outline:2px solid #fff; outline-offset:3px}
+@media (min-width:900px){ #view-stay #st-more .more-img{gap:18px} #view-stay #st-more .more-img .mi-t{padding:18px 20px 22px} }
+
+/* ---- Contacts, on Shell */
+#view-stay #st-contacts .cc, #view-stay #st-contacts .cm-row a, #view-stay #st-contacts .c-map, #view-stay #st-contacts .dp-ask{border-radius:16px}
+#view-stay #st-contacts .cm-row a{min-height:44px}
+#view-stay #st-contacts .dp-ask .btn{border-radius:999px}
+#view-stay #st-contacts > .wrap.block{padding-bottom:60px}
+@media (min-width:900px){ #view-stay #st-contacts > .wrap.block{padding-bottom:96px} }
 </style><!--/design_stay-css-->'''
 
 COLLAGE = ('<div class="ds-col">'
@@ -184,6 +306,79 @@ JS = '''<script id="design_stay-js">
   window.addEventListener('hashchange', hash); hash();
 })();
 </script><!--/design_stay-js-->'''
+
+
+TITLES = [  # (block name, the heading it follows, title)
+    ('why', '<h3 class="bd-h">Why book with us</h3>', 'Four reasons <em>to book direct</em>'),
+    ('rev', '<h2 class="label" id="st-reviews-h">What guests say</h2>', 'In our guests’ <em>own words</em>'),
+    ('good', '<h2 class="label" id="st-good-h">Good to know</h2>', 'The practical <em>details</em>'),
+    ('get', '<h2 class="label" id="st-getting">Getting here</h2>', 'An hour and a half <em>from Montego Bay airport</em>'),
+    ('faq', '<h2 class="label" id="st-faq-h">Room questions</h2>', 'Good questions, <em>plain answers</em>'),
+    ('more', '<h2 class="label" id="st-more-h">Make more of it</h2>', 'Beyond <em>your room</em>'),
+    ('ct', '<h2 class="label" id="st-contacts-h">Contacts</h2>', 'Talk to <em>the hotel directly</em>'),
+]
+FINE_OLD = ('<p class="fine">Per room, per night, for two, with continental breakfast. Plus 10% government tax, 15% service charge and US$1 per room per night '
+            'Jamaica accommodation tax. Prices change with the season.</p>')
+FINE_NEW = ('<p class="fine">Prices change with the season. Taxes and service in full are under '
+            '<a href="#st-good" data-jump="st-good" data-ev="stay-fine-good">Good to know</a>.</p>')
+TR_ADD = '<!--ds:tr--> <span class="m">Add it when you book online or in your room request.</span><!--/ds:tr-->'
+TR_ANCHOR = 'taxes included</span></a><div><span class="t">Parking</span>'
+
+
+def polish(t):
+    """Polish pass: order, merged repeats, section titles. Everything here can run again on its own result."""
+    t = re.sub(r'<!--ds:([a-z-]+)-->.*?<!--/ds:\1-->', '', t, flags=re.S)
+
+    # the local-rate card: from the rooms into Why book with us
+    a = t.find('<div class="local-note fx-local">'); b = t.find('<!--/fx-local-->', a)
+    end = '</ul></div></div></div><!--/fx-why-->'
+    card = t[a:b + len('<!--/fx-local-->')] if 0 <= a < b else ''
+    rest = t.replace(card, '', 1) if card else t
+    if not card or end not in rest:
+        log.append('  !! NOT FOUND: local rate card / end of Why book with us')
+    else:
+        moved = rest.replace(end, '</ul></div>' + card + '</div></div><!--/fx-why-->', 1)
+        if moved != t: log.append('  local rate card: into Why book with us')
+        t = moved
+
+    # the small print under the rooms: no repeat of the price note and of the taxes in Good to know
+    if FINE_OLD in t: t = t.replace(FINE_OLD, FINE_NEW, 1); log.append('  rooms: small print shortened (taxes stay in Good to know)')
+    elif FINE_NEW not in t: log.append('  !! NOT FOUND: small print under the rooms')
+
+    # Good to know: two cards repeat other blocks; they wait in a <template> (inert), where the earlier scripts still find them
+    m = re.search(r'<template id="ds-merged">(.*?)</template>', t, flags=re.S)
+    stash = m.group(1) if m else ''
+    if m: t = t[:m.start()] + t[m.end():]
+    for h3, why in (('Breakfast &amp; meals', 'All-Inclusive Plan block + With every room'), ('Getting here', 'the Getting here section')):
+        m = re.search(r'<div class="gk"><h3>' + h3 + r'</h3>.*?</div>(?=<div class="gk">|</div></div>)', t, flags=re.S)
+        if m and '<div class="swipe gk-row"' in t[:m.start()] and t.rfind('<template', 0, m.start()) <= t.rfind('</template>', 0, m.start()):
+            stash += m.group(0); t = t[:m.start()] + t[m.end():]; log.append(f'  Good to know: "{h3}" card merged into {why}')
+        elif h3 not in stash:
+            log.append(f'  !! NOT FOUND: Good to know card {h3}')
+    g = t.find('<section class="band dark" id="st-good"'); e = t.find('</section>', g)
+    if g < 0 or e < 0: log.append('  !! NOT FOUND: Good to know section')
+    elif stash: t = t[:e] + '<template id="ds-merged">' + stash + '</template>' + t[e:]
+    t = re.sub(r'(<span class="count dark-count" aria-live="polite">1 / )7(</span></div>\s*<div class="swipe gk-row")', r'\g<1>5\2', t, count=1)
+    if TR_ANCHOR not in t: log.append('  !! NOT FOUND: Getting here: airport transfers card')
+    else: t = t.replace(TR_ANCHOR, TR_ANCHOR.replace('</span></a>', '</span>' + TR_ADD + '</a>'), 1)
+
+    # Room questions go below Good to know and Getting here
+    m = re.search(r'<section class="band" id="st-faq".*?</section>', t, flags=re.S)
+    anchor = '<section class="band dark" id="st-more"'
+    if not m or anchor not in t: log.append('  !! NOT FOUND: Room questions / Make more of it')
+    else:
+        rest = t[:m.start()] + t[m.end():]
+        moved = rest.replace(anchor, m.group(0) + anchor, 1)
+        if moved != t: log.append('  Room questions: moved below Good to know and Getting here')
+        t = moved
+
+    # titles
+    for name, h, title in TITLES:
+        if h not in t: log.append(f'  !! NOT FOUND: heading for the title "{name}"'); continue
+        t = t.replace(h, h + f'<!--ds:t-{name}--><p class="ds-st">{title}</p><!--/ds:t-{name}-->', 1)
+    for need in ('id="st-included"', 'id="st-reviews"', 'id="st-getting-s"', 'id="st-contacts"', 'data-ai-info'):
+        if need not in t: log.append(f'  !! NOT FOUND: {need}')
+    return t
 
 
 def block(t, start, end, new, name):
@@ -260,10 +455,12 @@ def build(t):
             moved = rest.replace(tail, '</article>' + cmp_html + '</div><div class="every">', 1)
             if moved != t: log.append('  rooms: Compare rooms is the sixth cell')
             t = moved
-    for need, what in (('<h3 class="every-h">With every room</h3>', 'With every room'), ('<div class="local-note fx-local">', 'local rate card'),
+    for need, what in (('<h3 class="every-h">With every room</h3>', 'With every room'),
                        ('<div class="st-why fx-why">', 'Why book with us')):
         if need not in t: log.append(f'  !! NOT FOUND: {what}')
     if t.count('<article class="room rcard') != 5: log.append(f'  !! room cards: {t.count(chr(60) + "article class=" + chr(34) + "room rcard")}, expected 5')
+
+    t = polish(t)
 
     # ---- JS: the filter, right after the rooms section's scripts at the end of <body>
     t = re.sub(r'<script id="design_stay-js">.*?</script><!--/design_stay-js-->\n?', '', t, flags=re.S)

@@ -5,7 +5,9 @@ Blocks, top to bottom:
   C1 first screen (text) with the B2 ticket (tear-off stub: prices + "Reserve your day")
   A2 intro  ->  A3 the day by the hours (7 AM to dinner)
   B3 twelve things for one price (the page's own list)  ->  B4 how it works, three steps (no QR code)
-  then, unchanged: gallery, reviews, good to know, FAQ, make more of it, contacts.
+Polish pass (17 Dec): the rest of the page in the same language, with alternating backgrounds:
+  gallery (Sand) -> reviews (Shell) -> good to know (Ocean, waves; three cards, nothing the ticket already says)
+  -> questions (Shell) -> make more of it (Sand, waves) -> contacts (Shell).
 New fact (General Manager, 16 Dec): the Day Pass runs 7 AM – 10 PM; the infinity pool stays 9 AM – 5 PM.
 
 Run order: ... audit_fixes.py -> fix_*.py -> fix_sitewide.py -> design_daypass.py -> menu_sync.py
@@ -164,19 +166,241 @@ CSS = r'''<style id="design_daypass-css">
 .ddp-step .ddp-ico{position:absolute; right:24px; top:28px; width:32px; height:32px; color:var(--seafoam-ink)}
 .ddp-step h3{font-size:22px; line-height:1.2; margin:12px 0 8px}
 .ddp-step p{margin:0; font-size:15.5px; line-height:1.55; color:var(--ink-soft)}
-.ddp-until{margin-top:18px; padding:20px 22px; border-radius:20px; background:var(--ocean); color:#fff; display:grid; gap:8px}
-.ddp-until .when{font:600 11.5px/1.3 var(--body); letter-spacing:.2em; text-transform:uppercase; color:var(--seafoam)}
-.ddp-until p{margin:0; font-size:15.5px; line-height:1.6; color:rgba(255,255,255,.9)}
 .ddp-go{margin-top:26px; display:grid; gap:12px; justify-items:stretch}
 .ddp-go p{margin:0; font-size:14px; color:var(--ink-soft); text-align:center}
 @media (min-width:860px){
   .ddp-steps{grid-template-columns:repeat(3,1fr); gap:20px}
   .ddp-step{padding:28px 28px 30px}
-  .ddp-until{grid-template-columns:150px 1fr; align-items:baseline; padding:22px 28px}
   .ddp-go{display:flex; align-items:center; gap:22px}
   .ddp-go p{text-align:left}
 }
-</style>'''
+'''
+
+
+# ================================================================ POLISH PASS (17 Dec 2026)
+# The sections under the chosen blocks (reviews, good to know, FAQ, make more of it, contacts ...) in the language of the
+# chosen blocks: same column and left edge, eyebrow + Fraunces title, the same cards and round buttons, and a background
+# that always differs from the neighbours'. This block is the same in design_dining.py, design_daypass.py and
+# design_spa.py (each script stays on its own); only the PZ settings under it differ.
+PZ_BASE = r'''
+/* ==== polish pass, 17 Dec 2026: the sections under the chosen blocks, in the same language ==== */
+V .wrap.dp-w{max-width:1240px}
+@media (min-width:1024px){ V .wrap.dp-w{padding-inline:40px} }
+V .btn{border-radius:999px}
+V .pz-head{display:grid; gap:12px; margin:0 0 26px; min-width:0}
+V .pz-eb{margin:0; display:flex; align-items:center; gap:16px; font:600 12px/1.4 var(--body); letter-spacing:.22em; text-transform:uppercase; color:var(--seafoam-ink)}
+V .pz-eb::after{content:""; flex:1; height:1px; background:currentColor; opacity:.28}
+V .pz-h2{margin:0; padding:0; border:0; font-family:var(--display); font-weight:H2W; font-size:clamp(28px,3.5vw,42px); line-height:1.14; letter-spacing:-.012em; color:var(--ink); text-wrap:balance}
+V .pz-link{justify-self:start; display:inline-flex; align-items:center; gap:8px; min-height:44px; font:600 15px/1.2 var(--body); color:var(--seafoam-ink); text-decoration:underline; text-decoration-color:var(--seafoam); text-decoration-thickness:1.5px; text-underline-offset:5px}
+V .pz-link:focus-visible{outline:2px solid currentColor; outline-offset:3px; border-radius:4px}
+V .pz-dark .pz-eb{color:rgba(255,255,255,.86)}
+V .pz-dark .pz-h2{color:#fff}
+V .pz-dark .pz-link{color:#fff}
+V PZSECS{margin-top:0}
+V PZSECS > .block{padding-block:52px 56px; gap:0; grid-template-columns:minmax(0,1fr)}
+V PZSECS > .block > *{min-width:0}
+@media (min-width:900px){ V .pz-head{margin-bottom:38px} V PZSECS > .block{padding-block:78px 84px} }
+'''
+PZ_KIND = {
+'reviews': r'''
+/* reviews */
+V #ID .gal-head{margin:-10px 0 14px}
+V #ID .rev-row{gap:12px}
+V #ID .review.big{padding:26px 24px 22px; border-radius:22px; gap:14px; background:CARD}
+V #ID .review.big blockquote{font-family:var(--display); font-weight:360; font-size:19px; line-height:1.5; color:var(--ink)}
+V #ID .review figcaption b{font-size:15px}
+V #ID .review figcaption span{font-size:13px}
+V #ID .review .src{min-height:44px; font-size:14px; border-bottom:0; padding-bottom:0; text-decoration:underline; text-decoration-color:var(--seafoam); text-decoration-thickness:1.5px; text-underline-offset:5px}
+@media (min-width:900px){
+  V #ID .gal-head{display:none}
+  V #ID .rev-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; overflow:visible}
+  V #ID .review.big{padding:34px 34px 26px}
+  V #ID .review.big blockquote{font-size:21px}
+}
+''',
+'ask': r'''
+/* the review request under the reviews / contacts */
+V #ID .dp-ask{margin-top:28px; padding:24px 0 0; border-radius:0; background:none; border-top:1px solid rgba(22,52,58,.16); gap:14px}
+V #ID .dp-ask .ask-t b{font-size:22px; color:var(--ink)}
+V #ID .dp-ask .ask-t span{font-size:15px; color:var(--ink-soft)}
+V #ID .dp-ask .btn{min-height:50px; background:transparent}
+V #ID .dp-ask .btn:hover{background:rgba(22,52,58,.06)}
+''',
+'good': r'''
+/* good to know */
+V #ID .gtk{grid-template-columns:minmax(0,1fr); gap:12px!important}
+V #ID .gk{padding:24px 22px 20px!important; border-radius:22px; gap:10px; background:var(--shell); border:0}
+V #ID .gk h3{font-size:23px; color:var(--ink)}
+V #ID .gk dl div{padding:10px 0; border-bottom-color:rgba(22,52,58,.12)}
+V #ID .gk dt{flex:none; font-size:14.5px; color:var(--ink-soft)}
+V #ID .gk dd{font-size:15px; color:var(--ink)}
+V #ID .gk dd a{color:inherit; border-bottom:1px solid rgba(22,52,58,.35)}
+V #ID .gk-note{font-size:13.5px; line-height:1.5; color:var(--ink-soft)}
+V #ID .gk-sub{margin:8px 0 -2px; color:var(--seafoam-ink)}
+V #ID a.gk-act{justify-self:start; min-height:44px; margin-top:4px; text-decoration:none; color:var(--seafoam-ink); border-bottom-color:rgba(12,74,63,.4)}
+@media (min-width:720px){
+  V #ID .gtk{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px!important}
+  V #ID .gk:last-child:nth-child(odd){grid-column:1 / -1}
+}
+@media (min-width:1080px){
+  V #ID .gtk{grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px!important}
+  V #ID .gk:last-child:nth-child(odd){grid-column:auto}
+  V #ID .gk{padding:30px 28px 24px!important}
+}
+''',
+'good-dark': r'''
+V #ID .gk{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14)}
+V #ID .gk h3{color:#fff}
+V #ID .gk dl div{border-bottom-color:rgba(255,255,255,.14)}
+V #ID .gk dt{color:rgba(255,255,255,.8)}
+V #ID .gk dd{color:#fff}
+V #ID .gk dd a{border-bottom-color:rgba(255,255,255,.4)}
+V #ID .gk-note{color:rgba(255,255,255,.8)}
+V #ID .gk-sub{color:var(--seafoam)}
+V #ID a.gk-act{color:var(--seafoam); border-bottom-color:rgba(125,211,188,.5)}
+''',
+'faq': r'''
+/* questions */
+V #ID .faq{gap:0; max-width:none; border-top:1px solid rgba(22,52,58,.16)}
+V #ID .qa{background:none; border-radius:0; border-bottom:1px solid rgba(22,52,58,.16)}
+V #ID .qa summary{padding:17px 2px; min-height:60px; font-size:16.5px; color:var(--ink)}
+V #ID .qa summary:focus-visible{outline:2px solid var(--ocean); outline-offset:2px; border-radius:6px}
+V #ID .qa .pm{flex:0 0 34px; height:34px; border-radius:50%; background:var(--sand); transition:background-color .2s ease}
+V #ID .qa .pm::before, V #ID .qa .pm::after{left:11px; right:11px; top:16px}
+V #ID .qa[open] .pm, V #ID .qa summary:hover .pm{background:var(--seafoam)}
+V #ID .qa .ans{padding:0 2px 24px; max-width:70ch}
+V #ID .qa .ans p{font-size:16px}
+V #ID .qa .ans .act{min-height:44px}
+V #ID .bird-door{margin-top:28px; padding:20px 22px; border-radius:22px; gap:12px}
+V #ID .bird-door span{font-family:var(--display); font-weight:400; font-size:20px}
+@media (min-width:1000px){
+  V #ID > .block{grid-template-columns:minmax(0,320px) minmax(0,1fr); column-gap:72px; align-items:start}
+  V #ID .pz-head{grid-column:1; grid-row:1; margin:0}
+  V #ID .faq{grid-column:2; grid-row:1 / span 3}
+  V #ID .bird-door{grid-column:1; grid-row:2; margin-top:34px; flex-direction:column; align-items:flex-start}
+  V #ID .qa summary{font-size:17.5px; padding-block:20px}
+}
+''',
+'more': r'''
+/* make more of it */
+V #ID .more-img{gap:12px}
+V #ID .more-img a{grid-template-columns:118px minmax(0,1fr); border-radius:22px; background:CARD; color:var(--ink); transition:box-shadow .2s ease, transform .2s ease}
+V #ID .more-img a:hover{background:CARD; box-shadow:0 14px 34px rgba(10,44,50,.14); transform:translateY(-2px)}
+V #ID .more-img a:focus-visible{outline:3px solid var(--ocean); outline-offset:3px}
+V #ID .more-img .mi-t{padding:16px 18px; gap:5px}
+V #ID .more-img .t{font-size:19px; color:var(--ink)}
+V #ID .more-img .m{font-size:14.5px; line-height:1.45; color:var(--ink-soft)}
+@media (min-width:900px){
+  V #ID .more-img{gap:20px}
+  V #ID .more-img a{grid-template-columns:minmax(0,1fr)}
+  V #ID .more-img .mi-t{padding:22px 24px 26px}
+  V #ID .more-img .t{font-size:24px}
+  V #ID .more-img .m{font-size:15px}
+}
+''',
+'contacts': r'''
+/* contacts */
+V #ID .cgrid{gap:10px}
+V #ID .cgrid.dpc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+V #ID .cgrid.dpc .cc.wide{grid-column:1 / -1}
+V #ID .cc{padding:16px 18px; border-radius:18px; gap:5px; background:var(--sand)}
+V #ID .cc b{font-size:17px}
+V #ID .c-more{margin-top:18px; gap:10px}
+V #ID .cm-l{font-size:13.5px}
+V #ID .cm-row{gap:10px}
+V #ID .cm-row a{min-height:46px; border-radius:14px}
+V #ID .c-map{margin-top:22px; border-radius:22px}
+V #ID .c-map-link{left:14px; top:14px; padding:13px 16px; font-size:13.5px; line-height:18px}
+@media (min-width:1000px){
+  V #ID > .block{grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:28px; align-items:start}
+  V #ID .pz-head{grid-column:1 / -1}
+  V #ID .cgrid.dpc{grid-column:1; grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  V #ID .cgrid.dpc .cc.wide{grid-column:1 / -1}
+  V #ID .c-more{grid-column:1}
+  V #ID .c-map{grid-column:2; grid-row:2 / span 2; align-self:stretch; margin-top:0; min-height:330px}
+  V #ID .c-map iframe{height:100%; min-height:330px}
+  V #ID .dp-ask{grid-column:1 / -1}
+}
+@media (min-width:1000px) and (max-width:1219px){
+  V #ID .cm-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  V #ID .cm-row a:nth-child(3){grid-column:1 / -1}
+}
+''',
+'gallery': r'''
+/* photo row */
+V #ID .gal-head{align-items:flex-end; margin-bottom:26px}
+V #ID .gal-head .pz-head{flex:1; margin:0}
+V #ID .gal-head .count{padding-bottom:8px; color:var(--ink-soft)}
+V #ID .gal-row{gap:12px; margin-bottom:0}
+V #ID .shot-card{border-radius:22px}
+@media (min-width:900px){
+  V #ID .gal-head{margin-bottom:38px}
+  V #ID .gal-row{gap:20px}
+  V #ID .gal-row > *{flex-basis:calc((100% - 40px) / 3)}
+}
+''',
+}
+
+
+def pz_css(view, secs, sand_w, ocean_w, ocean='var(--ocean)', h2w='400'):
+    """secs: [(section id, background, [kinds])]; background = shell | sand | sandw | ocean."""
+    out = PZ_BASE.replace('PZSECS', ':is(' + ','.join('#' + s for s, _, _ in secs) + ')').replace('H2W', h2w)
+    bg = {'shell': 'background:var(--shell); color:var(--ink)', 'sand': 'background:var(--sand); color:var(--ink)',
+          'sandw': f'background:var(--sand) url({sand_w}) center/cover no-repeat; color:var(--ink)',
+          'ocean': f'background:{ocean} url({ocean_w}) center/cover no-repeat; color:#fff'}
+    out += '/* backgrounds: never the same as the neighbour */\n'
+    for sid, b, _ in secs:
+        out += f'V #{sid}{{{bg[b]}}}\n'
+    for sid, b, kinds in secs:
+        card = 'var(--sand)' if b == 'shell' else 'var(--shell)'
+        for k in kinds:
+            out += PZ_KIND[k].replace('#ID', '#' + sid).replace('CARD', card)
+            if k == 'good' and b == 'ocean':
+                out += PZ_KIND['good-dark'].replace('#ID', '#' + sid)
+    return re.sub(r'\bV (?=[.#:>])', view + ' ', out)
+
+
+def pz_head(h, hid, eyebrow, title, dark=False, extra=''):
+    """The small label of a section becomes eyebrow + Fraunces title (the h2 keeps its id). Re-runnable."""
+    new = (f'<div class="pz-head{" pz-dark" if dark else ""}"><p class="pz-eb">{eyebrow}</p>'
+           f'<h2 class="pz-h2" id="{hid}">{title}</h2>{extra}</div><!--/pz-h:{hid}-->')
+    rx = (r'<div class="pz-head[^"]*"><p class="pz-eb">(?:(?!<!--/pz-h:).)*?<!--/pz-h:%s-->|<h2\b[^>]*\bid="%s"[^>]*>.*?</h2>' % (re.escape(hid), re.escape(hid)))
+    h2, n = re.subn(rx, lambda m: new, h, count=1, flags=re.S)
+    log.append(f'    polish: heading #{hid}' if n else f'    !! NOT FOUND: polish heading #{hid}')
+    return h2
+
+
+def pz_nav(h, order):
+    """On-page links in the order of the sections ([(section id, text, analytics name)])."""
+    m = re.search(r'(<div class="op-in">)(.*?)(</div>)', h, flags=re.S)
+    if not m:
+        log.append('    !! NOT FOUND: polish on-page links'); return h
+    links = ''.join(f'<a href="#{i}" data-jump="{i}" data-ev="{ev}">{t}</a>' for i, t, ev in order)
+    log.append('    polish: on-page links in the order of the page' + (' (already)' if m.group(2) == links else ''))
+    return h[:m.start(2)] + links + h[m.end(2):]
+# ================================================================ /POLISH PASS (shared block)
+
+PZ_SECS = [('dp-gallery', 'sand', ['gallery']), ('dp-reviews', 'shell', ['reviews', 'ask']), ('dp-good', 'ocean', ['good']),
+           ('dp-faq', 'shell', ['faq']), ('dp-more', 'sandw', ['more']), ('dp-contacts', 'shell', ['contacts'])]
+PZ_OWN = r"""
+/* ---- polish pass, this page only */
+#view-daypass .pz-h2 em{font-style:italic; font-weight:320; background:linear-gradient(var(--seafoam),var(--seafoam)) 0 96%/100% 2px no-repeat; padding-bottom:2px}
+/* the photo row: arrows on a laptop */
+#view-daypass .pz-arrows{display:none}
+@media (min-width:900px) and (hover:hover){
+  #view-daypass .pz-arrows{display:flex; gap:8px; margin-left:6px}
+  #view-daypass .pz-arrows button{width:44px; height:44px; border-radius:50%; border:1px solid rgba(22,52,58,.3); background:transparent; color:var(--ink); display:grid; place-items:center; cursor:pointer; transition:background-color .15s}
+  #view-daypass .pz-arrows button:hover{background:var(--shell)}
+  #view-daypass .pz-arrows button:focus-visible{outline:3px solid var(--ocean); outline-offset:2px}
+  #view-daypass .pz-arrows button:first-child svg{transform:rotate(180deg)}
+}
+"""
+CSS += pz_css('#view-daypass', PZ_SECS, '/img/d-daypass-waves-sand.webp', '/img/d-daypass-waves-ocean.webp') + PZ_OWN + '</style>'
+
+PZ_JS = ('<script id="design_daypass-js">(function(){var s=document.getElementById("dp-gallery");if(!s)return;'
+         'var r=s.querySelector(".gal-row"),b=s.querySelectorAll(".pz-arrows button");if(!r||b.length<2)return;'
+         'function go(d){var c=r.firstElementChild;r.scrollBy({left:d*((c?c.getBoundingClientRect().width:300)+20),behavior:"smooth"})}'
+         'b[0].addEventListener("click",function(){go(-1)});b[1].addEventListener("click",function(){go(1)})})();</script>')
 
 # ---------------------------------------------------------------- blocks
 TICKET_ALT = 'The infinity pool with the Skywalk and the sea behind it'
@@ -273,10 +497,6 @@ def how(reserve):
         '<p class="ddp-eb line">How it works</p>'
         '<h2 class="ddp-h2" id="dph-h">Reserve online, <em class="ddp-u">pay at the hotel</em></h2>'
         f'<ol class="ddp-steps">{lis}</ol>'
-        '<div class="ddp-until"><span class="when">Until 10 PM</span>'
-        '<p>Your Day Pass runs until 10 PM, when the restaurant closes. The infinity pool is open 9 AM – 5 PM, with a lifeguard on duty. '
-        'Stay for the sunset, order a drink or a snack from Blushy’s Bar &amp; Grill (open until 6 PM, happy hour 4 – 6 PM daily), '
-        'and stay on for dinner at Gatsby’s Restaurant from 6 PM, last seating 9 PM.</p></div>'
         f'<div class="ddp-go"><a class="ddp-btn" href="{reserve}" target="_blank" rel="noopener" data-umami-event="daypass-reserve">Reserve your day {ARROW}</a>'
         '<p>No payment online. You pay at the hotel on the day.</p></div>'
         '</div></section>')
@@ -289,6 +509,64 @@ def rep(h, old, new, name):
     if new in h:
         log.append(f'    {name}: already'); return h
     log.append(f'    !! NOT FOUND: {name}'); return h
+
+
+def polish(h):
+    em = lambda a, b: f'{a} <em>{b}</em>'
+    h = pz_nav(h, [('dp-day', 'Your day', 'onpage-daypass-day'), ('dp-inc', 'What’s included', 'onpage-daypass-included'),
+                   ('dp-how', 'How it works', 'onpage-daypass-how'), ('dp-gallery', 'Gallery', 'onpage-daypass-gallery'),
+                   ('dp-reviews', 'Reviews', 'onpage-daypass-reviews'), ('dp-faq', 'FAQ', 'onpage-daypass-faq'),
+                   ('dp-contacts', 'Contacts', 'onpage-daypass-contacts')])
+    h = pz_head(h, 'dpg-h', 'Gallery', em('Your day,', 'in pictures'))
+    h = pz_head(h, 'dpr-h', 'In their own words', em('What Day Pass guests', 'say'))
+    h = pz_head(h, 'dpk-h', 'Practical details', em('Good to', 'know'), dark=True)
+    h = pz_head(h, 'dpf-h', 'Questions and answers', em('Day Pass', 'questions'))
+    h = pz_head(h, 'dpm-h', 'While you’re here', em('Make', 'more of it'))
+    h = pz_head(h, 'dpc-h', 'Get in touch', em('Contacts', 'and map'))
+
+    # the photo row: arrows for a laptop, next to the counter
+    arrows = ('<span class="pz-arrows"><button type="button" aria-label="Previous photos" data-umami-event="daypass-gallery-prev">' + ARROW +
+              '</button><button type="button" aria-label="Next photos" data-umami-event="daypass-gallery-next">' + ARROW + '</button></span>')
+    h = re.sub(r'<span class="pz-arrows">.*?</button></span>', '', h, flags=re.S)
+    m = re.search(r'<section[^>]*\bid="dp-gallery"[^>]*>.*?<div class="gal-head">.*?<span class="count"[^>]*>.*?</span>', h, flags=re.S)
+    if m:
+        h = h[:m.end()] + arrows + h[m.end():]; log.append('    polish: arrows for the photo row')
+    else:
+        log.append('    !! NOT FOUND: polish photo row head')
+
+    # Good to know: the ticket and the first screen already give the hours, the pool hours, 20 guests a day and 10 per booking.
+    # The "Your day" card goes; its one own line ("One price, ...") moves to Paying. The two children's prices become one short line.
+    m = re.search(r'<section[^>]*\bid="dp-good"[^>]*>.*?</section>', h, flags=re.S)
+    if not m:
+        log.append('    !! NOT FOUND: polish Good to know'); return h
+    g = m.group(0)
+    ONE = '<p class="gk-note">One price, whether you come for an hour or the whole day.</p>'
+    card = re.search(r'<div class="gk">\s*<h3>Your day</h3>.*?</div>\s*(?=<div class="gk">\s*<h3>Paying</h3>)', g, flags=re.S)
+    if card:
+        top = h[:m.start()]
+        need = ('7 AM – 10 PM', '9 AM – 5 PM', '20 guests a day', 'up to 10 per booking')
+        miss = [x for x in need if x not in top]
+        if miss:
+            log.append('    !! polish: not above Good to know: ' + ', '.join(miss) + ' - the "Your day" card is kept')
+        else:
+            g = g[:card.start()] + g[card.end():]
+            if ONE not in g:
+                g, n = re.subn(r'(<h3>Paying</h3>.*?</dl>)', lambda x: x.group(1) + '\n      ' + ONE, g, count=1, flags=re.S)
+                if not n: log.append('    !! NOT FOUND: polish Paying card')
+            log.append('    polish: Good to know without the "Your day" card (its own line moved to Paying)')
+    elif '<h3>Your day</h3>' not in g and ONE in g:
+        log.append('    polish: Good to know: already three cards')
+    else:
+        log.append('    !! NOT FOUND: polish "Your day" card')
+    kids_old = '<div><dt>Ages 0–3</dt><dd>Free</dd></div><div><dt>Ages 4–12</dt><dd>$20</dd></div>'
+    kids_new = '<div><dt>Day Pass</dt><dd>Ages 0–3 free · ages 4–12 US$20</dd></div>'
+    if kids_old in g:
+        g = g.replace(kids_old, kids_new); log.append('    polish: children’s prices in one line')
+    elif kids_new in g:
+        log.append('    polish: children’s prices in one line: already')
+    else:
+        log.append('    !! NOT FOUND: polish children’s prices')
+    return h[:m.start()] + g + h[m.end():]
 
 
 def build(h):
@@ -361,9 +639,8 @@ def build(h):
     else:
         log.append('    !! NOT FOUND: sections to order')
 
-    # 8. hours: 7 AM – 10 PM for the Day Pass; the pool keeps 9 AM – 5 PM
-    h = rep(h, '<div><dt>Hours</dt><dd>9 AM – 5 PM daily</dd></div>',
-            '<div><dt>Hours</dt><dd>7 AM – 10 PM daily</dd></div>\n        <div><dt>Infinity pool</dt><dd>9 AM – 5 PM</dd></div>', 'good to know: hours + pool hours')
+    # 8. polish pass: headings, the photo row, Good to know without what the ticket already says
+    h = polish(h)
     h = rep(h, 'whether you arrive at 9 AM or 1 PM, and whether you leave at noon or at 5.</p>',
             'whether you arrive at 7 AM or 1 PM, and whether you leave at noon or stay for dinner.</p>', 'FAQ: same price all day')
     view = h[h.find('<body'):h.find('<footer')]
@@ -371,6 +648,8 @@ def build(h):
     if left: log.append('    !! still on the page: ' + ', '.join(left))
 
     # 9. assets back
+    if '</body>' in h: h = h.replace('</body>', PZ_JS + '</body>', 1)
+    else: log.append('    !! NOT FOUND: </body>')
     if '</head>' in h:
         h = h.replace('</head>', FONT + CSS + '</head>', 1)
     else:

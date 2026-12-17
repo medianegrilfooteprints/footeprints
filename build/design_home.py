@@ -2,8 +2,19 @@
 """design_home.py (17 Dec 2026): the chosen design of the HOME page (choice of 16-17 Dec, item 1).
 
 Blocks, top to bottom:  A1 first screen (drone video, text on the left on laptops)  ->  A2 date bar + second actions
-->  A3 the day by the hours  ->  C5 guest book (the existing reviews and ratings)  ->  B2 the family names (merged
-with the existing "Since 1985" section)  ->  everything else of the page, unchanged ("What brings you here?" first).
++ the tiles "What brings you here?" (the page's main navigation, on Sand)  ->  A3 the day by the hours
+->  C5 guest book (the existing reviews and ratings)  ->  B2 the family names (merged with the existing "Since 1985"
+section)  ->  Why book with us (its own dark band)  ->  What's on  ->  Getting here  ->  Good to know  ->  Questions
+->  A look around  ->  Contacts.
+
+Polish pass (17 Dec 2026): the whole page in one visual language, backgrounds alternate, repeats merged:
+  - the tiles moved up, right under the date bar;
+  - "Why book with us" left the tiles block and became its own band;
+  - What's on: the "Dinner at Gatsby's" card and the Saturday bonfire card go (both are stops of the day timeline, which
+    now also says "indoors and air-conditioned"); home_edits.py / fix_home_stay.py put them back on each run, this
+    script takes them out again;
+  - Good to know: the "Food & drink" card goes (every time in it is in the day timeline);
+  - A look around: the two photos already shown above (front desk, the hotel from above) go.
 
 Re-runnable: a second run gives a byte-identical file. It edits ONLY public/index.html.
 Run order: make_kids.py -> home_edits.py -> launch_links.py -> audit_fixes.py -> fix_*.py -> fix_sitewide.py
@@ -84,11 +95,11 @@ STOPS = [
      'Sunset on the beach', 'From the sand in front of the hotel. Day Pass guests can stay on for it.',
      'What’s on', '#w-h', 'day-sunset', False),
     ('6 – 10 PM', '/img/gatsbys.webp', 'A table set for dinner at Gatsby’s Restaurant', '50% 60%',
-     'Dinner at Gatsby’s', 'Jamaican and Caribbean flavours with international dishes. Last seating at 9 PM.',
+     'Dinner at Gatsby’s', 'Jamaican and Caribbean flavours with international dishes, indoors and air-conditioned. Last seating at 9 PM.',
      'Book a table', TABLE, 'day-dinner', True),
     ('Saturday · 7 PM', '/img/on-bonfire.webp', 'A bonfire on Seven Mile Beach at night', '40% 50%',
      'Bonfire on the beach', 'A fire on the sand every Saturday evening, free for hotel guests and visitors.',
-     'What’s on', '#w-h', 'day-bonfire', False),
+     '', None, 'day-bonfire', False),
 ]
 
 
@@ -96,9 +107,13 @@ def day():
     li = []
     for when, img, alt, pos, title, text, link, href, ev, ext in STOPS:
         x = ' target="_blank" rel="noopener"' if ext else ''
-        li.append(f'<li><a class="dh-stop" href="{href}"{x} data-umami-event="{ev}"><span class="dh-time">{when}</span>'
-                  f'<span class="dh-ph"><img src="{img}" alt="{alt}" loading="lazy" decoding="async" style="object-position:{pos}"></span>'
-                  f'<div class="dh-tx"><h3>{title}</h3><span class="dh-sp">{text}</span><span class="dh-sl">{link} {ARROW}</span></div></a></li>')
+        inner = (f'<span class="dh-time">{when}</span>'
+                 f'<span class="dh-ph"><img src="{img}" alt="{alt}" loading="lazy" decoding="async" style="object-position:{pos}"></span>'
+                 f'<div class="dh-tx"><h3>{title}</h3><span class="dh-sp">{text}</span>')
+        if href:
+            li.append(f'<li><a class="dh-stop" href="{href}"{x} data-umami-event="{ev}">{inner}<span class="dh-sl">{link} {ARROW}</span></div></a></li>')
+        else:   # the bonfire has no page of its own and is no longer repeated under What's on
+            li.append(f'<li><div class="dh-stop">{inner}</div></div></li>')
     return ('<section class="dh-day" id="day" aria-labelledby="dh-day-h"><div class="dh-w dh-wide">\n'
             '<div class="dh-head"><div><p class="dh-eb">One day at FootePrints</p>'
             '<h2 class="dh-h" id="dh-day-h">From breakfast by the sea <em class="dh-u">to the Saturday bonfire</em></h2></div>'
@@ -126,6 +141,22 @@ TREE = ('<div class="dh-tree">'
         '<p>Named after their daughter, Ingrid Foote, known to family and friends as “Gatsby” — not after the book. She ran the hotel with her mother for many years.</p>'
         f'<a href="/dining/dinner/" data-umami-event="names-gatsbys">Dinner, 6 – 10 PM {ARROW}</a></div>'
         '</div>')
+
+# ------------------------------------------------------------------ polish pass: titles of the sections below
+def st(html):
+    return f'<p class="dh-h dh-st">{html}</p>'
+
+
+TITLES = [  # (block name, the h2 it follows, title)
+    ('on-t', '<h2 class="label" id="w-h">What’s on</h2>', 'Sunsets, music <em class="dh-u">and days by the sea</em>'),
+    ('gh-t', '<h2 class="label" id="g-h">Getting here</h2>', 'An hour and a half <em class="dh-u">from Montego Bay airport</em>'),
+    ('gk-t', '<h2 class="label" id="k-h">Good to know</h2>', 'The practical <em class="dh-u">details</em>'),
+    ('faq-t', '<h2 class="label" id="f-h">Questions we get asked</h2>', 'Good questions, <em class="dh-u">plain answers</em>'),
+    ('ct-t', '<h2 class="label" id="c-h">Contacts</h2>', 'Talk to <em class="dh-u">the hotel directly</em>'),
+]
+GAL_T = st('The hotel, <em class="dh-u">in pictures</em>')
+WHY_O = '<section class="dh-why" aria-label="Why book with us"><div class="dh-w">'
+WHY_C = '</div></section>'
 
 CSS = r'''<style id="design_home-css">
 /* design_home.py (17 Dec 2026): the chosen design of the home page */
@@ -345,8 +376,114 @@ section.dh-names .story-photo{order:4; margin-top:30px; border-radius:20px; over
   .dh-p h3{font-size:27px}
   section.dh-names .story-photo{grid-column:1 / -1; grid-row:5; margin-top:56px; border-radius:24px}
 }
-/* the tiles "What brings you here?" follow the new blocks */
-section.dh-names + .wrap > .menu{padding-top:8px}
+
+/* ================= polish pass (17 Dec 2026): the whole page in one language =================
+   Sand: date bar + tiles  |  Shell: the day  |  Sand waves: guest book  |  Shell: names  |  Ocean waves: why book
+   Sand waves: what's on  |  Shell: getting here  |  Ocean: good to know  |  Sand: questions  |  Ocean: gallery  |  Shell: contacts */
+#view-home .band{margin-top:0}
+#view-home .label{font-size:11.5px; letter-spacing:.22em; color:var(--seafoam-ink)}
+#view-home .label::after{opacity:.3}
+#view-home .band.dark .label{color:var(--seafoam)}
+#view-home .band.dark .label::after{opacity:.4}
+.dh-st{margin:2px 0 12px}
+#view-home .band.dark .dh-st{color:#fff}
+.dh-day{background:var(--shell)}
+/* the old sections sit in the same column as the new blocks, at every width */
+#view-home > .wrap, #view-home .band > .wrap, #view-home .wo-band > .wrap{max-width:1080px}
+@media (min-width:600px){ #view-home > .wrap, #view-home .band > .wrap, #view-home .wo-band > .wrap{padding-inline:28px} }
+@media (min-width:720px) and (max-width:899px){ #view-home .tiles .tile:not(.hm-half) .t{font-size:18px} #view-home .tiles .tile:not(.hm-half) .txt{padding:12px 12px 12px} }
+
+/* ---------- the tiles, right under the date bar, on Sand ---------- */
+.dh-bar{background:var(--sand); padding:16px 0 0}
+#view-home .menu{padding-block:26px 44px; gap:14px; background:var(--sand); box-shadow:0 0 0 100vmax var(--sand); clip-path:inset(0 -100vmax)}
+#view-home .menu .tile:focus-visible{outline:3px solid var(--seafoam-ink); outline-offset:3px}
+@media (max-width:719px){
+  #view-home .tiles .tile.hm-half{aspect-ratio:16/10}
+}
+@media (min-width:900px){
+  .dh-bar{background:linear-gradient(180deg,transparent 58px,var(--sand) 58px); padding:0}
+  #view-home .menu{padding-block:44px 84px; gap:18px}
+}
+
+/* ---------- Why book with us: its own band ---------- */
+.dh-why{background:var(--ocean-deep) url(/img/d-stay-waves-ocean.webp) center/cover no-repeat; color:#fff; padding:48px 0 52px}
+.dh-why .bd{margin:0; padding:0; border-radius:0; background:none; gap:24px}
+.dh-why .bd-h{font-family:var(--display); font-weight:360; font-size:clamp(29px,7.4vw,42px); line-height:1.12; letter-spacing:-.012em; color:#fff}
+.dh-why .bd-l{grid-template-columns:1fr 1fr; gap:24px 18px}
+.dh-why .bd-l li{gap:6px}
+.dh-why .bd-l svg{color:var(--seafoam); width:26px; height:26px; margin-bottom:6px}
+.dh-why .bd-l b{font-size:16px; color:#fff}
+.dh-why .bd-l span{font-size:14.5px; line-height:1.5; color:rgba(255,255,255,.86)}
+.dh-why .bd-l a{color:#fff; text-decoration-color:var(--seafoam)}
+.dh-why .bd .fx-local{padding-top:20px; border-top:1px solid rgba(255,255,255,.18); font-size:15px; color:rgba(255,255,255,.86)}
+.dh-why .bd .fx-local b, .dh-why .bd .fx-local a{color:#fff}
+.dh-why .bd .fx-local a{display:inline-block; padding-block:6px}
+.dh-why .bd .btn{min-height:52px; padding:0 28px; border-radius:999px}
+.dh-why .bd a:focus-visible{outline:2px solid #fff; outline-offset:3px}
+@media (min-width:600px){ .dh-why{padding:64px 0 68px} }
+@media (min-width:900px){
+  .dh-why{padding:88px 0 92px}
+  .dh-why .bd{gap:34px}
+  .dh-why .bd-l{grid-template-columns:repeat(4,1fr); gap:32px}
+}
+
+/* ---------- What's on ---------- */
+#view-home .wo-band{background:var(--sand) url(/img/d-home-waves-sand.webp) center/cover; padding-block:48px 52px}
+#view-home .wo-band .block{gap:14px}
+#view-home .wo-band .on-card{border-radius:20px}
+#view-home .wo-band .on-card .on-btn{border-radius:999px}
+@media (min-width:600px){ #view-home .wo-band{padding-block:64px 68px} }
+@media (min-width:720px){
+  #view-home .wo-band .on-row.on-sell{grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+  #view-home .wo-band .on-card img{aspect-ratio:4/3}
+}
+@media (min-width:900px){ #view-home .wo-band{padding-block:88px 92px} #view-home .wo-band .on-row.on-sell{gap:22px} }
+
+/* ---------- Getting here ---------- */
+#view-home #faq.gh{margin-top:0; padding-block:48px 52px}
+#view-home #faq .route, #view-home #faq .more > *{border-radius:16px}
+#view-home #faq.gh > .place{padding:0; border:0; background:var(--sand); border-radius:20px}
+#view-home #faq .btn-line{border-radius:999px; min-height:50px}
+@media (min-width:600px){ #view-home #faq.gh{padding-block:64px 68px} }
+@media (min-width:880px){
+  #view-home #faq.gh > .label{grid-row:1}
+  #view-home #faq.gh > .dh-st{grid-column:1 / -1; grid-row:2}
+  #view-home #faq.gh > .place{grid-row:3 / span 4; border-radius:24px}
+}
+@media (min-width:900px){ #view-home #faq.gh{padding-block:88px 92px; column-gap:40px} }
+
+/* ---------- Good to know (two cards: the meal times live in the day timeline) ---------- */
+#view-home [aria-labelledby="k-h"] > .wrap.block{padding-block:48px 52px}
+#view-home [aria-labelledby="k-h"] .gk{border-radius:20px}
+@media (min-width:600px){ #view-home [aria-labelledby="k-h"] > .wrap.block{padding-block:64px 68px} }
+@media (min-width:900px){
+  #view-home [aria-labelledby="k-h"] > .wrap.block{padding-block:88px 92px}
+  #view-home [aria-labelledby="k-h"] .gtk{grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px}
+  #view-home [aria-labelledby="k-h"] .gk{padding:26px 28px}
+}
+
+/* ---------- Questions, on Sand ---------- */
+#view-home #questions{padding-block:48px 52px; background:var(--sand); box-shadow:0 0 0 100vmax var(--sand); clip-path:inset(0 -100vmax)}
+#view-home #questions .qa, #view-home #questions .bird-door{background:var(--shell); border-radius:16px}
+#view-home #questions .qa summary{min-height:56px}
+#view-home #questions .qa summary:focus-visible{outline:2px solid var(--seafoam-ink); outline-offset:2px; border-radius:16px}
+#view-home #questions .bird-door .btn{border-radius:999px}
+@media (min-width:600px){ #view-home #questions{padding-block:64px 68px} }
+@media (min-width:900px){ #view-home #questions{padding-block:88px 92px} #view-home #questions .qa summary{padding:18px 22px} #view-home #questions .qa .ans{padding:0 22px 22px} }
+
+/* ---------- A look around ---------- */
+#view-home #gallery > .wrap.block{padding-block:48px 52px; gap:14px}
+#view-home #gallery .dh-st{margin-bottom:8px}
+@media (min-width:600px){ #view-home #gallery > .wrap.block{padding-block:64px 68px} }
+@media (min-width:900px){ #view-home #gallery > .wrap.block{padding-block:88px 92px} }
+
+/* ---------- Contacts ---------- */
+#view-home #contacts{padding-block:48px 56px}
+#view-home #contacts .cc, #view-home #contacts .c-map, #view-home #contacts .ask{border-radius:16px}
+#view-home #contacts .ask .btn{border-radius:999px}
+@media (min-width:720px) and (max-width:979px){ #view-home #contacts .ct-row:not(.ct-one){grid-template-columns:1fr 1fr} }
+@media (min-width:600px){ #view-home #contacts{padding-block:64px 72px} }
+@media (min-width:900px){ #view-home #contacts{padding-block:88px 96px} }
 </style>
 '''
 
@@ -410,7 +547,7 @@ def main():
     s = t = PAGE.read_text(encoding='utf-8')
 
     # 0. take out everything this script added before
-    t = re.sub(r'\n?<!--dh:([a-z-]+)-->.*?<!--/dh:\1-->', '', t, flags=re.S)
+    t = re.sub(r'\n?<!--dh:([a-z0-9-]+)-->.*?<!--/dh:\1-->', '', t, flags=re.S)
     t = re.sub(r'<style id="design_home-css">.*?</style>\n', '', t, flags=re.S)
     t = re.sub(r'<script id="design_home-js">.*?</script>\n', '', t, flags=re.S)
 
@@ -455,13 +592,42 @@ def main():
     if sto:
         sto = put(sto, '<h2 class="label" id="s-h">Since 1985</h2>', 'names-t', NAMES_T)
         sto = put(sto, '</p>\n</div></section>', 'names', CORE + TREE, before=True)
-    anchor = '<div class="wrap">\n  <section class="menu" aria-labelledby="m-h">'
-    i = t.find(anchor)
-    if i < 0:
-        log.append('  !! NOT FOUND: the tiles section (new blocks not placed)'); t = s
-    else:
-        t = t[:i] + blk('day', day()) + '\n' + rev + sto + t[i:]
-        log.append('  order: first screen, date bar, the day, guest book, family names, then the tiles and the rest')
+    # 4b. polish pass: every section below is taken out and the page is put together again in its final order
+    t, why = cut(t, r'<div class="bd"><h3 class="bd-h">Why book with us</h3>.*?data-umami-event="bd-rooms">See rooms and rates</a></div>', 'Why book with us')
+    t, tiles = cut(t, r'<div class="wrap">\n  <section class="menu" aria-labelledby="m-h">.*?</section>\n+</div>\n?', 'the tiles')
+    t, wo = cut(t, r'<div class="wo-band"><div class="wrap">.*?</section>\n</div></div>\n?', 'What’s on')
+    t, gh = cut(t, r'<div class="wrap">\n  <section class="block gh" id="faq".*?</section>\n</div>\n?', 'Getting here')
+    t, gtk = cut(t, r'<section class="band dark" aria-labelledby="k-h">.*?</div></section>\n?', 'Good to know')
+    t, faq = cut(t, r'<div class="wrap">\n  <section class="block" id="questions".*?</section>\n</div>\n?', 'Questions')
+    t, gal = cut(t, r'<section class="band dark gallery[^"]*" id="gallery".*?</div></div></section>\n?', 'A look around')
+    t, ct = cut(t, r'<div class="wrap">\n  <section class="block" id="contacts".*?</section>\n</div>\n?', 'Contacts')
+    n0 = t.find('<nav class="navstrip'); n1 = t.find('</nav>', n0) + len('</nav>') if n0 >= 0 else -1
+    f0 = t.find('<footer', max(n1, 0))
+    parts = [tiles, rev, sto, why, wo, gh, gtk, faq, gal, ct]
+    if n0 < 0 or f0 < 0 or not all(parts) or t[n1:f0].strip():
+        log.append('  !! NOT FOUND: the sections between the first screen and the footer (page left as it was)')
+        print('design_home.py'); print('\n'.join(log)); return
+
+    def drop(x, pattern, label, count=1):
+        y, n = re.subn(pattern, '', x, count=count, flags=re.S)
+        log.append(f'  {label}: taken out' if n else f'  ({label}: not on the page)')
+        return y
+    # repeats: the day timeline already has the dinner and the bonfire; meal times; photos shown above
+    wo = drop(wo, r'    <div class="on-card"><img src="/img/dish\.webp"(?:(?!<div class="on-card").)*?data-umami-event="whatson-dinner">Book a table</a></div>\n', 'What’s on: Dinner at Gatsby’s card (in the day timeline)')
+    wo = drop(wo, r'<div class="on-card fx-bonfire">.*?<!--/fx-bonfire-->\n  ', 'What’s on: bonfire card (in the day timeline)')
+    gtk = drop(gtk, r'    <details class="gk"[^>]*><summary><span><h3>Food &amp; drink</h3>.*?</details>\n', 'Good to know: Food & drink card (times are in the day timeline)')
+    gal = drop(gal, r'<figure class="shot-card"><img src="/img/g01\.webp".*?</figure>', 'gallery: front desk photo (in the guest book)')
+    gal = drop(gal, r'<figure class="shot-card"><img src="/img/place-wide\.webp".*?</figure>', 'gallery: the hotel from above (in Getting here)')
+    # titles
+    pieces = {'wo': wo, 'gh': gh, 'gtk': gtk, 'faq': faq, 'ct': ct}
+    for (name, h2, title), key in zip(TITLES, ('wo', 'gh', 'gtk', 'faq', 'ct')):
+        pieces[key] = put(pieces[key], h2, name, st(title))
+    gal = put(gal, '<div class="swipe gal-row"', 'gal-t', GAL_T, before=True)
+    # ('\n' first: taking a marked block out also takes the line break before it, which must not be the end of a section)
+    why = '\n' + blk('why-o', WHY_O) + why + blk('why-c', WHY_C)
+    order = [tiles, '\n' + blk('day', day()), rev, sto, why, pieces['wo'], pieces['gh'], pieces['gtk'], pieces['faq'], gal, pieces['ct']]
+    t = t[:n1] + '\n' + ''.join(x.rstrip('\n') + '\n' for x in order) + t[f0:]
+    log.append('  order: first screen, date bar, tiles, the day, guest book, family names, why book, what’s on, getting here, good to know, questions, gallery, contacts')
 
     # 5. Day Pass hours (GM, 16 Dec 2026): from 7 AM until 10 PM. The pool and the spa keep 9 AM - 5 PM.
     t = rep(t, 'Day Pass · beach, infinity pool, loungers · 9 AM – 5 PM</span>', 'Day Pass · beach, infinity pool, loungers · 7 AM – 10 PM</span>', 'Day Pass hours: tile')

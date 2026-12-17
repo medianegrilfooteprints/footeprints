@@ -2,7 +2,10 @@
 """Dining hub (/dining/): the design chosen by Karina and Ramoy on 16-17 Dec 2026 (choice file, item 3).
 Order on the page: B1 centred title -> B2 + B3 two sides (Blushy's by day / Gatsby's by night, with the family names)
 -> A3 day ruler "One day, three tables" (with the live open-now line) -> A4 "From our kitchen" -> C2 the menu card
-(the five menus) -> C4 "Build your order" in three steps -> everything else as it was.
+(the five menus) -> C4 "Build your order" in three steps.
+Polish pass (17 Dec): the rest of the page in the same language, with alternating backgrounds:
+reviews (Shell) -> good to know (Sand, waves; three cards, the hours live in the ruler) -> questions (Shell)
+-> "Join us for dinner" (Ocean, waves) -> make more of it (Sand) -> contacts (Shell).
 
 Re-runnable: the output is the same on every run. Touches only public/dining/index.html.
 Run order: make_kids -> home_edits -> launch_links -> audit_fixes -> fix_dining -> fix_sitewide -> design_dining -> menu_sync.
@@ -217,7 +220,245 @@ CSS = r'''<style id="design_dining-css">
   #view-dining .dd-card{grid-column:auto; order:2; padding:14px}
   #view-dining .dd-order ol{grid-template-columns:repeat(3,1fr); gap:32px}
 }
-</style>'''
+'''
+
+
+# ================================================================ POLISH PASS (17 Dec 2026)
+# The sections under the chosen blocks (reviews, good to know, FAQ, make more of it, contacts ...) in the language of the
+# chosen blocks: same column and left edge, eyebrow + Fraunces title, the same cards and round buttons, and a background
+# that always differs from the neighbours'. This block is the same in design_dining.py, design_daypass.py and
+# design_spa.py (each script stays on its own); only the PZ settings under it differ.
+PZ_BASE = r'''
+/* ==== polish pass, 17 Dec 2026: the sections under the chosen blocks, in the same language ==== */
+V .wrap.dp-w{max-width:1240px}
+@media (min-width:1024px){ V .wrap.dp-w{padding-inline:40px} }
+V .btn{border-radius:999px}
+V .pz-head{display:grid; gap:12px; margin:0 0 26px; min-width:0}
+V .pz-eb{margin:0; display:flex; align-items:center; gap:16px; font:600 12px/1.4 var(--body); letter-spacing:.22em; text-transform:uppercase; color:var(--seafoam-ink)}
+V .pz-eb::after{content:""; flex:1; height:1px; background:currentColor; opacity:.28}
+V .pz-h2{margin:0; padding:0; border:0; font-family:var(--display); font-weight:H2W; font-size:clamp(28px,3.5vw,42px); line-height:1.14; letter-spacing:-.012em; color:var(--ink); text-wrap:balance}
+V .pz-link{justify-self:start; display:inline-flex; align-items:center; gap:8px; min-height:44px; font:600 15px/1.2 var(--body); color:var(--seafoam-ink); text-decoration:underline; text-decoration-color:var(--seafoam); text-decoration-thickness:1.5px; text-underline-offset:5px}
+V .pz-link:focus-visible{outline:2px solid currentColor; outline-offset:3px; border-radius:4px}
+V .pz-dark .pz-eb{color:rgba(255,255,255,.86)}
+V .pz-dark .pz-h2{color:#fff}
+V .pz-dark .pz-link{color:#fff}
+V PZSECS{margin-top:0}
+V PZSECS > .block{padding-block:52px 56px; gap:0; grid-template-columns:minmax(0,1fr)}
+V PZSECS > .block > *{min-width:0}
+@media (min-width:900px){ V .pz-head{margin-bottom:38px} V PZSECS > .block{padding-block:78px 84px} }
+'''
+PZ_KIND = {
+'reviews': r'''
+/* reviews */
+V #ID .gal-head{margin:-10px 0 14px}
+V #ID .rev-row{gap:12px}
+V #ID .review.big{padding:26px 24px 22px; border-radius:22px; gap:14px; background:CARD}
+V #ID .review.big blockquote{font-family:var(--display); font-weight:360; font-size:19px; line-height:1.5; color:var(--ink)}
+V #ID .review figcaption b{font-size:15px}
+V #ID .review figcaption span{font-size:13px}
+V #ID .review .src{min-height:44px; font-size:14px; border-bottom:0; padding-bottom:0; text-decoration:underline; text-decoration-color:var(--seafoam); text-decoration-thickness:1.5px; text-underline-offset:5px}
+@media (min-width:900px){
+  V #ID .gal-head{display:none}
+  V #ID .rev-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; overflow:visible}
+  V #ID .review.big{padding:34px 34px 26px}
+  V #ID .review.big blockquote{font-size:21px}
+}
+''',
+'ask': r'''
+/* the review request under the reviews / contacts */
+V #ID .dp-ask{margin-top:28px; padding:24px 0 0; border-radius:0; background:none; border-top:1px solid rgba(22,52,58,.16); gap:14px}
+V #ID .dp-ask .ask-t b{font-size:22px; color:var(--ink)}
+V #ID .dp-ask .ask-t span{font-size:15px; color:var(--ink-soft)}
+V #ID .dp-ask .btn{min-height:50px; background:transparent}
+V #ID .dp-ask .btn:hover{background:rgba(22,52,58,.06)}
+''',
+'good': r'''
+/* good to know */
+V #ID .gtk{grid-template-columns:minmax(0,1fr); gap:12px!important}
+V #ID .gk{padding:24px 22px 20px!important; border-radius:22px; gap:10px; background:var(--shell); border:0}
+V #ID .gk h3{font-size:23px; color:var(--ink)}
+V #ID .gk dl div{padding:10px 0; border-bottom-color:rgba(22,52,58,.12)}
+V #ID .gk dt{flex:none; font-size:14.5px; color:var(--ink-soft)}
+V #ID .gk dd{font-size:15px; color:var(--ink)}
+V #ID .gk dd a{color:inherit; border-bottom:1px solid rgba(22,52,58,.35)}
+V #ID .gk-note{font-size:13.5px; line-height:1.5; color:var(--ink-soft)}
+V #ID .gk-sub{margin:8px 0 -2px; color:var(--seafoam-ink)}
+V #ID a.gk-act{justify-self:start; min-height:44px; margin-top:4px; text-decoration:none; color:var(--seafoam-ink); border-bottom-color:rgba(12,74,63,.4)}
+@media (min-width:720px){
+  V #ID .gtk{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px!important}
+  V #ID .gk:last-child:nth-child(odd){grid-column:1 / -1}
+}
+@media (min-width:1080px){
+  V #ID .gtk{grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px!important}
+  V #ID .gk:last-child:nth-child(odd){grid-column:auto}
+  V #ID .gk{padding:30px 28px 24px!important}
+}
+''',
+'good-dark': r'''
+V #ID .gk{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14)}
+V #ID .gk h3{color:#fff}
+V #ID .gk dl div{border-bottom-color:rgba(255,255,255,.14)}
+V #ID .gk dt{color:rgba(255,255,255,.8)}
+V #ID .gk dd{color:#fff}
+V #ID .gk dd a{border-bottom-color:rgba(255,255,255,.4)}
+V #ID .gk-note{color:rgba(255,255,255,.8)}
+V #ID .gk-sub{color:var(--seafoam)}
+V #ID a.gk-act{color:var(--seafoam); border-bottom-color:rgba(125,211,188,.5)}
+''',
+'faq': r'''
+/* questions */
+V #ID .faq{gap:0; max-width:none; border-top:1px solid rgba(22,52,58,.16)}
+V #ID .qa{background:none; border-radius:0; border-bottom:1px solid rgba(22,52,58,.16)}
+V #ID .qa summary{padding:17px 2px; min-height:60px; font-size:16.5px; color:var(--ink)}
+V #ID .qa summary:focus-visible{outline:2px solid var(--ocean); outline-offset:2px; border-radius:6px}
+V #ID .qa .pm{flex:0 0 34px; height:34px; border-radius:50%; background:var(--sand); transition:background-color .2s ease}
+V #ID .qa .pm::before, V #ID .qa .pm::after{left:11px; right:11px; top:16px}
+V #ID .qa[open] .pm, V #ID .qa summary:hover .pm{background:var(--seafoam)}
+V #ID .qa .ans{padding:0 2px 24px; max-width:70ch}
+V #ID .qa .ans p{font-size:16px}
+V #ID .qa .ans .act{min-height:44px}
+V #ID .bird-door{margin-top:28px; padding:20px 22px; border-radius:22px; gap:12px}
+V #ID .bird-door span{font-family:var(--display); font-weight:400; font-size:20px}
+@media (min-width:1000px){
+  V #ID > .block{grid-template-columns:minmax(0,320px) minmax(0,1fr); column-gap:72px; align-items:start}
+  V #ID .pz-head{grid-column:1; grid-row:1; margin:0}
+  V #ID .faq{grid-column:2; grid-row:1 / span 3}
+  V #ID .bird-door{grid-column:1; grid-row:2; margin-top:34px; flex-direction:column; align-items:flex-start}
+  V #ID .qa summary{font-size:17.5px; padding-block:20px}
+}
+''',
+'more': r'''
+/* make more of it */
+V #ID .more-img{gap:12px}
+V #ID .more-img a{grid-template-columns:118px minmax(0,1fr); border-radius:22px; background:CARD; color:var(--ink); transition:box-shadow .2s ease, transform .2s ease}
+V #ID .more-img a:hover{background:CARD; box-shadow:0 14px 34px rgba(10,44,50,.14); transform:translateY(-2px)}
+V #ID .more-img a:focus-visible{outline:3px solid var(--ocean); outline-offset:3px}
+V #ID .more-img .mi-t{padding:16px 18px; gap:5px}
+V #ID .more-img .t{font-size:19px; color:var(--ink)}
+V #ID .more-img .m{font-size:14.5px; line-height:1.45; color:var(--ink-soft)}
+@media (min-width:900px){
+  V #ID .more-img{gap:20px}
+  V #ID .more-img a{grid-template-columns:minmax(0,1fr)}
+  V #ID .more-img .mi-t{padding:22px 24px 26px}
+  V #ID .more-img .t{font-size:24px}
+  V #ID .more-img .m{font-size:15px}
+}
+''',
+'contacts': r'''
+/* contacts */
+V #ID .cgrid{gap:10px}
+V #ID .cgrid.dpc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+V #ID .cgrid.dpc .cc.wide{grid-column:1 / -1}
+V #ID .cc{padding:16px 18px; border-radius:18px; gap:5px; background:var(--sand)}
+V #ID .cc b{font-size:17px}
+V #ID .c-more{margin-top:18px; gap:10px}
+V #ID .cm-l{font-size:13.5px}
+V #ID .cm-row{gap:10px}
+V #ID .cm-row a{min-height:46px; border-radius:14px}
+V #ID .c-map{margin-top:22px; border-radius:22px}
+V #ID .c-map-link{left:14px; top:14px; padding:13px 16px; font-size:13.5px; line-height:18px}
+@media (min-width:1000px){
+  V #ID > .block{grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:28px; align-items:start}
+  V #ID .pz-head{grid-column:1 / -1}
+  V #ID .cgrid.dpc{grid-column:1; grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  V #ID .cgrid.dpc .cc.wide{grid-column:1 / -1}
+  V #ID .c-more{grid-column:1}
+  V #ID .c-map{grid-column:2; grid-row:2 / span 2; align-self:stretch; margin-top:0; min-height:330px}
+  V #ID .c-map iframe{height:100%; min-height:330px}
+  V #ID .dp-ask{grid-column:1 / -1}
+}
+@media (min-width:1000px) and (max-width:1219px){
+  V #ID .cm-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  V #ID .cm-row a:nth-child(3){grid-column:1 / -1}
+}
+''',
+'gallery': r'''
+/* photo row */
+V #ID .gal-head{align-items:flex-end; margin-bottom:26px}
+V #ID .gal-head .pz-head{flex:1; margin:0}
+V #ID .gal-head .count{padding-bottom:8px; color:var(--ink-soft)}
+V #ID .gal-row{gap:12px; margin-bottom:0}
+V #ID .shot-card{border-radius:22px}
+@media (min-width:900px){
+  V #ID .gal-head{margin-bottom:38px}
+  V #ID .gal-row{gap:20px}
+  V #ID .gal-row > *{flex-basis:calc((100% - 40px) / 3)}
+}
+''',
+}
+
+
+def pz_css(view, secs, sand_w, ocean_w, ocean='var(--ocean)', h2w='400'):
+    """secs: [(section id, background, [kinds])]; background = shell | sand | sandw | ocean."""
+    out = PZ_BASE.replace('PZSECS', ':is(' + ','.join('#' + s for s, _, _ in secs) + ')').replace('H2W', h2w)
+    bg = {'shell': 'background:var(--shell); color:var(--ink)', 'sand': 'background:var(--sand); color:var(--ink)',
+          'sandw': f'background:var(--sand) url({sand_w}) center/cover no-repeat; color:var(--ink)',
+          'ocean': f'background:{ocean} url({ocean_w}) center/cover no-repeat; color:#fff'}
+    out += '/* backgrounds: never the same as the neighbour */\n'
+    for sid, b, _ in secs:
+        out += f'V #{sid}{{{bg[b]}}}\n'
+    for sid, b, kinds in secs:
+        card = 'var(--sand)' if b == 'shell' else 'var(--shell)'
+        for k in kinds:
+            out += PZ_KIND[k].replace('#ID', '#' + sid).replace('CARD', card)
+            if k == 'good' and b == 'ocean':
+                out += PZ_KIND['good-dark'].replace('#ID', '#' + sid)
+    return re.sub(r'\bV (?=[.#:>])', view + ' ', out)
+
+
+def pz_head(h, hid, eyebrow, title, dark=False, extra=''):
+    """The small label of a section becomes eyebrow + Fraunces title (the h2 keeps its id). Re-runnable."""
+    new = (f'<div class="pz-head{" pz-dark" if dark else ""}"><p class="pz-eb">{eyebrow}</p>'
+           f'<h2 class="pz-h2" id="{hid}">{title}</h2>{extra}</div><!--/pz-h:{hid}-->')
+    rx = (r'<div class="pz-head[^"]*"><p class="pz-eb">(?:(?!<!--/pz-h:).)*?<!--/pz-h:%s-->|<h2\b[^>]*\bid="%s"[^>]*>.*?</h2>' % (re.escape(hid), re.escape(hid)))
+    h2, n = re.subn(rx, lambda m: new, h, count=1, flags=re.S)
+    log.append(f'    polish: heading #{hid}' if n else f'    !! NOT FOUND: polish heading #{hid}')
+    return h2
+
+
+def pz_nav(h, order):
+    """On-page links in the order of the sections ([(section id, text, analytics name)])."""
+    m = re.search(r'(<div class="op-in">)(.*?)(</div>)', h, flags=re.S)
+    if not m:
+        log.append('    !! NOT FOUND: polish on-page links'); return h
+    links = ''.join(f'<a href="#{i}" data-jump="{i}" data-ev="{ev}">{t}</a>' for i, t, ev in order)
+    log.append('    polish: on-page links in the order of the page' + (' (already)' if m.group(2) == links else ''))
+    return h[:m.start(2)] + links + h[m.end(2):]
+# ================================================================ /POLISH PASS (shared block)
+
+PZ_SECS = [('dn-reviews', 'shell', ['reviews']), ('dn-good', 'sandw', ['good']), ('dn-faq', 'shell', ['faq']),
+           ('dn-join', 'ocean', []), ('dn-more', 'sand', ['more']), ('dn-contacts', 'shell', ['contacts', 'ask'])]
+PZ_OWN = r"""
+/* ---- polish pass, this page only */
+#view-dining .pz-h2 em{font-style:italic; font-weight:300; text-decoration:underline; text-decoration-color:var(--seafoam); text-decoration-thickness:2px; text-underline-offset:.16em}
+#view-dining #dn-menus .wrap{padding-inline:18px}
+@media (min-width:600px){ #view-dining #dn-menus .wrap{padding-inline:28px} }
+@media (min-width:1024px){ #view-dining #dn-menus .wrap{padding-inline:40px} }
+@media (min-width:1180px){ #view-dining .wrap.sec-body.dp-top{max-width:1240px; padding-inline:40px} }
+/* the seal does not sit on the Drinks button on a phone */
+@media (max-width:899px){ #view-dining .dd-L .dd-b{padding-bottom:88px} }
+/* the ruler on Shell, From our kitchen on Sand with the waves */
+#view-dining #dn-day .block{padding-block:54px 56px}
+#view-dining #dn-gallery{background:var(--sand) url(/img/d-dining-waves-sand.webp) center/cover no-repeat}
+#view-dining #dn-gallery .block{padding-block:48px 56px}
+@media (min-width:900px){ #view-dining #dn-day .block{padding-block:84px 78px} #view-dining #dn-gallery .block{padding-block:72px 88px} }
+/* good to know: the link to the hours */
+@media (min-width:720px){ #view-dining #dn-good .pz-head{grid-template-columns:minmax(0,1fr) auto; align-items:end} #view-dining #dn-good .pz-eb{grid-column:1 / -1} }
+/* join us for dinner: the closing invitation, on the Ocean waves */
+#view-dining #dn-join .fd-join{gap:22px}
+#view-dining #dn-join .fd-join .pz-eb{margin:0 0 12px; font-size:12px; line-height:1.4; color:var(--seafoam)}
+#view-dining #dn-join .fd-join h2{font-weight:360; font-size:clamp(30px,7.4vw,42px); line-height:1.1; letter-spacing:-.012em; color:#fff}
+#view-dining #dn-join .fd-join h2 + p{margin-top:12px; font-size:17px; color:rgba(255,255,255,.86)}
+#view-dining #dn-join .fd-join-b{gap:10px}
+#view-dining #dn-join .fd-join-b .btn{min-height:54px}
+#view-dining #dn-join .fd-join-b .btn-main{color:var(--ocean-deep)}
+#view-dining #dn-join .fd-join-b .btn-line{background:transparent; color:#fff; border-color:rgba(255,255,255,.55); cursor:pointer; font:inherit; font-weight:600}
+#view-dining #dn-join .fd-join-b .btn-line:hover{background:rgba(255,255,255,.1)}
+#view-dining #dn-join .fd-join-b .btn:focus-visible{outline:2px solid #fff; outline-offset:3px}
+#view-dining #dn-join .fd-join-b .fd-join-n{margin-top:6px; font-size:12px; color:rgba(255,255,255,.8)}
+@media (min-width:900px){ #view-dining #dn-join .fd-join{gap:48px} #view-dining #dn-join .fd-join-b .btn{padding-inline:32px} }
+"""
+CSS += pz_css('#view-dining', PZ_SECS, '/img/d-dining-waves-sand.webp', '/img/d-dining-waves-ocean.webp', 'var(--ocean-deep)', '360') + PZ_OWN + '</style>'
 
 JS = ('<script id="design_dining-js">(function(){var s=document.getElementById("dn-day");if(!s)return;'
       'var now=s.querySelector(".dd-now"),rows=s.querySelectorAll(".dd-rows li");'
@@ -379,6 +620,45 @@ def page(html):
             men = new
     html = html[:w[1]] + DAY + gal + men + mid + html[r[0]:]
     log.append('  A3 day ruler, then A4 From our kitchen, then the menus: in place')
+    return polish(html)
+
+
+def polish(html):
+    """Polish pass: headings, no repeated hours, the on-page links in the order of the page."""
+    em = lambda a, b: f'{a} <em>{b}</em>'
+    html = pz_nav(html, [('dn-where', 'Where to eat', 'onpage-dining-where'), ('dn-day', 'Hours', 'onpage-dining-hours'),
+                         ('dn-gallery', 'Gallery', 'onpage-dining-gallery'), ('dn-menus', 'Menus', 'onpage-dining-menus'),
+                         ('dn-reviews', 'Reviews', 'onpage-dining-reviews'), ('dn-faq', 'FAQ', 'onpage-dining-faq'),
+                         ('dn-contacts', 'Contacts', 'onpage-dining-contacts')])
+    html = pz_head(html, 'dn-reviews-h', 'Google · Tripadvisor', em('What guests', 'say'))
+    html = pz_head(html, 'dn-good-h', 'Practical details', em('Good to', 'know'),
+                   extra=f'<a class="pz-link" href="#dn-day" data-jump="dn-day" data-ev="dining-good-hours">Opening hours {ARROW}</a>')
+    html = pz_head(html, 'dn-faq-h', 'Questions and answers', em('Dining', 'questions'))
+    html = pz_head(html, 'dn-more-h', 'While you’re here', em('Make', 'more of it'))
+    html = pz_head(html, 'dn-contacts-h', 'Get in touch', em('Contacts', 'and map'))
+    # the hours are in the two sides and in the day ruler: the "Opening hours" card of Good to know goes (every line of it is there)
+    g = section(html, 'dn-good')
+    if not g:
+        log.append('  !! NOT FOUND: polish section#dn-good')
+    else:
+        good = html[g[0]:g[1]]
+        new, n = re.subn(r'<div class="gk"><h3>Opening hours</h3>.*?</div>(?=<div class="gk"><h3>At the table</h3>)', '', good, count=1, flags=re.S)
+        if n:
+            for fact in ('7:30 – 11 AM', '11 AM – 6 PM', '6 – 10 PM', 'ast seating at 9 PM'):
+                if fact not in html[:g[0]]:
+                    log.append(f'  !! polish: "{fact}" is not above Good to know - the Opening hours card is kept'); new = good; break
+        html = html[:g[0]] + new + html[g[1]:]
+        log.append('    polish: Good to know without the repeated Opening hours card: ' + ('1' if n and new != good else 'already done' if '<h3>Opening hours</h3>' not in new else 'kept'))
+    # join us for dinner: eyebrow + the accent in the title
+    j = section(html, 'dn-join')
+    if not j:
+        log.append('  !! NOT FOUND: polish section#dn-join')
+    else:
+        join = html[j[0]:j[1]]
+        join = re.sub(r'<p class="pz-eb">.*?</p>', '', join, flags=re.S)
+        join, n = re.subn(r'<h2 id="dn-join-h">.*?</h2>', '<p class="pz-eb">Gatsby’s Restaurant</p><h2 id="dn-join-h">Join us <em class="dd-u">for dinner</em></h2>', join, count=1, flags=re.S)
+        html = html[:j[0]] + join + html[j[1]:]
+        log.append('    polish: Join us for dinner' if n else '  !! NOT FOUND: polish h2#dn-join-h')
     return html
 
 
