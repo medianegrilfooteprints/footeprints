@@ -222,6 +222,227 @@ dialog .bird-id [data-fsw-h]{font-size:22px; line-height:1.1}
 #ss-sheet [data-fsw-h]{font-family:"Souvenir SS",Georgia,serif; font-weight:700; font-size:28px; color:#381608}
 .sheet .fsw-note{margin:10px 0 0; text-align:center}
 </style>
+<style id="design_home-css">
+/* design_home.py (17 Dec 2026): the chosen design of the home page */
+.dh-w{max-width:1080px; margin:0 auto; padding-inline:18px}
+.dh-h{margin:0; font-family:var(--display); font-weight:360; font-size:clamp(29px,7.4vw,42px); line-height:1.12; letter-spacing:-.012em; text-wrap:balance; color:inherit}
+.dh-u{font-style:italic; font-weight:300; text-decoration:underline; text-decoration-color:var(--seafoam); text-decoration-thickness:2px; text-underline-offset:.2em}
+.dh-eb{margin:0 0 12px; font-size:11.5px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--seafoam-ink)}
+.hub-hero h1 .dh-u{font-style:normal; font-weight:inherit; text-decoration:none}
+.dh-film{display:none}
+
+/* ---------- A2: date bar ---------- */
+.dh-bar{position:relative; z-index:3; padding:16px 0 4px}
+.dh-dates{display:grid; grid-template-columns:1fr 1fr; background:var(--shell); border:1px solid var(--line); border-radius:18px; box-shadow:0 10px 30px rgba(10,44,50,.10); padding:6px; color:var(--ink)}
+.dh-f{position:relative; display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:12px; align-items:center; padding:10px 12px; min-height:60px; cursor:pointer; border-bottom:1px solid var(--line); min-width:0}
+.dh-f:first-child{border-right:1px solid var(--line)}
+.dh-fg{grid-column:1 / -1}
+.dh-ic{grid-row:1 / span 2; width:22px; height:22px; stroke:var(--seafoam-ink); stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round}
+.dh-fl{font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft); line-height:1.3}
+.dh-fv{position:relative; display:block; min-width:0}
+.dh-f input, .dh-f select{-webkit-appearance:none; appearance:none; display:block; width:100%; min-width:0; max-width:100%; height:26px; margin:0; padding:0; border:0; border-radius:0; background:transparent; font:500 16px/26px var(--body); color:var(--ink); text-align:left; cursor:pointer}
+.dh-f input::-webkit-date-and-time-value{text-align:left}
+.dh-f input::-webkit-calendar-picker-indicator{position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; opacity:0; cursor:pointer}
+.dh-f input:focus, .dh-f select:focus{outline:none}
+.dh-f:focus-within{outline:2px solid var(--seafoam-ink); outline-offset:-2px; border-radius:12px}
+.dh-fv i{position:absolute; left:0; top:0; font:500 16px/26px var(--body); font-style:normal; color:var(--ink); pointer-events:none; display:none}
+.dh-f.is-empty:not(:focus-within) input{color:transparent}
+.dh-f.is-empty:not(:focus-within) .dh-fv i{display:block}
+.dh-go{grid-column:1 / -1; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; margin:6px 0 0; padding:0 26px; border:0; border-radius:999px; background:var(--seafoam); color:var(--ocean-deep); font:600 16px var(--body); white-space:nowrap; cursor:pointer; transition:background-color .2s ease}
+.dh-go:hover{background:#6cc7af}
+.dh-go:focus-visible{outline:2px solid var(--ocean-deep); outline-offset:2px}
+.dh-under{display:none}
+@media (min-width:600px){
+  .dh-w{padding-inline:28px}
+  .dh-dates{grid-template-columns:1fr 1fr 1fr auto; align-items:center; border-radius:22px; padding:10px 10px 10px 6px}
+  .dh-f{border-bottom:0; border-right:1px solid var(--line); padding:8px 18px}
+  .dh-fg{grid-column:auto; border-right:0}
+  .dh-go{grid-column:auto; margin:0 0 0 6px; min-height:56px}
+}
+@media (min-width:900px){
+  .dh-bar{margin-top:-58px; padding:0}
+  .dh-dates{border:0; box-shadow:0 18px 50px rgba(10,44,50,.18); padding:12px 12px 12px 8px}
+  .dh-f{padding:8px 24px; column-gap:14px}
+  .dh-f input, .dh-f select, .dh-fv i{font-size:17.5px}
+  .dh-fl{font-size:11px; letter-spacing:.2em}
+  .dh-go{min-height:60px; padding:0 30px}
+  .dh-under{display:flex; justify-content:space-between; align-items:center; gap:14px 28px; flex-wrap:wrap; margin-top:20px; padding:0 8px; font-size:15px; color:var(--ink-soft)}
+  .dh-price{display:grid; gap:2px; align-content:center; min-height:44px; color:inherit}
+  .dh-price b{font-weight:600; color:var(--ink)}
+  .dh-price:hover > span:first-child{text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--seafoam)}
+  .dh-few{font-size:13.5px; font-weight:600; color:var(--seafoam-ink)}
+  .dh-links{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:0}
+  .dh-links > span{margin-right:4px}
+  .dh-chip{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; border:1.3px solid #c9d3d1; border-radius:999px; background:var(--shell); color:var(--ink); font-weight:500; font-size:15px; white-space:nowrap; transition:border-color .2s ease}
+  .dh-chip:hover{border-color:var(--seafoam-ink)}
+}
+
+/* ---------- A1: first screen on laptops: the film, text on the left ---------- */
+@media (min-width:900px){
+  .hub-hero{min-height:max(660px,88vh); justify-content:center}
+  .hub-hero::after{background:linear-gradient(100deg,rgba(10,44,50,.86) 0%,rgba(10,44,50,.62) 34%,rgba(10,44,50,.10) 64%,rgba(10,44,50,0) 100%),linear-gradient(180deg,rgba(10,44,50,.55) 0,rgba(10,44,50,0) 170px),linear-gradient(0deg,rgba(10,44,50,.45) 0,rgba(10,44,50,0) 190px)}
+  .hub-hero .inner{width:100%; max-width:1080px; padding:120px 28px 110px; text-align:left; justify-items:start; gap:0}
+  .hub-hero .tag{margin:0; padding:0; border:0; background:none; font-size:12.5px; font-weight:600; letter-spacing:.24em; color:var(--seafoam)}
+  .hub-hero h1{margin:20px 0 22px; font-size:clamp(46px,4.3vw,60px); line-height:1.08; max-width:13.5ch; font-weight:360; letter-spacing:-.012em}
+  .hub-hero h1 .dh-u{font-style:italic; font-weight:300; text-decoration:underline; text-decoration-color:var(--seafoam); text-decoration-thickness:2px; text-underline-offset:.16em}
+  .hub-hero .inner > h1 + p{font-size:20px; line-height:1.5; max-width:27ch; color:rgba(255,255,255,.92)}
+  .hub-hero .rooms-pill, .hub-hero .strip-sub{display:none}
+  .hub-hero.has-v .dh-film{position:absolute; z-index:3; right:28px; bottom:86px; display:inline-flex; align-items:center; gap:12px; min-height:44px; padding:0 18px 0 10px; border:0; border-radius:999px; background:rgba(10,44,50,.55); color:#fff; font:500 12.5px var(--body); letter-spacing:.14em; text-transform:uppercase; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
+  .dh-film:hover{background:rgba(10,44,50,.75)}
+  .dh-film:focus-visible{outline:2px solid #fff; outline-offset:2px}
+  .dh-film i{width:26px; height:26px; border:1.6px solid #fff; border-radius:50%; display:flex; align-items:center; justify-content:center; gap:4px}
+  .dh-film i::before, .dh-film i::after{content:""; width:1.6px; height:9px; background:#fff}
+  .dh-film[aria-pressed="true"] i::before{width:0; height:0; background:none; border-left:8px solid #fff; border-top:5px solid transparent; border-bottom:5px solid transparent; margin-left:3px}
+  .dh-film[aria-pressed="true"] i::after{display:none}
+}
+
+/* ---------- A3: the day by the hours ---------- */
+.dh-day{padding:44px 0 46px}
+.dh-head{display:grid; gap:14px; margin-bottom:28px}
+.dh-lead{margin:0; color:var(--ink-soft); font-size:16px; line-height:1.55; max-width:44ch}
+.dh-tl{list-style:none; margin:0; padding:0; display:grid}
+.dh-tl li{position:relative; padding:0 0 22px 24px; border-left:1.6px solid #c9d3d1; margin-left:6px}
+.dh-tl li:last-child{padding-bottom:0}
+.dh-tl li::before{content:""; position:absolute; left:-7.5px; top:2px; width:11px; height:11px; border-radius:50%; background:var(--seafoam); border:2px solid var(--shell); box-shadow:0 0 0 1.6px var(--seafoam-ink)}
+.dh-stop{display:grid; grid-template-columns:minmax(0,1fr) 104px; grid-template-areas:"time ph" "tx ph"; grid-template-rows:auto 1fr; column-gap:16px; row-gap:8px; color:var(--ink)}
+.dh-time{grid-area:time; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--seafoam-ink); white-space:nowrap; line-height:1.3}
+.dh-ph{grid-area:ph; display:block; border-radius:16px; overflow:hidden; aspect-ratio:4/5; background:var(--sand); align-self:start}
+.dh-ph img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease}
+.dh-tx{grid-area:tx; display:block; min-width:0}
+.dh-tx h3{margin:0 0 5px; font-family:var(--display); font-weight:400; font-size:21px; line-height:1.15; letter-spacing:-.01em}
+.dh-sp{display:block; font-size:14.5px; line-height:1.45; color:var(--ink-soft)}
+.dh-sl{display:inline-flex; align-items:center; gap:8px; min-height:32px; margin-top:6px; font-size:14.5px; font-weight:600; color:var(--seafoam-ink)}
+.dh-stop:hover .dh-ph img{transform:scale(1.04)}
+.dh-stop:hover .dh-sl{text-decoration:underline; text-underline-offset:3px}
+.dh-stop:focus-visible{outline:2px solid var(--seafoam-ink); outline-offset:6px; border-radius:10px}
+@media (min-width:600px){
+  .dh-day{padding:64px 0 68px}
+  .dh-tl{grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:44px}
+  .dh-tl li{margin:0; padding:30px 18px 0 0; border-left:0; border-top:1.6px solid #c9d3d1}
+  .dh-tl li:last-child{padding-bottom:0}
+  .dh-tl li::before{left:0; top:-6.5px}
+  .dh-stop{display:block}
+  .dh-ph{margin-top:14px; border-radius:18px}
+  .dh-tx{margin-top:16px}
+  .dh-tx h3{font-size:20px}
+}
+@media (min-width:900px){
+  .dh-day{padding:92px 0 96px}
+  .dh-head{grid-template-columns:minmax(0,1fr) minmax(0,400px); align-items:end; gap:60px; margin-bottom:50px}
+}
+@media (min-width:1100px){
+  .dh-w.dh-wide{max-width:1296px}
+  .dh-wide .dh-head{max-width:1024px; margin-inline:auto}
+  .dh-tl{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .dh-tl li{padding-right:16px}
+  .dh-tl li:last-child{padding-right:0}
+  .dh-tl li:nth-child(even) .dh-ph{aspect-ratio:4/5.8}
+  .dh-time{font-size:11.5px; letter-spacing:.14em}
+  .dh-tx h3{font-size:19.5px}
+  .dh-sp{font-size:14px}
+}
+
+/* ---------- C5: guest book (the reviews section, restyled and moved up) ---------- */
+#reviews.dh-book{margin-top:0; background:var(--sand) url(/img/d-home-waves-sand.webp) center/cover; color:var(--ink)}
+#reviews.dh-book > .wrap.block{max-width:1080px; padding:48px 18px 50px; display:grid; grid-template-columns:minmax(0,1fr); gap:0}
+#reviews.dh-book .label{color:var(--seafoam-ink); font-size:11.5px; letter-spacing:.22em}
+#reviews.dh-book .label::after{opacity:.3}
+#reviews.dh-book .dh-book-t{margin:14px 0 22px; color:var(--ink)}
+.dh-book-ph{margin:0 0 18px; border-radius:20px; overflow:hidden; aspect-ratio:1/1; background:var(--shell)}
+.dh-book-ph img{width:100%; height:100%; object-fit:cover; object-position:50% 18%}
+#reviews.dh-book .rev-row{margin-top:0; gap:12px}
+#reviews.dh-book .rev-row > .review{background:var(--shell); border-radius:20px; padding:24px 22px 22px; gap:16px}
+#reviews.dh-book .rev-row .review.big blockquote{font-family:var(--display); font-style:italic; font-weight:300; font-size:19px; line-height:1.4; color:var(--ink)}
+#reviews.dh-book .review blockquote strong{font-weight:300; background:linear-gradient(transparent 68%, rgba(125,211,188,.5) 68%)}
+#reviews.dh-book .review .src{color:var(--seafoam-ink)}
+#reviews.dh-book .gal-head{margin:0 0 10px}
+#reviews.dh-book .swipe-hint, #reviews.dh-book .gal-head .count{color:var(--ink-soft)!important}
+#reviews.dh-book .label{order:1} #reviews.dh-book .dh-book-t{order:2} #reviews.dh-book .dh-book-ph{order:3} #reviews.dh-book .gal-head{order:4} #reviews.dh-book .rev-row{order:5} #reviews.dh-book .ratings{order:6} #reviews.dh-book .fx-rev-links{order:7}
+#reviews.dh-book .fx-arr{border-color:rgba(22,52,58,.32); color:var(--ink); width:44px; height:44px; background:rgba(253,252,250,.6)}
+#reviews.dh-book .fx-arr:hover{background:var(--shell)}
+#reviews.dh-book .fx-arr:disabled{background:transparent}
+#reviews.dh-book .ratings{margin-top:16px; grid-template-columns:1fr 1fr; gap:10px; background:none; border:0; border-radius:0; overflow:visible; color:var(--ink)}
+#reviews.dh-book .rt{background:var(--shell); border:0!important; border-radius:16px; padding:16px 16px 15px; text-align:left; gap:4px; align-content:start}
+#reviews.dh-book .rt b{font-size:30px; color:var(--seafoam-ink)}
+#reviews.dh-book .rt span{font-size:13px; line-height:1.35; color:var(--ink-soft)}
+#reviews.dh-book a.rt:hover span{text-decoration:underline; text-underline-offset:3px}
+#reviews.dh-book .fx-rev-links{margin-top:22px}
+#reviews.dh-book .fx-rev-links .act{color:var(--seafoam-ink); border-color:rgba(12,74,63,.4); min-height:32px}
+@media (min-width:600px){
+  #reviews.dh-book > .wrap.block{padding:64px 28px 68px}
+  #reviews.dh-book .ratings{grid-template-columns:repeat(4,1fr); gap:12px}
+  .dh-book-ph{aspect-ratio:16/9}
+  .dh-book-ph img{object-position:50% 30%}
+  #reviews.dh-book .rev-row > .review{flex:0 0 100%; padding:32px 34px 28px}
+  #reviews.dh-book .rev-row .review.big blockquote{font-size:24px; line-height:1.36}
+}
+@media (min-width:760px){
+  #reviews.dh-book > .wrap.block{padding:clamp(64px,9vw,96px) 28px clamp(68px,9.4vw,100px); grid-template-columns:minmax(0,.62fr) minmax(0,1fr); column-gap:clamp(28px,5vw,64px); align-items:start}
+  #reviews.dh-book > .wrap.block > *{grid-column:2}
+  #reviews.dh-book > .wrap.block > .dh-book-ph{grid-column:1; grid-row:1 / span 4; align-self:stretch; aspect-ratio:auto; min-height:440px; margin:0; border-radius:24px; position:relative}
+  .dh-book-ph img{position:absolute; inset:0; object-position:50% 40%}
+  #reviews.dh-book .label{grid-row:1}
+  #reviews.dh-book .dh-book-t{grid-row:2; margin:16px 0 30px}
+  #reviews.dh-book .rev-row{grid-row:3}
+  #reviews.dh-book .gal-head{grid-row:4; display:flex!important; justify-content:flex-end; margin:14px 0 0}
+  #reviews.dh-book .gal-head .count{display:inline!important}
+  #reviews.dh-book .gal-head .swipe-hint{display:none}
+  #reviews.dh-book .fx-arrows{display:inline-flex; margin-left:0}
+  #reviews.dh-book > .wrap.block > .ratings{grid-column:1 / -1; grid-row:5; margin-top:40px; gap:16px}
+  #reviews.dh-book > .wrap.block > .fx-rev-links{grid-column:1 / -1; grid-row:6}
+  #reviews.dh-book .rev-row > .review{border-radius:24px; padding:clamp(28px,3.4vw,38px) clamp(28px,3.6vw,42px) clamp(24px,3vw,32px); gap:20px}
+  #reviews.dh-book .rev-row .review.big blockquote{font-size:clamp(22px,2.3vw,27px); line-height:1.34}
+  #reviews.dh-book .review figcaption{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px}
+  #reviews.dh-book .review figcaption b{font-size:15px}
+  #reviews.dh-book .review figcaption span{font-size:14px}
+  #reviews.dh-book .rt{padding:20px 22px 18px; border-radius:20px}
+  #reviews.dh-book .rt b{font-size:36px}
+  #reviews.dh-book .rt span{font-size:14px}
+}
+
+/* ---------- B2: the family names, merged with "Since 1985" ---------- */
+section.dh-names{margin-top:0; background:var(--shell); color:var(--ink)}
+section.dh-names > .wrap.block{max-width:1080px; padding:52px 18px 30px; display:grid; grid-template-columns:minmax(0,1fr); gap:0}
+section.dh-names .label{color:var(--seafoam-ink); font-size:11.5px; letter-spacing:.22em}
+section.dh-names .label::after{opacity:.3}
+section.dh-names .dh-names-t{margin:14px 0 16px; color:var(--ink); font-size:clamp(29px,7.4vw,42px); line-height:1.12}
+section.dh-names .story-p{order:1; margin:0; font-size:16.5px; line-height:1.6; color:var(--ink-soft)}
+section.dh-names .dh-core{order:2; margin:26px 0 0}
+section.dh-names .dh-core blockquote{margin:0; padding:2px 0 2px 18px; border-left:2px solid var(--seafoam); font-family:var(--display); font-style:italic; font-weight:300; font-size:24px; line-height:1.3; color:var(--ink)}
+.dh-core figcaption{margin:10px 0 0 20px; font-size:14px; color:var(--ink-soft)}
+.dh-tree{order:3; position:relative; display:grid; gap:14px; margin-top:22px}
+.dh-p{position:relative; display:flex; flex-direction:column; align-items:center; margin-top:46px; padding:0 22px 22px; background:var(--sand); border-radius:22px; text-align:center}
+.dh-mono{width:92px; height:92px; margin:-46px auto 16px; border-radius:50%; background:var(--shell); border:1.4px solid var(--seafoam-ink); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-style:italic; font-weight:300; font-size:44px; line-height:1; color:var(--seafoam-ink)}
+.dh-p small{font-size:11.5px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--seafoam-ink)}
+.dh-p h3{margin:8px 0 10px; font-family:var(--display); font-weight:400; font-size:25px; line-height:1.15; letter-spacing:-.01em; color:var(--ink)}
+section.dh-names .dh-p p{margin:0; flex:1; font-size:15.5px; line-height:1.55; color:var(--ink-soft)}
+.dh-p a{display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:10px; font-size:15px; font-weight:600; color:var(--seafoam-ink)}
+.dh-p a:hover{text-decoration:underline; text-underline-offset:3px}
+section.dh-names .story-photo{order:4; margin-top:30px; border-radius:20px; overflow:hidden}
+@media (min-width:600px){
+  section.dh-names > .wrap.block{padding:68px 28px 40px}
+}
+@media (min-width:720px){
+  .dh-tree{grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+  .dh-p{padding:0 18px 22px}
+}
+@media (min-width:900px){
+  section.dh-names > .wrap.block{padding:96px 28px 56px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:80px; align-items:start}
+  section.dh-names .label{grid-column:1; grid-row:1}
+  section.dh-names .dh-names-t{grid-column:1; grid-row:2; margin:16px 0 0}
+  section.dh-names .dh-core{grid-column:2; grid-row:1 / span 2; align-self:end; margin:0}
+  section.dh-names .dh-core blockquote{font-size:30px; padding-left:24px}
+  .dh-core figcaption{margin-left:26px; font-size:14.5px}
+  section.dh-names .story-p{grid-column:1 / -1; grid-row:3; margin-top:26px; max-width:62ch; font-size:17.5px}
+  .dh-tree{grid-column:1 / -1; grid-row:4; gap:22px; margin-top:34px}
+  .dh-tree::before{content:""; position:absolute; left:16%; right:16%; top:46px; height:1.4px; background:var(--seafoam-ink); opacity:.35}
+  .dh-p{padding:0 28px 26px}
+  .dh-p h3{font-size:27px}
+  section.dh-names .story-photo{grid-column:1 / -1; grid-row:5; margin-top:56px; border-radius:24px}
+}
+/* the tiles "What brings you here?" follow the new blocks */
+section.dh-names + .wrap > .menu{padding-top:8px}
+</style>
 </head>
 <body>
 <main class="view" id="view-home" data-title="Negril FootePrints Hotel" data-shown>
@@ -231,7 +452,7 @@ dialog .bird-id [data-fsw-h]{font-size:22px; line-height:1.1}
   <div class="hdr"><button class="mb" type="button" aria-haspopup="dialog" aria-controls="fp-menu" data-umami-event="menu-open"><i class="ham" aria-hidden="true"><b></b><b></b><b></b></i><span class="mb-l">Menu</span></button><a class="bk" href="/stay/#rooms" data-umami-event="hero-book"><span>Book</span><span class="bk-x">&nbsp;a room</span></a></div><div class="top"><img class="logo" src="/img/logo-white.png" alt="Negril FootePrints Hotel — Hotel, Spa, Restaurant" width="190"></div>
   <div class="inner">
     <span class="tag">The Soul of Seven Mile Beach</span>
-    <h1>Stay the night, spend the day, or come for dinner.</h1>
+    <h1>Stay the night, spend the day, <em class="dh-u">or come for dinner.</em></h1>
     <p>A 32-room, family-owned hotel right in the middle of Seven Mile Beach, Negril.</p>
     <a class="rooms-pill" href="/stay/" data-umami-event="hero-rooms">
       <span class="l1">Rooms from <b><span class="rate">$259</span></b> per night for two <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -239,25 +460,38 @@ dialog .bird-id [data-fsw-h]{font-size:22px; line-height:1.1}
     </a>
     <p class="strip-sub"><a href="/day-pass/" data-umami-event="hero-daypass">Day Pass</a> <b>$30</b> per adult<span class="sep" aria-hidden="true"> · </span><span class="ss-b"><a href="/dining/" data-umami-event="hero-dining">Restaurants</a> &amp; <a href="/spa/" data-umami-event="hero-spa">spa</a> open to everyone</span></p>
   </div>
-</header>
+
+<!--dh:film--><button type="button" class="dh-film" data-umami-event="hero-film" aria-pressed="false"><i aria-hidden="true"></i><span>Pause the film</span></button><!--/dh:film--></header>
+<!--dh:bar--><section class="dh-bar" aria-label="Check availability"><div class="dh-w">
+<form class="dh-dates" id="dh-dates" novalidate>
+<label class="dh-f is-empty"><svg class="dh-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dh-fl">Check-in</span><span class="dh-fv"><input type="date" name="dhin" aria-label="Check-in date"><i aria-hidden="true">Add date</i></span></label>
+<label class="dh-f is-empty"><svg class="dh-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dh-fl">Check-out</span><span class="dh-fv"><input type="date" name="dhout" aria-label="Check-out date"><i aria-hidden="true">Add date</i></span></label>
+<label class="dh-f dh-fg"><svg class="dh-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.400M18.500 14.900c1.700.900 2.700 2.600 3 5.100"/></svg><span class="dh-fl">Guests</span><span class="dh-fv"><select name="dhg" aria-label="Guests"><option value="2-0" selected>2 adults</option><option value="1-0">1 adult</option><option value="2-1">2 adults, 1 child</option><option value="2-2">2 adults, 2 children</option><option value="1-1">1 adult, 1 child</option><option value="1-2">1 adult, 2 children</option></select></span></label>
+<button type="submit" class="dh-go" data-umami-event="home-bar-check">Check availability <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</form><button type="button" id="dh-sheet" data-dates-open="" hidden tabindex="-1" aria-hidden="true"></button>
+<div class="dh-under">
+<a class="dh-price" href="/stay/" data-umami-event="home-bar-rooms"><span>Rooms from <b><span class="rate">$259</span></b> per night for two · Continental breakfast included · plus 25% taxes and service</span><span class="dh-few" hidden></span></a>
+<p class="dh-links"><span>Open to everyone</span><a class="dh-chip" href="/day-pass/" data-umami-event="home-bar-daypass">Day Pass · $30 per adult <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="dh-chip" href="/dining/" data-umami-event="home-bar-dining">Dining <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="dh-chip" href="/spa/" data-umami-event="home-bar-spa">Audrey’s Spa <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+</div>
+</div></section><!--/dh:bar-->
 <nav class="navstrip has-op hub" aria-label="Sections"><div class="scroller"><a class="nav-i nav-home" href="/" data-umami-event="nav-home">Home</a><a class="nav-i" href="/stay/" data-umami-event="nav-stay">Stay</a><a class="nav-i" href="/day-pass/" data-umami-event="nav-daypass">Day Pass</a><a class="nav-i" href="/dining/" data-umami-event="nav-dining">Dining</a><a class="nav-i" href="/spa/" data-umami-event="nav-spa">Spa</a><a class="nav-i" href="/soundscape/" data-umami-event="nav-soundscape">Soundscape</a><a class="nav-i" href="/celebrations/" data-umami-event="nav-events">Celebrations</a><a class="nav-i" href="/retreats/" data-umami-event="nav-retreats">Retreats</a><a class="nav-i" href="/work-with-us/" data-umami-event="nav-work">Work with us</a></div><div class="onpage" role="navigation" aria-label="On this page"><div class="op-in"><a href="#reviews" data-jump="reviews" data-ev="onpage-home-reviews">Reviews</a><a href="#questions" data-jump="questions" data-ev="onpage-home-faq">FAQ</a><a href="#gallery" data-jump="gallery" data-ev="onpage-home-gallery">Gallery</a><a href="#contacts" data-jump="contacts" data-ev="onpage-home-contacts">Contacts</a></div></div></nav>
 
-<div class="wrap">
-  <section class="menu" aria-labelledby="m-h">
-    <h2 class="label" id="m-h">What brings you here?</h2>
-    <nav class="tiles" aria-label="Options">
-      <a class="tile hm-half" href="/stay/" data-umami-event="tile-stay"><img src="/img/home-stay.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Stay with us</span><span class="m">Rooms from <span class="rate">$259</span> per night for two · Continental breakfast included</span></span></a>
-      <a class="tile hm-half" href="/dining/" data-umami-event="tile-dining"><img src="/img/home-dining.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Dining</span><span class="m">Blushy’s on the sand · dinner at Gatsby’s · Open to everyone</span></span></a>
-      <a class="tile" href="/day-pass/" data-umami-event="tile-daypass"><img src="/img/tile-daypass.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Spend the day</span><span class="m">Day Pass · beach, infinity pool, loungers · 9 AM – 5 PM</span></span></a>
-      <a class="tile" href="/spa/" data-umami-event="tile-spa"><img src="/img/spa.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Audrey’s Spa</span><span class="m">Massages, facials, body treatments, from $45</span></span></a>
-      <a class="tile" href="/celebrations/" data-umami-event="tile-events"><img src="/img/wedding.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Weddings &amp; celebrations</span><span class="m">Weddings, birthdays, private dinners</span></span></a>
-      <a class="tile" href="/retreats/" data-umami-event="tile-retreats"><img src="/img/tile-retreats.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Retreats &amp; groups</span><span class="m">Wellness, corporate and group stays</span></span></a>
-    </nav><div class="bd"><h3 class="bd-h">Why book with us</h3><ul class="bd-l"><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8-9-9z M7.5 7.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Book with the hotel</b><span>You deal with us directly, from your first question to check-out.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9c2 0 2-2 4.5-2s2.5 2 4.5 2 2-2 4.5-2S19 9 21 9 M3 15c2 0 2-2 4.5-2s2.5 2 4.5 2 2-2 4.5-2 2.5 2 4.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Rooms you’ll only find here</b><span>Oceanfront, Pool Walk-out and Deluxe rooms are bookable only with us.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6V9z M16 10h1.5a2.5 2.5 0 0 1 0 5H15.5 M8 3.5v2.5 M12 3.5v2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Breakfast included</b><span>Continental breakfast with every room. Children 12 and under stay free.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8v8 M8 12h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>All-inclusive, if you like</b><span>A boutique hotel, not an all-inclusive resort. Add the <a href="/all-inclusive/" data-umami-event="bd-plan">All-Inclusive Plan</a> if you’d like everything covered.</span></li></ul><p class="fx-local"><b>Live in Jamaica?</b> 10% off the room with our local rate. <a href="#local-code" data-local-open data-umami-event="bd-local-code">Send me the local code</a></p><!--/fx-local--><a class="btn btn-main" href="/stay/#rooms" data-umami-event="bd-rooms">See rooms and rates</a></div>
-  </section>
-
-</div>
-<section class="band dark trust" id="reviews" aria-labelledby="t-h"><div class="wrap block">
+<!--dh:day--><section class="dh-day" id="day" aria-labelledby="dh-day-h"><div class="dh-w dh-wide">
+<div class="dh-head"><div><p class="dh-eb">One day at FootePrints</p><h2 class="dh-h" id="dh-day-h">From breakfast by the sea <em class="dh-u">to the Saturday bonfire</em></h2></div><p class="dh-lead">Calm and easy, with a little more life around the table and at sunset. Every stop is open to hotel guests, and most are open to everyone.</p></div>
+<ol class="dh-tl">
+<li><a class="dh-stop" href="/dining/breakfast/" data-umami-event="day-breakfast"><span class="dh-time">7:30 – 11 AM</span><span class="dh-ph"><img src="/img/d-home-breakfast.webp" alt="A breakfast plate and fruit on a table at Blushy’s Bar &amp; Grill" loading="lazy" decoding="async" style="object-position:50% 50%"></span><div class="dh-tx"><h3>Breakfast at Blushy’s</h3><span class="dh-sp">Continental breakfast is included with every room, at Blushy’s Bar &amp; Grill.</span><span class="dh-sl">Breakfast menu <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></li>
+<li><a class="dh-stop" href="/day-pass/" data-umami-event="day-pool"><span class="dh-time">9 AM – 5 PM</span><span class="dh-ph"><img src="/img/d-home-pool.webp" alt="The infinity pool with the Skywalk above it and the sea behind" loading="lazy" decoding="async" style="object-position:50% 50%"></span><div class="dh-tx"><h3>The infinity pool</h3><span class="dh-sp">For hotel guests and Day Pass guests, with loungers, towels and a lifeguard on duty.</span><span class="dh-sl">Day Pass <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></li>
+<li><a class="dh-stop" href="/dining/lunch/" data-umami-event="day-lunch"><span class="dh-time">11 AM – 6 PM</span><span class="dh-ph"><img src="/img/lunch.webp" alt="Lunch and a fruit punch carried across the sand" loading="lazy" decoding="async" style="object-position:50% 60%"></span><div class="dh-tx"><h3>Lunch on the sand</h3><span class="dh-sp">At Blushy’s Bar &amp; Grill, open to everyone.</span><span class="dh-sl">Lunch menu <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></li>
+<li><a class="dh-stop" href="/dining/drinks/" data-umami-event="day-happyhour"><span class="dh-time">4 – 6 PM</span><span class="dh-ph"><img src="/img/wk-2.webp" alt="A guest with a cocktail by the pool, the beach behind" loading="lazy" decoding="async" style="object-position:50% 40%"></span><div class="dh-tx"><h3>Happy hour</h3><span class="dh-sp">Two for one on ten marked drinks at Blushy’s Bar &amp; Grill, every day.</span><span class="dh-sl">Drinks menu <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></li>
+<li><a class="dh-stop" href="#w-h" data-umami-event="day-sunset"><span class="dh-time">At sunset</span><span class="dh-ph"><img src="/img/g10.webp" alt="The sun setting into the sea off Seven Mile Beach" loading="lazy" decoding="async" style="object-position:50% 55%"></span><div class="dh-tx"><h3>Sunset on the beach</h3><span class="dh-sp">From the sand in front of the hotel. Day Pass guests can stay on for it.</span><span class="dh-sl">What’s on <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></li>
+<li><a class="dh-stop" href="https://reserve.negrilfooteprints.com/table/?utm_source=website&utm_medium=site&utm_campaign=gatsbys&amp;utm_content=day" target="_blank" rel="noopener" data-umami-event="day-dinner"><span class="dh-time">6 – 10 PM</span><span class="dh-ph"><img src="/img/gatsbys.webp" alt="A table set for dinner at Gatsby’s Restaurant" loading="lazy" decoding="async" style="object-position:50% 60%"></span><div class="dh-tx"><h3>Dinner at Gatsby’s</h3><span class="dh-sp">Jamaican and Caribbean flavours with international dishes. Last seating at 9 PM.</span><span class="dh-sl">Book a table <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></li>
+<li><a class="dh-stop" href="#w-h" data-umami-event="day-bonfire"><span class="dh-time">Saturday · 7 PM</span><span class="dh-ph"><img src="/img/on-bonfire.webp" alt="A bonfire on Seven Mile Beach at night" loading="lazy" decoding="async" style="object-position:40% 50%"></span><div class="dh-tx"><h3>Bonfire on the beach</h3><span class="dh-sp">A fire on the sand every Saturday evening, free for hotel guests and visitors.</span><span class="dh-sl">What’s on <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></li>
+</ol>
+</div></section><!--/dh:day-->
+<section class="band trust dh-book" id="reviews" aria-labelledby="t-h"><div class="wrap block">
+<!--dh:book-ph--><figure class="dh-book-ph"><img src="/img/g01.webp" alt="A guest being welcomed with a drink at the front desk of Negril FootePrints Hotel" loading="lazy" decoding="async"></figure><!--/dh:book-ph-->
   <h2 class="label" id="t-h">What guests say</h2>
+<!--dh:book-t--><p class="dh-h dh-book-t">Small enough <em class="dh-u">to know your name</em></p><!--/dh:book-t-->
   <div class="ratings">
   <div class="rt"><b>AAA</b><span>Three Diamond, 2026</span></div>
   <a class="rt" href="https://www.tripadvisor.com/Hotel_Review-g147313-d33300846-Reviews-Negril_Footeprints_Hotel-Negril_Westmoreland_Parish_Jamaica.html" target="_blank" rel="noopener" data-umami-event="tripadvisor"><b>4.7</b><span>Tripadvisor · #2 of 52 B&amp;Bs and inns in Negril</span></a>
@@ -265,29 +499,45 @@ dialog .bird-id [data-fsw-h]{font-size:22px; line-height:1.1}
   <div class="rt"><b>8.5</b><span>Booking.com</span></div>
 </div>
   <div class="gal-head"><span class="swipe-hint">Swipe for more</span><span class="count dark-count" aria-live="polite">1 / 6</span><span class="fx-arrows"><button type="button" class="fx-arr" data-fx-prev aria-label="Previous reviews"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="fx-arr" data-fx-next aria-label="More reviews"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
-  <div class="swipe rev-row" data-count><figure class="review big"><blockquote>“The location and ambiance <strong>exceeded our expectations!</strong> … the staff made sure to make us feel extra special for our honeymoon with them… We will be making this <strong>our new home in Negril</strong>.”</blockquote><figcaption><b>Josh and Lauren Walters</b><span>Google · June 2026</span></figcaption><a class="src" href="https://share.google/FwuCSBTDHUheLAUVf" target="_blank" rel="noopener" data-umami-event="review-walters_full" aria-label="Read the full review by Josh and Lauren Walters on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="review big"><blockquote>“I travel all over the world and this is one of, if not <strong>THE best hotel I have stayed in.</strong> … <strong>The pool is gorgeous.</strong> The beach view is insane… We have extended our stay multiple nights in a row…”</blockquote><figcaption><b>Jordan</b><span>Google · August 2026</span></figcaption><a class="src" href="https://share.google/nggXquKOgOQSq14YE" target="_blank" rel="noopener" data-umami-event="review-jordan" aria-label="Read the full review by Jordan on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="review big"><blockquote>“<strong>Negril’s best kept secret</strong>, do not sleep on Footeprints Hotel… This isn’t the rehearsed service you get at the other big resorts. Everyone remembered our names and <strong>made us feel like family</strong>.”</blockquote><figcaption><b>Lorraine Carrasco</b><span>Google · June 2026</span></figcaption><a class="src" href="https://share.google/97Rjiy33fhE8cmerS" target="_blank" rel="noopener" data-umami-event="review-lorraine_full" aria-label="Read the full review by Lorraine Carrasco on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="review big"><blockquote>“<strong>This hotel was exceptional!</strong> My wife and I celebrated our anniversary here… <strong>The food was amazing</strong>, the room and bathroom were clean, spacious… We will definitely be coming back.”</blockquote><figcaption><b>Renardo Hyman</b><span>Google · July 2026</span></figcaption><a class="src" href="https://share.google/qgsQ8qxG7RDZSxKgK" target="_blank" rel="noopener" data-umami-event="review-renardo" aria-label="Read the full review by Renardo Hyman on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="review big"><blockquote>“WOW… what an <strong>unforgettable stay!</strong> We absolutely LOVED everything about this beautiful, modern boutique hotel. From the moment we arrived, we felt <strong>welcomed, comfortable, and completely at ease</strong>.”</blockquote><figcaption><b>CLTCL3 H</b><span>Google · September 2026</span></figcaption><a class="src" href="https://share.google/wSVP6g0ZUP1ApFc4h" target="_blank" rel="noopener" data-umami-event="review-cltcl3" aria-label="Read the full review by CLTCL3 H on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="review big"><blockquote>“…the entire atmosphere felt <strong>deeply relaxing and therapeutic.</strong> … The true highlight of this property is <strong>the wonderful team of employees</strong>… I will definitely be back.”</blockquote><figcaption><b>Lizzy Phi</b><span>Google · August 2026</span></figcaption><a class="src" href="https://share.google/SGLiJE7GpRTkRXAam" target="_blank" rel="noopener" data-umami-event="review-lizzy" aria-label="Read the full review by Lizzy Phi on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure></div>
+  <div class="swipe rev-row" data-count><figure class="review big"><blockquote>“<strong>Negril’s best kept secret</strong>, do not sleep on Footeprints Hotel… This isn’t the rehearsed service you get at the other big resorts. Everyone remembered our names and <strong>made us feel like family</strong>.”</blockquote><figcaption><b>Lorraine Carrasco</b><span>Google · June 2026</span></figcaption><a class="src" href="https://share.google/97Rjiy33fhE8cmerS" target="_blank" rel="noopener" data-umami-event="review-lorraine_full" aria-label="Read the full review by Lorraine Carrasco on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="review big"><blockquote>“The location and ambiance <strong>exceeded our expectations!</strong> … the staff made sure to make us feel extra special for our honeymoon with them… We will be making this <strong>our new home in Negril</strong>.”</blockquote><figcaption><b>Josh and Lauren Walters</b><span>Google · June 2026</span></figcaption><a class="src" href="https://share.google/FwuCSBTDHUheLAUVf" target="_blank" rel="noopener" data-umami-event="review-walters_full" aria-label="Read the full review by Josh and Lauren Walters on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="review big"><blockquote>“I travel all over the world and this is one of, if not <strong>THE best hotel I have stayed in.</strong> … <strong>The pool is gorgeous.</strong> The beach view is insane… We have extended our stay multiple nights in a row…”</blockquote><figcaption><b>Jordan</b><span>Google · August 2026</span></figcaption><a class="src" href="https://share.google/nggXquKOgOQSq14YE" target="_blank" rel="noopener" data-umami-event="review-jordan" aria-label="Read the full review by Jordan on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="review big"><blockquote>“<strong>This hotel was exceptional!</strong> My wife and I celebrated our anniversary here… <strong>The food was amazing</strong>, the room and bathroom were clean, spacious… We will definitely be coming back.”</blockquote><figcaption><b>Renardo Hyman</b><span>Google · July 2026</span></figcaption><a class="src" href="https://share.google/qgsQ8qxG7RDZSxKgK" target="_blank" rel="noopener" data-umami-event="review-renardo" aria-label="Read the full review by Renardo Hyman on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="review big"><blockquote>“WOW… what an <strong>unforgettable stay!</strong> We absolutely LOVED everything about this beautiful, modern boutique hotel. From the moment we arrived, we felt <strong>welcomed, comfortable, and completely at ease</strong>.”</blockquote><figcaption><b>CLTCL3 H</b><span>Google · September 2026</span></figcaption><a class="src" href="https://share.google/wSVP6g0ZUP1ApFc4h" target="_blank" rel="noopener" data-umami-event="review-cltcl3" aria-label="Read the full review by CLTCL3 H on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure><figure class="review big"><blockquote>“…the entire atmosphere felt <strong>deeply relaxing and therapeutic.</strong> … The true highlight of this property is <strong>the wonderful team of employees</strong>… I will definitely be back.”</blockquote><figcaption><b>Lizzy Phi</b><span>Google · August 2026</span></figcaption><a class="src" href="https://share.google/SGLiJE7GpRTkRXAam" target="_blank" rel="noopener" data-umami-event="review-lizzy" aria-label="Read the full review by Lizzy Phi on Google">Read full review on Google <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figure></div>
   <div class="fx-rev-links"><a class="act on-dark-act" href="https://www.tripadvisor.com/Hotel_Review-g147313-d33300846-Reviews-Negril_Footeprints_Hotel-Negril_Westmoreland_Parish_Jamaica.html" target="_blank" rel="noopener" data-umami-event="tripadvisor-all">Read reviews on Tripadvisor <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="act on-dark-act" href="https://maps.google.com/?cid=14330021778143336711" target="_blank" rel="noopener" data-umami-event="google-all">Read every review on Google Maps <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
+<section class="band story dh-names" aria-labelledby="s-h"><div class="wrap block">
+  <h2 class="label" id="s-h">Since 1985</h2>
+<!--dh:names-t--><p class="dh-h dh-names-t">A family hotel, <em class="dh-u">with the family’s names on the doors</em></p><!--/dh:names-t-->
+  <figure class="story-photo">
+    <img src="/img/arrival.webp" alt="Dr. Andre Foote, owner of FootePrints, smiling in the garden" loading="lazy" decoding="async">
+    <blockquote class="hand">“FootePrints is more than a hotel — it’s a piece of our family’s story, shared with every guest who walks through our doors.”<cite><svg class="sig" role="img" aria-label="Andre Foote" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736 224"><path fill="currentColor" fill-rule="evenodd" d="M15.0,217.2C14.3,213.5 13.5,201.9 13.1,191.5C12.5,172.5 12.5,172.5 10.0,172.2C2.4,171.2 0.0,170.0 0.0,167.1C0.0,164.7 0.5,164.1 3.1,163.6C4.8,163.3 7.2,163.3 8.5,163.6C13.1,164.7 14.7,162.7 15.5,154.8C17.9,129.9 27.8,94.7 39.6,69.2C41.7,64.7 42.4,64.0 45.0,64.0C48.4,64.0 49.1,65.8 51.0,79.5C56.1,117.0 61.9,149.8 64.2,154.2C64.8,155.4 66.2,156.0 68.4,156.0C74.7,156.0 75.8,161.6 70.0,164.0C68.3,164.7 67.0,165.8 67.0,166.4C67.0,170.9 74.3,187.9 78.7,193.8C82.6,199.0 85.5,197.9 87.7,190.5C88.3,188.2 89.2,187.5 91.1,187.4C95.1,187.4 96.0,186.2 96.0,181.0C96.0,171.6 101.8,157.8 109.0,150.2C113.4,145.5 114.3,146.5 121.4,164.7C127.7,180.5 127.9,181.5 124.9,183.0C122.2,184.5 121.0,183.4 118.0,176.8C112.5,164.4 111.8,163.0 110.5,163.0C107.5,163.0 104.7,172.0 104.5,182.2C104.2,193.6 103.9,194.2 99.3,193.8C95.9,193.5 95.5,193.8 93.1,198.5C89.7,205.0 85.2,207.7 80.9,206.0C74.4,203.3 66.5,191.4 61.5,176.5C57.8,165.5 57.7,165.5 48.8,166.8C44.8,167.4 38.6,168.2 35.0,168.6C25.2,169.6 22.3,171.1 21.4,175.6C20.7,179.2 21.5,203.8 22.6,217.2C23.2,224.0 23.2,224.0 19.7,224.0C16.2,224.0 16.2,224.0 15.0,217.2ZM144.5,201.6C142.8,200.8 140.2,198.8 138.5,197.1C135.5,193.9 135.5,193.8 135.5,181.7C135.5,168.0 137.0,161.7 142.6,151.5C151.0,136.3 159.4,133.6 170.2,142.7C175.4,147.0 176.5,146.9 177.8,141.8C179.7,134.1 180.2,125.9 180.3,96.0C180.5,71.9 180.8,65.9 182.0,63.5C183.9,59.6 187.7,58.9 188.9,62.2C190.6,66.8 191.1,84.7 189.9,99.5C188.8,113.8 188.8,115.0 191.0,125.0C195.4,145.4 200.5,148.2 208.2,134.2C209.4,131.9 210.7,131.1 213.1,130.8C215.9,130.5 216.5,129.9 218.3,125.3C219.5,122.0 221.0,119.8 222.2,119.4C224.4,118.7 224.5,118.8 237.6,130.0C254.8,144.8 257.0,145.7 257.0,137.8C257.1,121.3 268.7,101.0 278.0,101.0C280.8,101.0 282.3,101.7 284.7,104.2C290.5,110.4 291.5,113.4 291.5,125.5C291.5,135.9 291.3,136.8 288.2,143.3C284.8,150.2 278.3,156.0 274.0,156.0C268.7,156.0 270.0,160.7 277.1,167.8C295.8,186.4 341.4,186.6 356.3,168.2C359.2,164.7 364.0,165.9 364.0,170.1C364.0,172.7 353.2,182.0 347.2,184.7C326.3,193.9 295.2,191.2 277.4,178.4C270.7,173.7 266.3,168.5 263.0,161.5C260.5,156.1 259.1,154.6 255.0,152.5C249.9,149.9 242.4,144.4 235.0,137.8C230.9,134.1 227.8,132.0 226.5,132.2C224.2,132.5 224.2,132.2 225.9,150.2C227.3,164.2 226.7,167.4 222.7,166.8C219.3,166.3 216.8,160.0 216.1,150.2C215.4,140.7 214.3,139.2 211.3,144.2C208.9,148.3 201.2,152.3 197.6,151.4C196.2,151.1 193.0,149.0 190.6,146.9C185.5,142.4 185.8,142.2 184.0,153.4C180.5,175.4 169.3,195.3 157.2,200.7C151.2,203.3 148.8,203.5 144.5,201.6ZM154.8,193.1C159.9,190.4 163.3,186.6 167.0,179.1C174.0,165.0 174.5,160.7 169.8,153.8C166.3,148.7 160.6,145.4 157.1,146.5C154.1,147.4 150.6,152.4 147.0,160.8C144.5,166.8 143.8,169.8 143.3,178.9C142.7,189.7 142.7,189.8 145.3,192.4C148.4,195.5 149.9,195.6 154.8,193.1ZM442.8,174.8C441.5,173.7 441.1,169.5 440.6,148.0C439.9,117.9 440.0,118.1 431.9,123.4C425.7,127.6 424.5,127.8 423.0,124.9C421.4,122.0 423.4,119.4 431.0,114.5L437.2,110.5L436.6,102.0C435.9,92.3 430.8,64.8 428.9,60.7C427.6,57.7 426.9,57.4 419.0,56.5C410.5,55.4 406.7,52.1 410.5,49.0C411.8,47.9 414.5,48.0 424.8,49.1C462.2,53.1 497.5,44.6 526.9,24.6C534.6,19.3 536.1,18.6 538.6,18.9C540.4,19.1 541.1,21.8 539.9,24.3C538.0,28.3 516.5,41.0 501.5,46.9C485.2,53.4 467.6,57.3 447.9,58.7C442.9,59.0 438.7,59.7 438.3,60.2C438.0,60.8 438.3,63.7 438.9,66.8C443.1,88.3 444.0,93.2 444.0,96.5C444.0,100.4 445.5,104.0 447.1,104.0C448.1,104.0 457.6,99.9 461.3,97.9C469.8,93.3 497.0,86.6 510.7,85.9C515.1,85.6 518.0,87.2 518.0,90.0C518.0,92.6 514.5,93.7 501.5,95.4C486.8,97.3 475.3,100.4 463.5,105.7C447.8,112.7 447.5,113.0 447.6,118.1C447.7,120.5 448.1,133.8 448.5,147.7C449.2,167.6 449.1,173.2 448.0,174.5C446.5,176.3 444.9,176.4 442.8,174.8ZM43.3,159.6C56.0,158.2 56.0,158.1 53.6,145.8C50.3,128.5 48.2,116.5 46.5,104.5C42.9,80.4 42.5,80.2 36.5,99.0C28.8,122.8 25.6,136.3 23.6,153.7C22.8,160.3 24.5,162.4 29.8,161.4C31.7,161.0 37.8,160.2 43.3,159.6ZM628.6,149.0C621.3,146.2 614.7,139.1 611.4,130.5C603.8,111.3 602.5,107.0 598.4,87.4C595.0,71.1 593.1,31.5 594.6,9.2C595.3,0.0 595.3,0.0 598.5,-0.0C601.5,-0.0 601.8,0.3 602.4,3.7C602.7,5.8 602.7,13.1 602.4,20.0C601.8,31.8 603.4,69.8 604.9,78.5C605.5,82.1 605.9,82.5 608.8,82.8C610.6,83.0 612.7,82.7 613.3,82.2C614.9,80.8 626.5,77.0 628.9,77.0C630.0,77.0 631.5,78.0 632.1,79.2C633.6,81.9 631.3,84.0 624.2,86.5C614.0,90.2 608.8,92.6 608.3,93.8C607.6,95.4 612.3,112.1 616.0,121.2C624.7,142.5 632.3,146.5 648.8,138.3C657.4,134.0 676.0,117.3 676.0,113.8C676.0,112.7 674.4,110.4 672.5,108.7C660.7,98.3 659.2,82.6 669.0,72.8C673.1,68.6 674.3,68.0 677.8,68.0C683.2,68.0 684.8,68.7 686.5,72.1C689.6,78.0 687.1,85.0 679.3,93.1C675.8,96.8 674.9,98.2 675.5,99.9C676.4,102.8 682.7,106.7 691.4,109.7C698.3,112.2 699.1,112.2 717.2,111.7C736.0,111.2 736.0,111.2 736.0,114.4C736.0,117.5 735.7,117.7 730.9,118.8C723.1,120.6 698.8,120.3 691.8,118.4L685.9,116.7L674.7,127.9C663.8,138.7 661.0,140.9 652.4,145.5C648.8,147.5 636.9,151.1 634.4,151.0C633.9,150.9 631.3,150.0 628.6,149.0ZM509.4,148.0C505.3,146.4 502.4,141.6 501.1,134.1C499.8,126.9 499.8,126.9 502.6,122.7C507.0,116.0 509.2,114.0 514.2,111.4C518.8,109.1 519.2,109.0 522.7,110.5C524.8,111.4 527.1,112.7 528.0,113.5C530.4,115.7 540.7,119.2 543.7,118.8C546.3,118.5 546.6,118.1 547.1,113.2C547.5,110.2 548.8,106.4 550.1,104.4C556.7,94.8 573.7,91.8 581.1,99.1C584.1,102.0 584.2,102.4 583.8,108.9C583.4,116.9 580.7,121.6 574.6,125.2C572.5,126.5 569.0,129.0 566.8,130.9C563.0,134.2 562.7,134.3 559.2,133.1C557.2,132.3 554.8,131.1 553.9,130.3C552.5,129.1 543.0,127.1 538.4,127.0C537.8,127.0 537.0,129.7 536.6,133.2C535.8,141.0 534.1,143.6 527.7,146.6C522.3,149.1 513.7,149.8 509.4,148.0ZM276.5,145.8C283.5,140.3 286.4,123.9 282.1,114.4C279.6,108.9 278.4,108.3 275.3,111.1C267.5,118.4 262.2,139.5 266.6,145.8C268.6,148.7 272.9,148.7 276.5,145.8ZM524.4,139.6C530.2,137.2 529.9,128.2 523.9,122.4C519.0,117.8 512.1,119.5 512.0,125.4C511.9,126.6 511.3,128.6 510.5,130.0C508.5,133.4 508.7,135.3 511.1,138.4C513.5,141.4 518.8,141.9 524.4,139.6ZM566.5,120.0C572.4,118.7 576.2,114.0 575.8,108.7C575.5,105.0 575.2,104.5 572.3,103.7C564.5,101.4 556.3,106.3 555.3,113.7C554.4,120.7 557.1,122.2 566.5,120.0ZM677.9,82.6C680.1,79.2 679.8,76.0 677.5,76.0C674.1,76.0 669.4,85.1 671.6,87.3C672.7,88.4 675.7,86.2 677.9,82.6Z"/></svg><span>Dr. Andre Foote, owner</span></cite></blockquote>
+  </figure>
+  <p class="story-p">The FootePrints story began in 1985, when the Foote family saw the potential in a beautiful stretch of Negril beach. What started as a twelve-room haven for adventurous travellers is now a 32-room boutique hotel, still Jamaican-owned and still in the family.
+<!--dh:names--><figure class="dh-core"><blockquote>“The core of this business is the family.”</blockquote><figcaption>Dr. Andre Foote, owner</figcaption></figure><div class="dh-tree"><div class="dh-p"><div class="dh-mono" aria-hidden="true">B</div><small>The founder</small><h3>Blushy’s Bar &amp; Grill</h3><p>Named after Dane “Blushy” Foote, the father and founder, who opened the hotel in 1985 with twelve rooms, together with his wife, Audrey. An easy-going beach bar for a laid-back, easy-going man.</p><a href="/dining/" data-umami-event="names-blushys">Breakfast and lunch on the sand <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="dh-p"><div class="dh-mono" aria-hidden="true">A</div><small>The matriarch</small><h3>Audrey’s Spa</h3><p>Named after Audrey Foote, his wife: the matriarch and the mainstay of the hotel, who ran it together with her daughter. Serene, like the spa.</p><a href="/spa/" data-umami-event="names-audreys">Massages and treatments <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="dh-p"><div class="dh-mono" aria-hidden="true">G</div><small>Their daughter</small><h3>Gatsby’s Restaurant</h3><p>Named after their daughter, Ingrid Foote, known to family and friends as “Gatsby” — not after the book. She ran the hotel with her mother for many years.</p><a href="/dining/dinner/" data-umami-event="names-gatsbys">Dinner, 6 – 10 PM <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><!--/dh:names--></p>
+</div></section>
+<div class="wrap">
+  <section class="menu" aria-labelledby="m-h">
+    <h2 class="label" id="m-h">What brings you here?</h2>
+    <nav class="tiles" aria-label="Options">
+      <a class="tile hm-half" href="/stay/" data-umami-event="tile-stay"><img src="/img/home-stay.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Stay with us</span><span class="m">Rooms from <span class="rate">$259</span> per night for two · Continental breakfast included</span></span></a>
+      <a class="tile hm-half" href="/dining/" data-umami-event="tile-dining"><img src="/img/home-dining.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Dining</span><span class="m">Blushy’s on the sand · dinner at Gatsby’s · Open to everyone</span></span></a>
+      <a class="tile" href="/day-pass/" data-umami-event="tile-daypass"><img src="/img/tile-daypass.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Spend the day</span><span class="m">Day Pass · beach, infinity pool, loungers · 7 AM – 10 PM</span></span></a>
+      <a class="tile" href="/spa/" data-umami-event="tile-spa"><img src="/img/spa.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Audrey’s Spa</span><span class="m">Massages, facials, body treatments, from $45</span></span></a>
+      <a class="tile" href="/celebrations/" data-umami-event="tile-events"><img src="/img/wedding.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Weddings &amp; celebrations</span><span class="m">Weddings, birthdays, private dinners</span></span></a>
+      <a class="tile" href="/retreats/" data-umami-event="tile-retreats"><img src="/img/tile-retreats.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Retreats &amp; groups</span><span class="m">Wellness, corporate and group stays</span></span></a>
+    </nav><div class="bd"><h3 class="bd-h">Why book with us</h3><ul class="bd-l"><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8-9-9z M7.5 7.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Book with the hotel</b><span>You deal with us directly, from your first question to check-out.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9c2 0 2-2 4.5-2s2.5 2 4.5 2 2-2 4.5-2S19 9 21 9 M3 15c2 0 2-2 4.5-2s2.5 2 4.5 2 2-2 4.5-2 2.5 2 4.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Rooms you’ll only find here</b><span>Oceanfront, Pool Walk-out and Deluxe rooms are bookable only with us.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6V9z M16 10h1.5a2.5 2.5 0 0 1 0 5H15.5 M8 3.5v2.5 M12 3.5v2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Breakfast included</b><span>Continental breakfast with every room. Children 12 and under stay free.</span></li><li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8v8 M8 12h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>All-inclusive, if you like</b><span>A boutique hotel, not an all-inclusive resort. Add the <a href="/all-inclusive/" data-umami-event="bd-plan">All-Inclusive Plan</a> if you’d like everything covered.</span></li></ul><p class="fx-local"><b>Live in Jamaica?</b> 10% off the room with our local rate. <a href="#local-code" data-local-open data-umami-event="bd-local-code">Send me the local code</a></p><!--/fx-local--><a class="btn btn-main" href="/stay/#rooms" data-umami-event="bd-rooms">See rooms and rates</a></div>
+  </section>
+
+</div>
 <div class="wo-band"><div class="wrap">
   <section class="block" aria-labelledby="w-h">
   <h2 class="label" id="w-h">What’s on</h2>
   <div class="swipe on-row on-sell">
     <div class="on-card"><img src="/img/on-goldenhour.webp" alt="Sofas and drinks on the Skywalk at sunset over Seven Mile Beach" loading="lazy" decoding="async"><span class="on-txt"><span class="when">From Friday 18 Dec · 5 PM</span><span class="what">Golden Hour at the Skywalk</span><span class="who">Live steel band, a complimentary mini rum punch and Jamaican bites, cocktails and our signature song at sunset. Open to everyone.</span><span class="on-x"><span class="ox-a">Free entry</span><i aria-hidden="true"> · </i><span>18, 24, 25, 26 &amp; 31 Dec · 1 &amp; 2 Jan</span></span></span><a class="btn btn-main on-btn" href="https://reserve.negrilfooteprints.com/table/?utm_source=website&utm_medium=site&utm_campaign=gatsbys&amp;utm_content=goldenhour" target="_blank" rel="noopener" data-umami-event="whatson-goldenhour">Reserve dinner after</a></div>
     <div class="on-card"><img src="/img/dish.webp" alt="A table set for dinner at Gatsby’s" loading="lazy" decoding="async"><span class="on-txt"><span class="when">Every evening · 6 – 10 PM</span><span class="what">Dinner at Gatsby’s</span><span class="who">Jamaican and Caribbean flavours with international dishes, indoors and air-conditioned.</span><span class="on-x">Last seating at 9 PM</span></span><a class="btn btn-main on-btn" href="https://reserve.negrilfooteprints.com/table/?utm_source=website&utm_medium=site&utm_campaign=gatsbys&amp;utm_content=whatson" target="_blank" rel="noopener" data-umami-event="whatson-dinner">Book a table</a></div>
-    <div class="on-card"><img src="/img/on-daypass.webp" alt="Loungers and striped umbrellas by the pool, seen through palm leaves" loading="lazy" decoding="async"><span class="on-txt"><span class="when">Every day · 9 AM – 5 PM</span><span class="what">Day Pass on Seven Mile Beach</span><span class="who">The beach, the infinity pool, loungers, towels and a welcome drink, $30 per adult. Stay on for the sunset.</span><span class="on-x">Closed 24 Dec – 1 Jan</span></span><a class="btn btn-main on-btn" href="https://reserve.negrilfooteprints.com/daypass/?utm_source=website&utm_medium=site&utm_campaign=daypass&amp;utm_content=whatson" target="_blank" rel="noopener" data-umami-event="whatson-daypass">Reserve a Day Pass</a></div>
+    <div class="on-card"><img src="/img/on-daypass.webp" alt="Loungers and striped umbrellas by the pool, seen through palm leaves" loading="lazy" decoding="async"><span class="on-txt"><span class="when">Every day · 7 AM – 10 PM</span><span class="what">Day Pass on Seven Mile Beach</span><span class="who">The beach, the infinity pool, loungers, towels and a welcome drink, $30 per adult. Stay on for the sunset.</span><span class="on-x">Closed 24 Dec – 1 Jan</span></span><a class="btn btn-main on-btn" href="https://reserve.negrilfooteprints.com/daypass/?utm_source=website&utm_medium=site&utm_campaign=daypass&amp;utm_content=whatson" target="_blank" rel="noopener" data-umami-event="whatson-daypass">Reserve a Day Pass</a></div>
     <div class="on-card"><img src="/img/on-soundscape.webp" alt="A drink in hand at sunset on Seven Mile Beach" loading="lazy" decoding="async"><span class="on-txt"><span class="when">28 – 31 May 2027</span><span class="what">Soundscape</span><span class="who">Four days of music, wellness and food by the sea. Tickets aren’t on sale yet.</span><span class="on-x">Hear first when they open</span></span><a class="btn btn-main on-btn" href="/soundscape/#ss-join" data-umami-event="whatson-soundscape">Join the early list</a></div>
   <div class="on-card fx-bonfire"><img src="/img/on-bonfire.webp" alt="A bonfire on Seven Mile Beach at night" loading="lazy" decoding="async"><span class="on-txt"><span class="when">Every Saturday · 7 PM</span><span class="what">Saturday bonfire on the beach</span><span class="who">A fire on the sand every Saturday evening, for hotel guests and visitors.</span><span class="on-x">Free for everyone</span></span></div><!--/fx-bonfire-->
   </div>
 </section>
 </div></div>
-<section class="band dark story" aria-labelledby="s-h"><div class="wrap block">
-  <h2 class="label" id="s-h">Since 1985</h2>
-  <figure class="story-photo">
-    <img src="/img/arrival.webp" alt="Dr. Andre Foote, owner of FootePrints, smiling in the garden" loading="lazy" decoding="async">
-    <blockquote class="hand">“FootePrints is more than a hotel — it’s a piece of our family’s story, shared with every guest who walks through our doors.”<cite><svg class="sig" role="img" aria-label="Andre Foote" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736 224"><path fill="currentColor" fill-rule="evenodd" d="M15.0,217.2C14.3,213.5 13.5,201.9 13.1,191.5C12.5,172.5 12.5,172.5 10.0,172.2C2.4,171.2 0.0,170.0 0.0,167.1C0.0,164.7 0.5,164.1 3.1,163.6C4.8,163.3 7.2,163.3 8.5,163.6C13.1,164.7 14.7,162.7 15.5,154.8C17.9,129.9 27.8,94.7 39.6,69.2C41.7,64.7 42.4,64.0 45.0,64.0C48.4,64.0 49.1,65.8 51.0,79.5C56.1,117.0 61.9,149.8 64.2,154.2C64.8,155.4 66.2,156.0 68.4,156.0C74.7,156.0 75.8,161.6 70.0,164.0C68.3,164.7 67.0,165.8 67.0,166.4C67.0,170.9 74.3,187.9 78.7,193.8C82.6,199.0 85.5,197.9 87.7,190.5C88.3,188.2 89.2,187.5 91.1,187.4C95.1,187.4 96.0,186.2 96.0,181.0C96.0,171.6 101.8,157.8 109.0,150.2C113.4,145.5 114.3,146.5 121.4,164.7C127.7,180.5 127.9,181.5 124.9,183.0C122.2,184.5 121.0,183.4 118.0,176.8C112.5,164.4 111.8,163.0 110.5,163.0C107.5,163.0 104.7,172.0 104.5,182.2C104.2,193.6 103.9,194.2 99.3,193.8C95.9,193.5 95.5,193.8 93.1,198.5C89.7,205.0 85.2,207.7 80.9,206.0C74.4,203.3 66.5,191.4 61.5,176.5C57.8,165.5 57.7,165.5 48.8,166.8C44.8,167.4 38.6,168.2 35.0,168.6C25.2,169.6 22.3,171.1 21.4,175.6C20.7,179.2 21.5,203.8 22.6,217.2C23.2,224.0 23.2,224.0 19.7,224.0C16.2,224.0 16.2,224.0 15.0,217.2ZM144.5,201.6C142.8,200.8 140.2,198.8 138.5,197.1C135.5,193.9 135.5,193.8 135.5,181.7C135.5,168.0 137.0,161.7 142.6,151.5C151.0,136.3 159.4,133.6 170.2,142.7C175.4,147.0 176.5,146.9 177.8,141.8C179.7,134.1 180.2,125.9 180.3,96.0C180.5,71.9 180.8,65.9 182.0,63.5C183.9,59.6 187.7,58.9 188.9,62.2C190.6,66.8 191.1,84.7 189.9,99.5C188.8,113.8 188.8,115.0 191.0,125.0C195.4,145.4 200.5,148.2 208.2,134.2C209.4,131.9 210.7,131.1 213.1,130.8C215.9,130.5 216.5,129.9 218.3,125.3C219.5,122.0 221.0,119.8 222.2,119.4C224.4,118.7 224.5,118.8 237.6,130.0C254.8,144.8 257.0,145.7 257.0,137.8C257.1,121.3 268.7,101.0 278.0,101.0C280.8,101.0 282.3,101.7 284.7,104.2C290.5,110.4 291.5,113.4 291.5,125.5C291.5,135.9 291.3,136.8 288.2,143.3C284.8,150.2 278.3,156.0 274.0,156.0C268.7,156.0 270.0,160.7 277.1,167.8C295.8,186.4 341.4,186.6 356.3,168.2C359.2,164.7 364.0,165.9 364.0,170.1C364.0,172.7 353.2,182.0 347.2,184.7C326.3,193.9 295.2,191.2 277.4,178.4C270.7,173.7 266.3,168.5 263.0,161.5C260.5,156.1 259.1,154.6 255.0,152.5C249.9,149.9 242.4,144.4 235.0,137.8C230.9,134.1 227.8,132.0 226.5,132.2C224.2,132.5 224.2,132.2 225.9,150.2C227.3,164.2 226.7,167.4 222.7,166.8C219.3,166.3 216.8,160.0 216.1,150.2C215.4,140.7 214.3,139.2 211.3,144.2C208.9,148.3 201.2,152.3 197.6,151.4C196.2,151.1 193.0,149.0 190.6,146.9C185.5,142.4 185.8,142.2 184.0,153.4C180.5,175.4 169.3,195.3 157.2,200.7C151.2,203.3 148.8,203.5 144.5,201.6ZM154.8,193.1C159.9,190.4 163.3,186.6 167.0,179.1C174.0,165.0 174.5,160.7 169.8,153.8C166.3,148.7 160.6,145.4 157.1,146.5C154.1,147.4 150.6,152.4 147.0,160.8C144.5,166.8 143.8,169.8 143.3,178.9C142.7,189.7 142.7,189.8 145.3,192.4C148.4,195.5 149.9,195.6 154.8,193.1ZM442.8,174.8C441.5,173.7 441.1,169.5 440.6,148.0C439.9,117.9 440.0,118.1 431.9,123.4C425.7,127.6 424.5,127.8 423.0,124.9C421.4,122.0 423.4,119.4 431.0,114.5L437.2,110.5L436.6,102.0C435.9,92.3 430.8,64.8 428.9,60.7C427.6,57.7 426.9,57.4 419.0,56.5C410.5,55.4 406.7,52.1 410.5,49.0C411.8,47.9 414.5,48.0 424.8,49.1C462.2,53.1 497.5,44.6 526.9,24.6C534.6,19.3 536.1,18.6 538.6,18.9C540.4,19.1 541.1,21.8 539.9,24.3C538.0,28.3 516.5,41.0 501.5,46.9C485.2,53.4 467.6,57.3 447.9,58.7C442.9,59.0 438.7,59.7 438.3,60.2C438.0,60.8 438.3,63.7 438.9,66.8C443.1,88.3 444.0,93.2 444.0,96.5C444.0,100.4 445.5,104.0 447.1,104.0C448.1,104.0 457.6,99.9 461.3,97.9C469.8,93.3 497.0,86.6 510.7,85.9C515.1,85.6 518.0,87.2 518.0,90.0C518.0,92.6 514.5,93.7 501.5,95.4C486.8,97.3 475.3,100.4 463.5,105.7C447.8,112.7 447.5,113.0 447.6,118.1C447.7,120.5 448.1,133.8 448.5,147.7C449.2,167.6 449.1,173.2 448.0,174.5C446.5,176.3 444.9,176.4 442.8,174.8ZM43.3,159.6C56.0,158.2 56.0,158.1 53.6,145.8C50.3,128.5 48.2,116.5 46.5,104.5C42.9,80.4 42.5,80.2 36.5,99.0C28.8,122.8 25.6,136.3 23.6,153.7C22.8,160.3 24.5,162.4 29.8,161.4C31.7,161.0 37.8,160.2 43.3,159.6ZM628.6,149.0C621.3,146.2 614.7,139.1 611.4,130.5C603.8,111.3 602.5,107.0 598.4,87.4C595.0,71.1 593.1,31.5 594.6,9.2C595.3,0.0 595.3,0.0 598.5,-0.0C601.5,-0.0 601.8,0.3 602.4,3.7C602.7,5.8 602.7,13.1 602.4,20.0C601.8,31.8 603.4,69.8 604.9,78.5C605.5,82.1 605.9,82.5 608.8,82.8C610.6,83.0 612.7,82.7 613.3,82.2C614.9,80.8 626.5,77.0 628.9,77.0C630.0,77.0 631.5,78.0 632.1,79.2C633.6,81.9 631.3,84.0 624.2,86.5C614.0,90.2 608.8,92.6 608.3,93.8C607.6,95.4 612.3,112.1 616.0,121.2C624.7,142.5 632.3,146.5 648.8,138.3C657.4,134.0 676.0,117.3 676.0,113.8C676.0,112.7 674.4,110.4 672.5,108.7C660.7,98.3 659.2,82.6 669.0,72.8C673.1,68.6 674.3,68.0 677.8,68.0C683.2,68.0 684.8,68.7 686.5,72.1C689.6,78.0 687.1,85.0 679.3,93.1C675.8,96.8 674.9,98.2 675.5,99.9C676.4,102.8 682.7,106.7 691.4,109.7C698.3,112.2 699.1,112.2 717.2,111.7C736.0,111.2 736.0,111.2 736.0,114.4C736.0,117.5 735.7,117.7 730.9,118.8C723.1,120.6 698.8,120.3 691.8,118.4L685.9,116.7L674.7,127.9C663.8,138.7 661.0,140.9 652.4,145.5C648.8,147.5 636.9,151.1 634.4,151.0C633.9,150.9 631.3,150.0 628.6,149.0ZM509.4,148.0C505.3,146.4 502.4,141.6 501.1,134.1C499.8,126.9 499.8,126.9 502.6,122.7C507.0,116.0 509.2,114.0 514.2,111.4C518.8,109.1 519.2,109.0 522.7,110.5C524.8,111.4 527.1,112.7 528.0,113.5C530.4,115.7 540.7,119.2 543.7,118.8C546.3,118.5 546.6,118.1 547.1,113.2C547.5,110.2 548.8,106.4 550.1,104.4C556.7,94.8 573.7,91.8 581.1,99.1C584.1,102.0 584.2,102.4 583.8,108.9C583.4,116.9 580.7,121.6 574.6,125.2C572.5,126.5 569.0,129.0 566.8,130.9C563.0,134.2 562.7,134.3 559.2,133.1C557.2,132.3 554.8,131.1 553.9,130.3C552.5,129.1 543.0,127.1 538.4,127.0C537.8,127.0 537.0,129.7 536.6,133.2C535.8,141.0 534.1,143.6 527.7,146.6C522.3,149.1 513.7,149.8 509.4,148.0ZM276.5,145.8C283.5,140.3 286.4,123.9 282.1,114.4C279.6,108.9 278.4,108.3 275.3,111.1C267.5,118.4 262.2,139.5 266.6,145.8C268.6,148.7 272.9,148.7 276.5,145.8ZM524.4,139.6C530.2,137.2 529.9,128.2 523.9,122.4C519.0,117.8 512.1,119.5 512.0,125.4C511.9,126.6 511.3,128.6 510.5,130.0C508.5,133.4 508.7,135.3 511.1,138.4C513.5,141.4 518.8,141.9 524.4,139.6ZM566.5,120.0C572.4,118.7 576.2,114.0 575.8,108.7C575.5,105.0 575.2,104.5 572.3,103.7C564.5,101.4 556.3,106.3 555.3,113.7C554.4,120.7 557.1,122.2 566.5,120.0ZM677.9,82.6C680.1,79.2 679.8,76.0 677.5,76.0C674.1,76.0 669.4,85.1 671.6,87.3C672.7,88.4 675.7,86.2 677.9,82.6Z"/></svg><span>Dr. Andre Foote, owner</span></cite></blockquote>
-  </figure>
-  <p class="story-p">The FootePrints story began in 1985, when the Foote family saw the potential in a beautiful stretch of Negril beach. What started as a twelve-room haven for adventurous travellers is now a 32-room boutique hotel, still Jamaican-owned and still in the family.</p>
-</div></section>
 <div class="wrap">
   <section class="block gh" id="faq" aria-labelledby="g-h">
   <h2 class="label" id="g-h">Getting here</h2>
@@ -322,9 +572,9 @@ dialog .bird-id [data-fsw-h]{font-size:22px; line-height:1.1}
       </dl>
       <p class="gk-note">Last seating at 9 PM</p>
     </details>
-    <details class="gk" open><summary><span><h3>Your day</h3><span class="gk-key">Day Pass and spa, 9 AM – 5 PM</span></span></summary>
+    <details class="gk" open><summary><span><h3>Your day</h3><span class="gk-key">Day Pass, spa and pool hours</span></span></summary>
       <dl>
-        <div><dt>Day Pass</dt><dd>9 AM – 5 PM daily</dd></div>
+        <div><dt>Day Pass</dt><dd>7 AM – 10 PM daily</dd></div>
         <div><dt>Audrey’s Spa</dt><dd>9 AM – 5 PM daily</dd></div>
         <div class="gk-long"><dt>Infinity pool</dt><dd><span>9 AM – 5 PM</span> · <span>up to 4.5 ft deep</span> · <span class="fx-wrap">children must be with an adult</span></dd></div>
       </dl>
@@ -471,5 +721,51 @@ dialog .bird-id [data-fsw-h]{font-size:22px; line-height:1.1}
       .observe(p, {attributes: true, attributeFilter: ['hidden']});
   });
 })();</script>
+<script id="design_home-js">
+/* design_home.py: the date bar opens the booking engine through the site's own "Check dates" form (same link, same tracking) */
+(function(){
+  var bar = document.getElementById('dh-dates');
+  if (bar) {
+    var ci = bar.elements.dhin, co = bar.elements.dhout, g = bar.elements.dhg;
+    function today(){ return new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10); }
+    function add(sd, n){ var t = new Date(sd + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+    function sync(){
+      var t = today(); ci.min = t;
+      if (ci.value && (!co.value || co.value <= ci.value)) co.value = add(ci.value, 1);
+      co.min = ci.value ? add(ci.value, 1) : add(t, 1);
+      ci.closest('.dh-f').classList.toggle('is-empty', !ci.value);
+      co.closest('.dh-f').classList.toggle('is-empty', !co.value);
+    }
+    [ci, co].forEach(function(i){
+      i.addEventListener('change', sync); i.addEventListener('input', sync);
+      i.closest('.dh-f').addEventListener('click', function(){ if (i.showPicker) { try { i.showPicker(); } catch(x){} } });
+    });
+    sync();
+    bar.addEventListener('submit', function(e){
+      e.preventDefault();
+      var f = document.getElementById('dates-form'), go = document.getElementById('dates-go'), open = document.getElementById('dh-sheet');
+      if (!f || !go || !open) { location.href = '/stay/#rooms'; return; }
+      var p = g.value.split('-');
+      f.checkin.value = ci.value; f.checkout.value = co.value; f.adults.value = p[0]; f.children.value = p[1];
+      f.checkin.dispatchEvent(new Event('change'));
+      if (ci.value && co.value && co.value > ci.value) go.click(); else open.click();
+    });
+  }
+  /* "only a few rooms left" from the hero button, repeated under the date bar on laptops */
+  var few = document.querySelector('.rooms-pill .few'), mine = document.querySelector('.dh-few');
+  if (few && mine && window.MutationObserver) {
+    var copy = function(){ mine.textContent = few.textContent; mine.hidden = few.hidden || !few.textContent; };
+    new MutationObserver(copy).observe(few, {attributes: true, childList: true, characterData: true, subtree: true}); copy();
+  }
+  /* pause / play the film */
+  var b = document.querySelector('.dh-film'), v = document.querySelector('.hub-hero > video.bg-v');
+  if (b && v) b.addEventListener('click', function(){
+    var off = b.getAttribute('aria-pressed') !== 'true';
+    if (off) v.pause(); else { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    b.setAttribute('aria-pressed', off ? 'true' : 'false');
+    b.querySelector('span').textContent = off ? 'Play the film' : 'Pause the film';
+  });
+})();
+</script>
 </body>
 </html>
