@@ -726,6 +726,39 @@ html.r2-ck body{padding-bottom:var(--r2-ck,72px)}
 .menu .r3-plan a:focus-visible{outline:2px solid var(--ocean-deep,#0A2C32); outline-offset:2px; border-radius:4px}
 @media (min-width:900px){ .menu .r3-plan{margin-top:14px; font-size:16.5px} }
 </style>
+<style id="feature-dates-css">
+/* feature_dates.py: the message under the date bar */
+.dh-bar .fd-err{margin:10px 6px 0; font:500 14.5px/1.45 var(--body); color:#8A2B1D}
+.dh-bar .fd-err[hidden]{display:none}
+</style>
+<style id="rhythm_c-css">
+/* rhythm_c.py — home */
+/* the All-Inclusive Plan under the tiles: a clear card */
+.menu .rc-plan{display:grid; grid-template-columns:96px minmax(0,1fr); gap:0 16px; align-items:center; margin:18px 0 0; padding:0; border-radius:20px; overflow:hidden; background:var(--shell,#FDFCFA); color:var(--ink,#16343A); text-align:left}
+.menu .rc-plan-ph{grid-row:1; align-self:stretch; position:relative; min-height:118px; overflow:hidden}
+.menu .rc-plan-ph img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:50% 72%}
+.menu .rc-plan-tx{display:grid; gap:4px; padding:16px 16px 14px 0; min-width:0}
+.menu .rc-plan-eb{margin:0; font:600 11px/1.4 var(--body); letter-spacing:.2em; text-transform:uppercase; color:var(--seafoam-ink,#0C4A3F)}
+.menu .rc-plan-t{margin:0; font-family:var(--display); font-weight:400; font-size:22px; line-height:1.15; letter-spacing:-.008em; color:var(--ink,#16343A)}
+.menu .rc-plan-m{margin:2px 0 0; font:400 14.5px/1.5 var(--body); color:var(--ink-soft,#4A5F63); text-wrap:pretty}
+.menu .rc-plan-go{grid-column:1 / -1; display:flex; align-items:center; justify-content:center; gap:10px; min-height:50px; margin:0 14px 14px; padding:0 22px; border:1.3px solid var(--ocean,#0F3D44); border-radius:999px; font:600 15.5px/1.2 var(--body); color:var(--ocean,#0F3D44); text-decoration:none; white-space:nowrap; transition:background-color .2s ease, color .2s ease}
+.menu .rc-plan-go:hover{background:var(--ocean,#0F3D44); color:#fff}
+.menu .rc-plan-go:focus-visible{outline:2px solid var(--ocean-deep,#0A2C32); outline-offset:3px}
+@media (min-width:760px){
+  .menu .rc-plan{grid-template-columns:190px minmax(0,1fr); gap:0 28px; margin-top:26px; border-radius:22px}
+  .menu .rc-plan-ph{grid-row:1 / span 2; min-height:132px}
+  .menu .rc-plan-tx{padding:22px 28px 0 0}
+  .menu .rc-plan-t{font-size:26px}
+  .menu .rc-plan-m{font-size:15.5px; max-width:60ch}
+  .menu .rc-plan-go{grid-column:2; justify-self:start; margin:14px 0 22px}
+}
+@media (min-width:1000px){
+  .menu .rc-plan{grid-template-columns:190px minmax(0,1fr) auto}
+  .menu .rc-plan-ph{grid-row:1}
+  .menu .rc-plan-tx{padding:22px 0}
+  .menu .rc-plan-go{grid-column:auto; justify-self:auto; margin:0 28px 0 0}
+}
+</style>
 </head>
 <body>
 <main class="view" id="view-home" data-title="Negril FootePrints Hotel" data-shown>
@@ -750,8 +783,8 @@ html.r2-ck body{padding-bottom:var(--r2-ck,72px)}
 <label class="dh-f is-empty"><svg class="dh-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dh-fl">Check-in</span><span class="dh-fv"><input type="date" name="dhin" aria-label="Check-in date"><i aria-hidden="true">Add date</i></span></label>
 <label class="dh-f is-empty"><svg class="dh-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="dh-fl">Check-out</span><span class="dh-fv"><input type="date" name="dhout" aria-label="Check-out date"><i aria-hidden="true">Add date</i></span></label>
 <label class="dh-f dh-fg"><svg class="dh-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.400M18.500 14.900c1.700.900 2.700 2.600 3 5.100"/></svg><span class="dh-fl">Guests</span><span class="dh-fv"><select name="dhg" aria-label="Guests"><option value="2-0" selected>2 adults</option><option value="1-0">1 adult</option><option value="2-1">2 adults, 1 child</option><option value="2-2">2 adults, 2 children</option><option value="1-1">1 adult, 1 child</option><option value="1-2">1 adult, 2 children</option></select></span></label>
-<button type="submit" class="dh-go" data-umami-event="home-bar-check">Check availability <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-</form><button type="button" id="dh-sheet" data-dates-open="" hidden tabindex="-1" aria-hidden="true"></button>
+<button type="submit" class="dh-go" data-umami-event="home-dates-check">Check availability <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</form><!--fd:home-err--><p class="fd-err" id="fd-home-err" role="alert" hidden></p><!--/fd:home-err--><button type="button" id="dh-sheet" data-dates-open="" hidden tabindex="-1" aria-hidden="true"></button>
 <!--r2:home-req--><p class="r2-req">Oceanfront, Pool Walk-out and Deluxe rooms are requested directly with us. <a href="/stay/#rooms" data-umami-event="home-bar-all-rooms">See all rooms</a></p><!--/r2:home-req--><div class="dh-under">
 <a class="dh-price" href="/stay/" data-umami-event="home-bar-rooms"><span>Rooms from <b><span class="rate">$259</span></b> per night for two · Continental breakfast included · plus 25% taxes and service</span><span class="dh-few" hidden></span></a>
 <p class="dh-links"><span>Open to everyone</span><a class="dh-chip" href="/day-pass/" data-umami-event="home-bar-daypass">Day Pass · $30 per adult <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="dh-chip" href="/dining/" data-umami-event="home-bar-dining">Dining <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="dh-chip" href="/spa/" data-umami-event="home-bar-spa">Audrey’s Spa <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
@@ -768,7 +801,7 @@ html.r2-ck body{padding-bottom:var(--r2-ck,72px)}
       <a class="tile" href="/spa/" data-umami-event="tile-spa"><img src="/img/spa.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Audrey’s Spa</span><span class="m">Massages, facials, body treatments, from $45</span></span></a>
       <a class="tile" href="/celebrations/" data-umami-event="tile-events"><img src="/img/wedding.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Weddings &amp; celebrations</span><span class="m">Weddings, birthdays, private dinners</span></span></a>
       <a class="tile" href="/retreats/" data-umami-event="tile-retreats"><img src="/img/tile-retreats.webp" alt="" decoding="async"><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><span class="t">Retreats &amp; groups</span><span class="m">Wellness, corporate and group stays</span></span></a>
-    </nav><!--r3:home-plan--><p class="r3-plan"><b>Prefer everything covered?</b> Add the optional <a href="/all-inclusive/" data-umami-event="home-tiles-allinclusive">All-Inclusive Plan</a>: all meals and drinks, $165 per adult per night. We’re a boutique hotel, not an all-inclusive resort.</p><!--/r3:home-plan-->
+    </nav><!--r3:home-plan--><div class="rc-plan"><span class="rc-plan-ph"><img src="/img/d-allinclusive-lunch.webp" alt="" loading="lazy" decoding="async"></span><div class="rc-plan-tx"><p class="rc-plan-eb">All-Inclusive Plan</p><p class="rc-plan-t">Prefer everything covered?</p><p class="rc-plan-m">Add the optional All-Inclusive Plan: all meals and drinks, $165 per adult per night. We’re a boutique hotel, not an all-inclusive resort.</p></div><a class="rc-plan-go" href="/all-inclusive/" data-umami-event="home-tiles-allinclusive">See the All-Inclusive Plan <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><!--/r3:home-plan-->
   </section>
 
 </div>
@@ -1156,6 +1189,31 @@ html.r2-ck body{padding-bottom:var(--r2-ck,72px)}
   function upd(){ var on = !c.hidden; h.classList.toggle('r2-ck', on); h.style.setProperty('--r2-ck', (on ? c.offsetHeight : 0) + 'px'); }
   if (window.MutationObserver) new MutationObserver(upd).observe(c, {attributes: true, attributeFilter: ['hidden']});
   window.addEventListener('resize', upd); window.addEventListener('load', upd); upd();
+})();
+</script>
+<script id="feature-dates-js">
+/* feature_dates.py: "Check availability" opens our Stay page with the stay in the address; the guest chooses a room there */
+(function(){
+  var bar = document.getElementById('dh-dates'); if (!bar) return;
+  var ci = bar.elements.dhin, co = bar.elements.dhout, g = bar.elements.dhg, err = document.getElementById('fd-home-err');
+  var DAY = /^\d{4}-\d{2}-\d{2}$/;
+  function today(){ return new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10); }   // the date in Jamaica
+  function say(m){ if (!err) return; err.textContent = m || ''; err.hidden = !m; }
+  [ci, co].forEach(function(i){ i.addEventListener('input', function(){ say(''); }); });
+  document.addEventListener('submit', function(e){
+    if (e.target !== bar) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var a = ci.value, b = co.value, p = (g.value || '2-0').split('-');
+    if (!a || !b) {   // no dates yet: one path all the same. Stay opens on its date bar, guests (and a lone check-in) carried over
+      location.href = '/stay/?pick=1' + (DAY.test(a) && a >= today() ? '&in=' + a : '') + '&adults=' + (parseInt(p[0], 10) || 2) + '&children=' + (parseInt(p[1], 10) || 0) + '#rooms';
+      return;
+    }
+    if (!DAY.test(a) || !DAY.test(b)) { say('Please check your dates.'); return; }
+    if (a < today()) { say('Please choose a check-in date from today.'); ci.focus(); return; }
+    if (b <= a) { say('Please choose a check-out date after your check-in.'); co.focus(); return; }
+    say('');
+    location.href = '/stay/?in=' + a + '&out=' + b + '&adults=' + (parseInt(p[0], 10) || 2) + '&children=' + (parseInt(p[1], 10) || 0) + '#rooms';
+  }, true);
 })();
 </script>
 </body>
