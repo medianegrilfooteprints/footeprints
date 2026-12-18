@@ -599,6 +599,44 @@ p.cta-note + p.cta-note.r2-soon{font-size:13.5px}
 .ai-sheet .r3-final{margin:12px 0 0; font-size:14.5px; line-height:1.5; font-weight:600; color:var(--ink,#16343A)}
 .ai-sheet .r3-inc{margin:0 0 8px; font-size:15px; line-height:1.5; color:var(--ink-soft,#4A5F63)}
 </style>
+<style id="fp-more-css">
+/* fp-more: "Make more of it", three next steps. Palette through --fm-* (defaults: cards on a light background). */
+.fp-more{--fm-card:#FDFCFA; --fm-ink:#16343A; --fm-soft:#4A5F63; --fm-accent:#0C4A3F; --fm-focus:#0F3D44; --fm-shadow:rgba(10,44,50,.14); --fm-head:"Fraunces",Georgia,serif; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0}
+.fp-more-card{display:grid; grid-template-columns:118px minmax(0,1fr); min-height:104px; border-radius:20px; overflow:hidden; background:var(--fm-card); color:var(--fm-ink); text-decoration:none; transition:transform .2s ease, box-shadow .2s ease}
+.fp-more-card:hover{transform:translateY(-2px); box-shadow:0 14px 34px var(--fm-shadow)}
+.fp-more-card:focus-visible{outline:3px solid var(--fm-focus); outline-offset:3px}
+.fp-more-ph{display:block; position:relative; min-height:100%; overflow:hidden}
+.fp-more-ph img{position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover}
+.fp-more-ph img[src$="d-spa-stones.webp"]{object-position:50% 36%}
+.fp-more-ph img[src$="d-celebrations-couple.webp"]{object-position:50% 34%}
+.fp-more-ph img[src$="d-allinclusive-lunch.webp"]{object-position:50% 72%}
+.fp-more-tx{display:grid; gap:5px; align-content:center; padding:16px 18px}
+.fp-more-t{display:block; font:400 20px/1.2 var(--fm-head); letter-spacing:-.005em; color:var(--fm-ink)}
+.fp-more-t svg{margin-left:6px; color:var(--fm-accent); transition:transform .2s ease}
+.fp-more-card:hover .fp-more-t svg{transform:translateX(3px)}
+.fp-more-m{display:block; font:400 14.5px/1.45 "Figtree",system-ui,sans-serif; color:var(--fm-soft)}
+@media (min-width:700px){
+  .fp-more{grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+  .fp-more-card{grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; min-height:0; border-radius:22px}
+  .fp-more-ph{min-height:0; aspect-ratio:4 / 3}
+  .fp-more-tx{align-content:start; gap:7px; padding:20px 22px 24px}
+  .fp-more-t{font-size:23px}
+  .fp-more-m{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){ .fp-more-card, .fp-more-t svg{transition:none} .fp-more-card:hover{transform:none} }
+</style>
+<style id="rhythm_a-css">
+/* one real photo beside the questions */
+.fp-side{margin:0; min-width:0}
+.fp-side img{display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; border-radius:18px}
+.fp-side figcaption{margin:0; padding:9px 2px 0; font:400 13.5px/1.4 "Figtree",system-ui,sans-serif; color:var(--fp-side-cap,#4A5F63)}
+
+#view-spa #spa-faq .fp-side{margin:0 0 24px}
+@media (min-width:1000px){
+  #view-spa #spa-faq .fp-side{grid-column:1; grid-row:2; margin:34px 0 0}
+  #view-spa #spa-faq .fp-side img{aspect-ratio:4 / 5}
+}
+</style>
 </head>
 <body>
 <section class="view has-bar dp spa" id="view-spa" data-title="Audrey's Spa" data-shown>
@@ -674,13 +712,13 @@ p.cta-note + p.cta-note.r2-soon{font-size:13.5px}
 </div></section>
 
 <section class="band" id="spa-faq" aria-labelledby="spf-h"><div class="wrap block dp-w">
-  <div class="pz-head"><p class="pz-eb">Questions and answers</p><h2 class="pz-h2" id="spf-h">Spa <em>questions</em></h2></div><!--/pz-h:spf-h-->
+  <div class="pz-head"><p class="pz-eb">Questions and answers</p><h2 class="pz-h2" id="spf-h">Spa <em>questions</em></h2></div><!--/pz-h:spf-h--><figure class="fp-side"><img src="/img/g05.webp" alt="The hotel’s wave sign by the pool, with the sea just beyond" loading="lazy" decoding="async"><figcaption>A few steps from the sea</figcaption></figure><!--/fp-side-->
   <div class="faq"><details class="qa" data-umami-event="spa-faq-0"><summary><span>Do I need to stay at the hotel?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p><strong>No.</strong> Audrey’s Spa is open to everyone: hotel guests, Day Pass guests and visitors.</p></div></details><details class="qa" data-umami-event="spa-faq-1"><summary><span>Can I just walk in?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p><strong>Walk-ins are welcome</strong>, but <strong>booking ahead is best</strong>, so we can keep a time for you.</p><p>Send a request with the <strong>Request a treatment</strong> button and our front desk will confirm your time.</p></div></details><details class="qa" data-umami-event="spa-faq-2"><summary><span>Does the request confirm my booking?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p><strong>Not yet.</strong> The form sends your wishes to our front desk; it doesn’t show live availability.</p><p>We <strong>reply to confirm your time</strong>, or suggest the closest one that’s free.</p></div></details><details class="qa" data-umami-event="spa-faq-3"><summary><span>Do you have a couples massage?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>Yes. Our <strong>Couples Massage</strong> is <strong>60 minutes, $250</strong>, for two, side by side in the same room.</p><p><strong>Couples Massage and selected body treatments for two need at least 24 hours’ notice</strong>, so we can arrange two therapists and the room.</p><p>You can also ask for <strong>any treatment for two people</strong>: choose <strong>For 2 people</strong> in the request form. When two of our therapists are free at your time, we’ll do it side by side.</p></div></details><details class="qa" data-umami-event="spa-faq-4"><summary><span>Can I have a massage while pregnant?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>Yes, we offer a <strong>Pregnancy Massage</strong>, <strong>60 minutes, $110</strong>. It is offered <strong>after the first trimester</strong>, depending on your health. Please mention it in your request.</p></div></details><details class="qa" data-umami-event="spa-faq-5"><summary><span>Is the spa included in the Day Pass or the All-Inclusive Plan?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p><strong>No.</strong> Spa treatments are booked and paid separately.</p></div></details><details class="qa" data-umami-event="spa-faq-6"><summary><span>How do I pay?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>By <strong>card</strong>, at the hotel. Negril FootePrints Hotel is a <strong>cashless</strong> property. Prices are in US dollars, <strong>plus 10% government tax and 15% service charge</strong>: the request form shows your total before you send it.</p></div></details><!--c-spa-faq--><details class="qa" data-umami-event="spa-faq-7"><summary><span>How early should I arrive, and what should I wear?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>Please arrive <strong>10 minutes before your treatment</strong> for a short consultation with your therapist.</p><p>Wear something comfortable that’s easy to change out of. We provide the linens and everything else you need.</p></div></details><details class="qa" data-umami-event="spa-faq-8"><summary><span>Is there a minimum age?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>There’s <strong>no fixed minimum age</strong>, but guests need to be able to stay comfortably still during the treatment.</p><p>Minors need a parent’s or guardian’s consent.</p></div></details><details class="qa" data-umami-event="spa-faq-9"><summary><span>What if I’m late or need to cancel?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><p>Please tell us as early as you can if you need to cancel or move your time, so another guest can take it.</p><p>If you arrive late, <strong>your treatment may be shortened</strong> so the next appointment starts on time.</p></div></details><!--/c-spa-faq--></div>
 </div></section>
 
 <section class="band dark" id="spa-more" aria-labelledby="spmo-h"><div class="wrap block dp-w">
   <div class="pz-head"><p class="pz-eb">While you’re here</p><h2 class="pz-h2" id="spmo-h">Make <em>more of it</em></h2></div><!--/pz-h:spmo-h-->
-  <div class="more-img"><a href="/stay/" data-umami-event="spa-to-stay"><img src="/img/suite.webp" alt="" loading="lazy" decoding="async"><span class="mi-t"><span class="t">Staying the night? <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m">Rooms from <span class="rate">$259</span> per night for two, continental breakfast included</span></span></a><a href="/dining/" data-umami-event="spa-to-dining"><img src="/img/lunch.webp" alt="" loading="lazy" decoding="async"><span class="mi-t"><span class="t">Lunch after <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m">Blushy’s Bar &amp; Grill, 11 AM – 6 PM</span></span></a><a href="/day-pass/" data-umami-event="spa-to-daypass"><img src="/img/on-daypass.webp" alt="" loading="lazy" decoding="async"><span class="mi-t"><span class="t">Spend the day <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m">Day Pass from $30, 7 AM – 10 PM</span></span></a></div>
+  <div class="fp-more"><a class="fp-more-card" href="/stay/" data-umami-event="spa-to-stay"><span class="fp-more-ph"><img src="/img/d-stay-balcony.webp" alt="" loading="lazy" decoding="async"></span><span class="fp-more-tx"><span class="fp-more-t">Stay with us <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fp-more-m">Rooms from <span class="rate">$259</span> per night, continental breakfast included</span></span></a><a class="fp-more-card" href="/day-pass/" data-umami-event="spa-to-daypass"><span class="fp-more-ph"><img src="/img/d-daypass-ticket.webp" alt="" loading="lazy" decoding="async"></span><span class="fp-more-tx"><span class="fp-more-t">Spend the day <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fp-more-m">Day Pass from $30, 7 AM – 10 PM</span></span></a><a class="fp-more-card" href="/dining/" data-umami-event="spa-to-dining"><span class="fp-more-ph"><img src="/img/d-dining-gatsbys.webp" alt="" loading="lazy" decoding="async"></span><span class="fp-more-tx"><span class="fp-more-t">Dinner at Gatsby’s <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fp-more-m">Gatsby’s Restaurant, 6 – 10 PM, last seating 9 PM</span></span></a></div><!--/fp-more-->
 </div></section>
 
 <section class="band" id="spa-contacts" aria-labelledby="spc-h"><div class="wrap block dp-w">
